@@ -8,6 +8,11 @@
 	var __ = i18n.__;
 	var PREFIX = 'wp-block-mizan-tools-trust-line__';
 
+	// The Saudi Ministry of Commerce's public inquiry about a commercial
+	// registration. Shown as a hint in the editor only: the block links
+	// nowhere until the store owner types an address.
+	var SAUDI_INQUIRY = 'https://mc.gov.sa/ar/eservices/Pages/Commercial-data.aspx';
+
 	blocks.registerBlockType( 'mizan-tools/trust-line', {
 		edit: function ( props ) {
 			var attributes = props.attributes;
@@ -24,11 +29,12 @@
 				};
 			}
 
-			function text( key, label, help, type ) {
+			function text( key, label, help, type, placeholder ) {
 				return el( components.TextControl, {
 					label: label,
 					help: help,
 					type: type || 'text',
+					placeholder: placeholder,
 					value: attributes[ key ],
 					onChange: set( key ),
 					__next40pxDefaultSize: true,
@@ -53,8 +59,13 @@
 					text(
 						'verifyUrl',
 						__( 'Verification page URL (optional)', 'mizan-tools' ),
-						__( 'A public page where shoppers can check your registration. The link shows only when you add one.', 'mizan-tools' ),
-						'url'
+						i18n.sprintf(
+							/* translators: %s: the address of the Saudi Ministry of Commerce's inquiry page. */
+							__( 'A public page where shoppers can check your registration. The link shows only when you add one. For a Saudi commercial registration, the Ministry of Commerce’s inquiry page is %s', 'mizan-tools' ),
+							SAUDI_INQUIRY
+						),
+						'url',
+						SAUDI_INQUIRY
 					),
 					text( 'verifyLabel', __( 'Link text', 'mizan-tools' ), __( 'Leave empty for “Verify this business”.', 'mizan-tools' ) ),
 					el( components.ToggleControl, {

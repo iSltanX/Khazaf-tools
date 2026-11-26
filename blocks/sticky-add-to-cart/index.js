@@ -33,7 +33,7 @@
 				el(
 					components.Placeholder,
 					{ icon: 'cart', label: __( 'Sticky Add to Cart', 'mizan-tools' ) },
-					__( 'On product pages, phones show the price and an Add to cart button at the bottom of the screen while the main button is scrolled out of view. It does not appear for products that are out of stock.', 'mizan-tools' )
+					__( 'On product pages, phones show the price and an Add to cart button at the bottom of the screen while the main button is scrolled out of view. It does not appear for grouped or external products, nor for products that are out of stock.', 'mizan-tools' )
 				)
 			);
 		},

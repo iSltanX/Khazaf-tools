@@ -4,7 +4,7 @@
  *
  * The plugin brings no colors of its own. It reads the active theme's style
  * variations (styles/*.json), picks the dark one, and turns its palette,
- * shadows and custom values into CSS variables scoped to
+ * gradients, shadows and custom values into CSS variables scoped to
  * :root[data-mizan-tools-scheme="dark"]. Themes that build their styles from
  * --wp--preset--* variables then switch as a whole.
  *
@@ -76,10 +76,11 @@ function mizan_tools_style_variations() {
  * @return string Color value, or an empty string when it cannot be resolved.
  */
 function mizan_tools_variation_background( $data ) {
-	$base       = WP_Theme_JSON_Resolver::get_theme_data()->get_raw_data();
-	$background = $data['styles']['color']['background'] ?? ( $base['styles']['color']['background'] ?? '' );
+	// What the theme itself gives, before anything the site owner changed in the editor.
+	$base       = array( 'origin' => 'base' );
+	$background = $data['styles']['color']['background'] ?? wp_get_global_styles( array( 'color', 'background' ), $base );
 	$palette    = mizan_tools_flatten_palette( $data['settings']['color']['palette'] ?? array() );
-	$fallback   = mizan_tools_flatten_palette( $base['settings']['color']['palette'] ?? array() );
+	$fallback   = mizan_tools_flatten_palette( wp_get_global_settings( array( 'color', 'palette' ), $base ) );
 
 	if ( preg_match( '/^var(?::preset\|color\||\(--wp--preset--color--)([a-z0-9-]+)/i', (string) $background, $match ) ) {
 		$slug       = strtolower( $match[1] );
@@ -104,11 +105,46 @@ function mizan_tools_flatten_palette( $palette ) {
 
 	foreach ( (array) $palette as $entry ) {
 		if ( isset( $entry['slug'], $entry['color'] ) ) {
-			$colors[ strtolower( _wp_to_kebab_case( $entry['slug'] ) ) ] = $entry['color'];
+			$colors[ mizan_tools_kebab_case( $entry['slug'] ) ] = $entry['color'];
 		}
 	}
 
 	return $colors;
+}
+
+/**
+ * Writes a name the way WordPress writes it in a CSS variable: words in
+ * lower case joined by dashes, with a dash between letters and digits
+ * ("inkSoft" and "ink soft" give "ink-soft"; "ink2" gives "ink-2").
+ *
+ * @param string $name Slug or key from theme.json.
+ * @return string
+ */
+function mizan_tools_kebab_case( $name ) {
+	$name = preg_replace( '/([a-z0-9])([A-Z])/', '$1-$2', (string) $name );
+	$name = preg_replace( '/([A-Za-z])([0-9])/', '$1-$2', $name );
+	$name = preg_replace( '/([0-9])([A-Za-z])/', '$1-$2', $name );
+	$name = preg_replace( '/[^A-Za-z0-9]+/', '-', $name );
+
+	return strtolower( trim( $name, '-' ) );
+}
+
+/**
+ * A value fit for a CSS declaration. Variation files belong to the theme,
+ * but what they say goes into a style element, so anything that could close
+ * the declaration or the element is refused.
+ *
+ * @param mixed $value Value from a style variation.
+ * @return string Empty when the value cannot be used.
+ */
+function mizan_tools_css_value( $value ) {
+	if ( ! is_scalar( $value ) ) {
+		return '';
+	}
+
+	$value = trim( (string) $value );
+
+	return preg_match( '/[<>{};]/', $value ) ? '' : $value;
 }
 
 /**
@@ -181,28 +217,72 @@ function mizan_tools_dark_variation( $slug = '' ) {
 }
 
 /**
- * CSS variables for the dark scheme.
+ * Flattens the "custom" section of a variation into CSS variable names:
+ * { "radius": { "sm": "4px" } } gives "radius--sm" => "4px".
+ *
+ * @param array  $values Nested values.
+ * @param string $prefix Name built so far.
+ * @return array
+ */
+function mizan_tools_flatten_custom( $values, $prefix = '' ) {
+	$flat = array();
+
+	foreach ( (array) $values as $key => $value ) {
+		$name = $prefix . mizan_tools_kebab_case( $key );
+
+		if ( is_array( $value ) ) {
+			$flat += mizan_tools_flatten_custom( $value, $name . '--' );
+		} else {
+			$flat[ $name ] = $value;
+		}
+	}
+
+	return $flat;
+}
+
+/**
+ * CSS variables for the dark scheme: the variation's colors, gradients,
+ * shadows and custom values, under the names WordPress gives them.
  *
  * @param array $variation A variation from mizan_tools_style_variations().
  * @return string
  */
 function mizan_tools_dark_scheme_css( $variation ) {
-	$settings = array_intersect_key( $variation['data']['settings'], array_flip( array( 'color', 'shadow', 'custom' ) ) );
-	$theme    = new WP_Theme_JSON(
-		array(
-			'version'  => WP_Theme_JSON::LATEST_SCHEMA,
-			'settings' => $settings,
-		),
-		'theme'
+	$settings  = $variation['data']['settings'];
+	$variables = array();
+	$presets   = array(
+		'color'    => array( $settings['color']['palette'] ?? array(), 'color' ),
+		'gradient' => array( $settings['color']['gradients'] ?? array(), 'gradient' ),
+		'shadow'   => array( $settings['shadow']['presets'] ?? array(), 'shadow' ),
 	);
 
-	$css = $theme->get_stylesheet( array( 'variables' ), array( 'theme' ) );
+	foreach ( $presets as $type => $preset ) {
+		list( $entries, $key ) = $preset;
 
-	if ( ! preg_match( '/^:root\s*\{(.*)\}\s*$/s', trim( $css ), $match ) ) {
+		foreach ( (array) $entries as $entry ) {
+			if ( isset( $entry['slug'], $entry[ $key ] ) ) {
+				$variables[ '--wp--preset--' . $type . '--' . mizan_tools_kebab_case( $entry['slug'] ) ] = $entry[ $key ];
+			}
+		}
+	}
+
+	foreach ( mizan_tools_flatten_custom( $settings['custom'] ?? array() ) as $name => $value ) {
+		$variables[ '--wp--custom--' . $name ] = $value;
+	}
+
+	$css = '';
+	foreach ( $variables as $name => $value ) {
+		$value = mizan_tools_css_value( $value );
+		if ( '' !== $value ) {
+			$css .= $name . ':' . $value . ';';
+		}
+	}
+
+	if ( '' === $css ) {
 		return '';
 	}
 
-	return ':root[data-mizan-tools-scheme="dark"]{color-scheme:dark;' . $match[1] . '}';
+	return ':root[data-mizan-tools-scheme="dark"]{color-scheme:dark;' . $css . '}';
 }
 
 /**

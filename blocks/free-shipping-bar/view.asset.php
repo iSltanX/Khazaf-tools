@@ -7,4 +7,4 @@
  * @license GPL-2.0-or-later
  */
 
-return array( 'dependencies' => array( 'wp-api-fetch' ), 'version' => '0.1.0' );
+return array( 'dependencies' => array( 'wp-api-fetch' ), 'version' => '1.0.0' );

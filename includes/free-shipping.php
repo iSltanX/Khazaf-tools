@@ -21,12 +21,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Finds the free-shipping rule that applies to the current customer.
  *
+ * @param bool $refresh Whether to read the shipping settings again instead of
+ *                      using what this request already found. The tests in
+ *                      tools/run-tests.php change the settings between cases.
  * @return array|null { min_amount: float, requires: string, ignore_discounts: bool, zone: string } or null when no rule applies.
  */
-function mizan_tools_free_shipping_rule() {
+function mizan_tools_free_shipping_rule( $refresh = false ) {
 	static $rule = false;
 
-	if ( false !== $rule ) {
+	if ( false !== $rule && ! $refresh ) {
 		return $rule;
 	}
 
@@ -135,6 +138,14 @@ function mizan_tools_free_shipping_state() {
 	$threshold = $rule['min_amount'];
 	$remaining = max( 0, $threshold - $total );
 
+	// A threshold may carry more decimals than prices show. What is left is
+	// rounded up to the smallest amount the store can charge, never down:
+	// "Add 0.00" would tell a shopper who has not qualified that nothing is missing.
+	if ( $remaining > 0 ) {
+		$unit      = pow( 10, wc_get_price_decimals() );
+		$remaining = ceil( round( $remaining * $unit, 6 ) ) / $unit;
+	}
+
 	if ( ! $needs_items ) {
 		$status = 'not-needed';
 	} elseif ( 0 === $count ) {
@@ -155,17 +166,18 @@ function mizan_tools_free_shipping_state() {
 }
 
 /**
- * Price as plain text, for attributes read by screen readers. The new riyal
- * symbol is spelled out as its spoken name, which lives in an attribute of
- * its markup and would be lost with the tags.
+ * Price as plain text, for attributes read by screen readers. With the new
+ * riyal symbol on, the price is said as it is spoken: the number, then the
+ * word; the symbol's name lives in an attribute of its markup and would be
+ * lost with the tags.
  *
  * @param float $amount Amount.
  * @return string
  */
 function mizan_tools_plain_price( $amount ) {
-	$html = str_replace( mizan_tools_riyal_markup(), esc_html__( 'Riyal', 'mizan-tools' ), wc_price( $amount ) );
+	$text = html_entity_decode( wp_strip_all_tags( wc_price( $amount ) ), ENT_QUOTES, 'UTF-8' );
 
-	return trim( html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' ) );
+	return trim( mizan_tools_riyal_say( $text ) );
 }
 
 /**

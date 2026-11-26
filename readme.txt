@@ -4,7 +4,7 @@ Tags: woocommerce, free shipping, whatsapp, dark mode, saudi riyal
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,29 +14,40 @@ Honest store blocks for WooCommerce: free-shipping progress, delivery promise, W
 
 Mizan Tools adds a few small blocks that WooCommerce stores often ask for, built to tell shoppers the truth: no fake countdowns, no invented stock levels, no numbers typed twice.
 
-It is the companion plugin of the Mizan Store theme, and works with any block theme. Its blocks take their colors and sizes from the theme's own presets.
+It is the companion plugin of the Mizan Store theme, and works with any block theme. Its blocks take their colors and sizes from the theme's own presets. Everything it adds is off, or absent, until you turn it on or insert it.
 
-**Blocks**
+**Six blocks**
 
-* **Free Shipping Progress.** Shows how much more the cart needs for free shipping. The amount comes from the “Free shipping” method of your WooCommerce shipping zones (the zone that matches the shopper's address), so it is never out of date. The bar updates when the cart changes, in the mini-cart, the cart and the checkout.
-* **Delivery Promise.** A line you write about delivery times or pickup, with an optional icon. It shows only what you type.
-* **WhatsApp Button.** A plain link to a chat with your number on wa.me, with an optional prefilled message. Nothing from WhatsApp loads on your site. If you make it open a new tab, shoppers are told.
-* **Business Trust Line.** Your commercial registration and VAT numbers, with an optional link to a public page where shoppers can check them.
-* **Sticky Add to Cart.** On phones, keeps the price and the Add to cart button at the bottom of the screen while the main button is out of view. It uses the page's own add-to-cart form, so quantities, options and notices work as usual.
+* **Free Shipping Progress.** Shows how much more the cart needs for free shipping. The amount comes from the “Free shipping” method of your WooCommerce shipping zones (the zone that matches the shopper's address), so it is never out of date. The bar updates when the cart changes, in the mini-cart, the cart and the checkout. What is left is rounded up to the smallest amount your store charges, never down.
+* **Delivery Promise.** A line you write about delivery times or pickup, with an optional icon. It shows only what you type. On the page of a product that is out of stock or on backorder it stays hidden, because the time you wrote would not hold there; you can turn that off in the block.
+* **WhatsApp Button.** A plain link to a chat with your number on wa.me, with an optional prefilled message of up to 500 characters. The number is read the way people type it: with Arabic or Persian digits, with spaces and dashes, in the local form, or with the zero left in after the country code. Nothing from WhatsApp loads on your site. If you make it open a new tab, shoppers are told.
+* **Business Trust Line.** Your commercial registration and VAT numbers, with an optional link to a public page where shoppers can check them. The block links nowhere until you type an address.
+* **Sticky Add to Cart.** On phones, keeps the price and the Add to cart button at the bottom of the screen while the main button is out of view. It uses the page's own add-to-cart form, so quantities, options and notices work as usual, and it shows the price of the option the shopper selected. It does not appear for grouped or external products, nor for products that are out of stock.
 * **Dark Mode Toggle.** Switches the site to the dark style variation of the active theme, and can follow the visitor's device setting until they choose.
 
-Two patterns combine the blocks: “Shipping, delivery and help” and “Business details and dark mode”.
+Three patterns combine the blocks: “Shipping, delivery and help”, “Business details”, and “Business details and dark mode”.
+
+**Three options**
+
+Each is a checkbox that is off until you check it.
+
+* **The new Saudi riyal symbol** (WooCommerce → Settings → General). Shows the new symbol instead of “ر.س” on the storefront. See the next section.
+* **Arabic search** (WooCommerce → Settings → Products). A shopper who types «دلة» finds «دلّة». The storefront search ignores diacritics and the tatweel, and reads أ إ آ as ا, ى as ي, and ة as ه. WordPress's own search still runs; this only adds matches, and lists products whose title matches first. Every product is compared on every search, which suits a catalog of a few thousand products. It covers the search form and the search results page; apps that search through the WooCommerce Store API get WooCommerce's own search.
+* **Discounts on products with options** (WooCommerce → Settings → Products). WooCommerce shows a price range for a product with options, without the price before the discount. With this on, the product shows “From” and the price of its cheapest option, with that same option's regular price struck through. When the cheapest option is not the discounted one, the range stays.
 
 **The new Saudi riyal symbol**
 
-Under WooCommerce → Settings → General you can show the new Saudi riyal symbol instead of “ر.س”. The plugin prints it as the Unicode character U+20C1 (SAUDI RIYAL SIGN, added in Unicode 17.0) and bundles no image or font of it, so the visitor's own fonts draw it. Devices whose fonts do not include the character yet may show a box instead.
+The plugin prints the symbol as the Unicode character U+20C1 (SAUDI RIYAL SIGN, added in Unicode 17.0) and bundles no image or font of it, so the visitor's own fonts draw it. Devices whose fonts do not include the character yet may show a box instead.
 
-In prices, screen readers announce the character as “Riyal”. Where WooCommerce passes the symbol as plain text (the block cart, checkout and mini-cart), the character stands alone, and screen readers name it only if their speech data already knows it. Emails and the dashboard keep the WooCommerce symbol.
+* **Position.** The symbol sits to the left of the number, with a space, in Arabic and in English, as the Saudi Central Bank's guideline asks, whatever your “Currency position” setting.
+* **Where.** On the storefront and in the WooCommerce Store API, which the cart, checkout and mini-cart blocks read. The dashboard, the emails WooCommerce builds, the REST API (wc/v3), scheduled tasks and WP-CLI keep the WooCommerce symbol.
+* **Screen readers.** On product cards and product pages the character is named “Riyal”, and in the text WooCommerce writes for screen readers beside a discounted price or a price range it becomes the word. In the cart, checkout and mini-cart, and in the fields of the price filter, WooCommerce builds the price in the browser from the bare character, which a screen reader names only if its speech data already knows it.
 
 **Accessibility**
 
 * Every control is a real button or link, reachable with the keyboard, with a visible focus outline from your theme.
 * The free-shipping bar is a labelled progress bar with a text value, and changes are announced politely.
+* While the sticky bar is showing, a field or link that takes focus is moved clear of it.
 * Links that open a new tab say so to screen readers and show an icon.
 * Animations respect the reduced-motion preference, and high-contrast modes keep the bar and the riyal symbol visible.
 
@@ -45,28 +56,30 @@ In prices, screen readers announce the character as “Riyal”. Where WooCommer
 Mizan Tools does not track visitors, does not collect personal data and makes no requests to other sites.
 
 * The free-shipping bar asks your own site (the `mizan-tools/v1/free-shipping` REST route) for the visitor's cart progress after the cart changes. The answer is built from the visitor's own cart session.
-* The dark mode choice is saved in the visitor's browser (localStorage, key `mizan-tools-color-scheme`) and never leaves it.
+* The dark mode choice is saved in the visitor's browser (localStorage, key `mizan-tools-color-scheme`) and never leaves it. The plugin sets no cookie.
 * The WhatsApp button is a link. WhatsApp receives nothing unless the shopper follows it.
+* WooCommerce itself sets cookies for the cart and the session, and, from the first visit, cookies named sbjs_* for its Order Attribution feature. You can turn that feature off in WooCommerce → Settings → Advanced → Features.
 
 **External services**
 
 The plugin itself connects to no external service. Two blocks print links to other sites, which the visitor's browser opens only when the visitor follows them:
 
 * WhatsApp Button links to wa.me, a service of WhatsApp LLC, with the store's number and the optional prefilled message the store owner wrote. Nothing is sent before the visitor clicks. WhatsApp terms: https://www.whatsapp.com/legal/terms-of-service, privacy policy: https://www.whatsapp.com/legal/privacy-policy
-* Business Trust Line links to the verification page address the store owner enters, if any.
+* Business Trust Line links to the verification page address the store owner enters, if any. In the editor, the block mentions the address of the Saudi Ministry of Commerce's inquiry page as a hint; the plugin never opens it.
 
 Designed and developed by Sultan (https://bysltan.com/themes).
 
 == Installation ==
 
 1. Install and activate WooCommerce.
-2. Upload the `mizan-tools` folder to `/wp-content/plugins/`, or install the plugin from Plugins → Add New.
+2. Upload the `mizan-tools` folder to `/wp-content/plugins/`, or install the plugin from Plugins → Add Plugin.
 3. Activate Mizan Tools.
 4. In the Site Editor, add the blocks where you want them. Places that work well:
    * Free Shipping Progress: at the top of the Mini-Cart footer (in the Mini-Cart template part), under the Add to cart button in the single product template, or below the cart.
    * Sticky Add to Cart: once, anywhere in the single product template.
    * Dark Mode Toggle: in the header or footer template part, so it is on every page.
-5. To use the new riyal symbol, go to WooCommerce → Settings → General and check “Saudi riyal symbol”.
+   * Business Trust Line: at the bottom of the footer and of the checkout footer.
+5. To use the new riyal symbol, go to WooCommerce → Settings → General and check “Saudi riyal symbol”. The two product options are at the end of WooCommerce → Settings → Products.
 
 == Frequently Asked Questions ==
 
@@ -78,6 +91,10 @@ It needs a “Free shipping” method that is enabled and requires a minimum ord
 
 It counts the cart the same way WooCommerce does when it decides whether free shipping is available, including the method's “Apply minimum order rule before coupon discount” setting.
 
+= Does the free-shipping bar work behind a page cache? =
+
+Yes. A page that shows a cart's amounts tells caches not to store it, as WooCommerce does for its cart pages. When a visitor still gets a page that was built for another cart, or for an empty one, the bar notices and asks your site for that visitor's own progress. Only a visitor without JavaScript, behind a cache that stores such pages anyway, would see what the stored page had.
+
 = The dark mode toggle does not show. Why? =
 
 The toggle switches to a style variation of your theme with a dark background. It shows nothing when the theme has none, or when the site already uses a dark style. You can pick the variation in the block settings.
@@ -86,19 +103,23 @@ The dark scheme applies on pages that show the toggle, so place it in the header
 
 = Why doesn't the riyal symbol show on some devices? =
 
-The Saudi riyal sign is a new Unicode character, U+20C1, added in Unicode 17.0 (September 2025). The plugin bundles no image or font of the symbol, so it shows only where the visitor's own fonts include it. Older phones, computers and fonts may show an empty box or a blank space instead, until their system updates add the character. Screen readers still announce “Riyal” in product prices. If many of your shoppers see a box, turn the option off to go back to WooCommerce's symbol.
+The Saudi riyal sign is a new Unicode character, U+20C1, added in Unicode 17.0 (September 2025). The plugin bundles no image or font of the symbol, so it shows only where the visitor's own fonts include it. Older phones, computers and fonts may show an empty box or a blank space instead, until their system updates add the character. If many of your shoppers see a box, turn the option off to go back to WooCommerce's symbol.
 
-= Can I keep the old symbol in PDF invoices or exports? =
+= Can I keep the old symbol in PDF invoices, exports or my own emails? =
 
-Yes. Return false from the `mizan_tools_replace_riyal_symbol` filter in the code that builds them, and WooCommerce's symbol is used there. Some invoice plugins replace the symbol themselves: PDF Invoices & Packing Slips for WooCommerce, for example, prints the currency code (SAR) by default, and its `wpo_wcpdf_pdf_filters` hook is the place to add the filter.
+The dashboard, WooCommerce's emails and the REST API keep it already. For anything else that builds prices during a storefront request, such as an email that is not built on WooCommerce's email class, return false from the `mizan_tools_replace_riyal_symbol` filter in the code that builds it, and WooCommerce's symbol and currency position are used there. Some invoice plugins replace the symbol themselves: PDF Invoices & Packing Slips for WooCommerce, for example, prints the currency code (SAR) by default, and its `wpo_wcpdf_pdf_filters` hook is the place to add the filter.
+
+= My theme has its own bar at the bottom of phone screens. Will the sticky bar cover it? =
+
+Not if the theme says how tall its bar is. The sticky bar sits above the height given in the CSS custom property `--site-bottom-bar-height`, which Mizan Store sets for its mobile tab bar and any theme can set, or in the block's own `--mizan-tools-sticky-offset`, which wins when both are set.
 
 = Will my site break if I deactivate the plugin? =
 
-No. Its blocks are rendered on the server, so without the plugin they disappear from the storefront. The editor offers to remove them. The riyal symbol returns to WooCommerce's default.
+No. Its blocks are rendered on the server, so without the plugin they disappear from the storefront. The editor offers to remove them. The riyal symbol, the search and the price of products with options return to WooCommerce's defaults.
 
 = Does the plugin add a settings page or notices? =
 
-No. Its only setting is the riyal symbol checkbox in WooCommerce → Settings → General, stored in one option, `mizan_tools_settings`, which is removed when you delete the plugin (from every site, on a multisite network).
+No. Its settings are three checkboxes inside WooCommerce's own settings: the riyal symbol under General, and Arabic search and discounts on products with options under Products. They are stored in one option, `mizan_tools_settings`, which is removed when you delete the plugin (from every site, on a multisite network).
 
 == Screenshots ==
 
@@ -111,8 +132,15 @@ No. Its only setting is the riyal symbol checkbox in WooCommerce → Settings �
 
 == Changelog ==
 
-= 0.1.0 =
-* First release: Free Shipping Progress, Delivery Promise, WhatsApp Button, Business Trust Line, Sticky Add to Cart and Dark Mode Toggle blocks, two patterns, and an option that shows the new Saudi riyal symbol as the Unicode character U+20C1, drawn by the visitor's own fonts.
+= 1.0.0 =
+First release.
+
+* Six blocks: Free Shipping Progress, Delivery Promise, WhatsApp Button, Business Trust Line, Sticky Add to Cart and Dark Mode Toggle.
+* Three patterns: “Shipping, delivery and help”, “Business details”, and “Business details and dark mode”.
+* An option that shows the new Saudi riyal symbol as the Unicode character U+20C1, to the left of the number, on the storefront only.
+* An option for Arabic search that ignores diacritics and letter forms.
+* An option that shows a product with options at its cheapest option's price, beside that option's price before the discount.
+* A complete Arabic translation.
 
 == Copyright ==
 

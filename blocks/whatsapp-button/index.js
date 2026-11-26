@@ -5,11 +5,49 @@
 	'use strict';
 
 	var el = element.createElement;
+	var interpolate = element.createInterpolateElement;
 	var __ = i18n.__;
 	var PREFIX = 'wp-block-mizan-tools-whatsapp-button__';
 
+	var MESSAGE_LENGTH = 500;
+
+	// The country code the examples start with: the store's own, or Saudi Arabia's.
+	var countryCode = '+' + ( ( window.mizanToolsEditor && window.mizanToolsEditor.callingCode ) || '966' );
+
+	/**
+	 * A phone number reads left to right inside an Arabic sentence, so it goes
+	 * into the sentence as an element of its own, not as part of its text.
+	 */
+	function ltr( text ) {
+		return el( 'bdi', { dir: 'ltr' }, text );
+	}
+
+	/**
+	 * Reads a phone number as wa.me needs it. Mirrors
+	 * mizan_tools_whatsapp_number() in includes/whatsapp.php: keep the two
+	 * the same, so the editor warns exactly when the storefront shows nothing.
+	 */
 	function digits( phone ) {
-		return String( phone || '' ).replace( /\D+/g, '' ).replace( /^00/, '' );
+		var code = ( window.mizanToolsEditor && window.mizanToolsEditor.callingCode ) || '';
+		var number = String( phone || '' )
+			.replace( /[\u0660-\u0669]/g, function ( digit ) {
+				return String( digit.charCodeAt( 0 ) - 0x0660 );
+			} )
+			.replace( /[\u06F0-\u06F9]/g, function ( digit ) {
+				return String( digit.charCodeAt( 0 ) - 0x06f0 );
+			} )
+			.replace( /\D+/g, '' )
+			.replace( /^00/, '' );
+
+		if ( code && number ) {
+			if ( '0' === number.charAt( 0 ) ) {
+				number = code + number.replace( /^0+/, '' );
+			} else if ( 0 === number.indexOf( code + '0' ) ) {
+				number = code + number.slice( code.length ).replace( /^0+/, '' );
+			}
+		}
+
+		return number;
 	}
 
 	function icon( d, className ) {
@@ -25,7 +63,19 @@
 			var attributes = props.attributes;
 			var number = digits( attributes.phone );
 			var local = number.length >= 8 && '0' === number.charAt( 0 );
-			var valid = number.length >= 8 && ! local;
+			var tooLong = number.length > 15;
+			var valid = number.length >= 8 && ! local && ! tooLong;
+			var warning = __( 'Add your WhatsApp number in the block settings. Until then the button does not show on the storefront.', 'mizan-tools' );
+
+			if ( tooLong ) {
+				warning = __( 'A phone number has at most 15 digits, country code included. Until it is corrected the button does not show on the storefront.', 'mizan-tools' );
+			} else if ( local ) {
+				warning = interpolate(
+					/* translators: <code /> is replaced by the store's country code, such as +966. */
+					__( 'Write the number in international form, starting with the country code (such as <code />), not with 0. Until then the button does not show on the storefront.', 'mizan-tools' ),
+					{ code: ltr( countryCode ) }
+				);
+			}
 
 			function set( key ) {
 				return function ( value ) {
@@ -46,7 +96,17 @@
 						{ title: __( 'WhatsApp', 'mizan-tools' ) },
 						el( components.TextControl, {
 							label: __( 'WhatsApp number', 'mizan-tools' ),
-							help: __( 'The full number with the country code, e.g. +966 50 000 0000.', 'mizan-tools' ),
+							help: valid
+								? i18n.sprintf(
+										/* translators: %s: the WhatsApp link the button opens, such as wa.me/966500000000. */
+										__( 'The button opens %s.', 'mizan-tools' ),
+										'wa.me/' + number
+								  )
+								: interpolate(
+										/* translators: <number /> is replaced by an example phone number that starts with the store's country code. */
+										__( 'The full number with the country code, such as <number />.', 'mizan-tools' ),
+										{ number: ltr( countryCode + ' 50 000 0000' ) }
+								  ),
 							type: 'tel',
 							value: attributes.phone,
 							onChange: set( 'phone' ),
@@ -55,7 +115,8 @@
 						} ),
 						el( components.TextareaControl, {
 							label: __( 'Prefilled message (optional)', 'mizan-tools' ),
-							help: __( 'Shoppers can edit it before sending.', 'mizan-tools' ),
+							help: __( 'Shoppers can edit it before sending. Up to 500 characters.', 'mizan-tools' ),
+							maxLength: MESSAGE_LENGTH,
 							value: attributes.message,
 							onChange: set( 'message' ),
 							__nextHasNoMarginBottom: true,
@@ -79,9 +140,7 @@
 					el(
 						components.Notice,
 						{ status: 'warning', isDismissible: false },
-						local
-							? __( 'Write the number in international form, starting with the country code (such as +966), not with 0. Until then the button does not show on the storefront.', 'mizan-tools' )
-							: __( 'Add your WhatsApp number in the block settings. Until then the button does not show on the storefront.', 'mizan-tools' )
+						warning
 					),
 				el(
 					'span',

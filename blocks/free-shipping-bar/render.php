@@ -32,6 +32,8 @@ $mizan_tools_options = array(
 	'reached' => ! empty( $attributes['showWhenReached'] ),
 	// Lets view.js notice a page served from a cache that was built for another cart.
 	'cart'    => ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart->get_cart_hash() : '',
+	// With WP_DEBUG on, view.js says in the console when it could not refresh the bar.
+	'debug'   => defined( 'WP_DEBUG' ) && WP_DEBUG,
 );
 $mizan_tools_hidden  = 'not-needed' === $mizan_tools_status
 	|| ( 'empty' === $mizan_tools_status && ! $mizan_tools_options['empty'] )

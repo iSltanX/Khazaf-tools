@@ -2,13 +2,26 @@
  * Sticky Add to Cart: a bar fixed to the bottom of phone screens, above the
  * home indicator, that slides in while the main Add to cart button is out of
  * view. Space is kept at the end of the page so it never covers the footer.
+ *
+ * Where it sits. The bar rests on the bottom edge unless something else is
+ * already fixed there. A theme says so in one of two custom properties:
+ *
+ *   --site-bottom-bar-height    a neutral name any theme can set for the
+ *                               height of its own bottom bar (Mizan Store
+ *                               sets it for its mobile tab bar);
+ *   --mizan-tools-sticky-offset this block's own name, which wins when set.
+ *
+ * Both include the home indicator, so the bar adds no safe-area padding of
+ * its own when it sits above another bar.
  */
 .wp-block-mizan-tools-sticky-add-to-cart {
+	--mizan-tools-sticky-lift: var(--mizan-tools-sticky-offset, var(--site-bottom-bar-height, 0px));
+
 	position: fixed;
 	inset-inline: 0;
-	inset-block-end: var(--mizan-tools-sticky-offset, 0px);
+	inset-block-end: var(--mizan-tools-sticky-lift);
 	z-index: 90;
-	padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+	padding: 12px 16px calc(12px + max(0px, env(safe-area-inset-bottom, 0px) - var(--mizan-tools-sticky-lift)));
 	border-block-start: 1px solid var(--mizan-tools-line);
 	background: var(--mizan-tools-surface);
 	box-shadow: 0 -8px 24px color-mix(in srgb, CanvasText 8%, transparent);
@@ -43,6 +56,7 @@
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
+	flex: 1 1 0;
 	min-inline-size: 0;
 }
 
@@ -55,9 +69,14 @@
 	color: var(--mizan-tools-muted);
 }
 
+/* The price may take two lines (a range, or a price before and after a
+   discount, with wide text spacing), but one amount never breaks in two. */
 .wp-block-mizan-tools-sticky-add-to-cart__price {
 	font-weight: 700;
 	line-height: 1.3;
+}
+
+.wp-block-mizan-tools-sticky-add-to-cart__price .woocommerce-Price-amount {
 	white-space: nowrap;
 }
 
@@ -72,7 +91,8 @@
 }
 
 .wp-block-mizan-tools-sticky-add-to-cart__button {
-	flex: 1 0 auto;
+	flex: 0 1 auto;
+	max-inline-size: 60%;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -89,14 +109,27 @@
 	}
 }
 
+/* Room at the end of the page for the bar, and for whatever it sits on. */
 @media (max-width: 781px) {
 	body:has(.wp-block-mizan-tools-sticky-add-to-cart:not([hidden], .is-editor-preview)) {
-		padding-block-end: var(--mizan-tools-sticky-height, 80px);
+		padding-block-end: calc(var(--mizan-tools-sticky-height, 80px) + var(--mizan-tools-sticky-offset, var(--site-bottom-bar-height, 0px)));
 	}
 }
 
 body:has(.wp-block-mizan-tools-sticky-add-to-cart.is-always-shown:not([hidden], .is-editor-preview)) {
-	padding-block-end: var(--mizan-tools-sticky-height, 80px);
+	padding-block-end: calc(var(--mizan-tools-sticky-height, 80px) + var(--mizan-tools-sticky-offset, var(--site-bottom-bar-height, 0px)));
+}
+
+/* While the bar is showing, the browser keeps a focused field or link above
+   it when it scrolls to it (WCAG 2.2, Focus Not Obscured). */
+@media (max-width: 781px) {
+	:root:has(.wp-block-mizan-tools-sticky-add-to-cart.is-visible) {
+		scroll-padding-block-end: calc(var(--mizan-tools-sticky-height, 80px) + var(--mizan-tools-sticky-offset, var(--site-bottom-bar-height, 0px)));
+	}
+}
+
+:root:has(.wp-block-mizan-tools-sticky-add-to-cart.is-always-shown.is-visible) {
+	scroll-padding-block-end: calc(var(--mizan-tools-sticky-height, 80px) + var(--mizan-tools-sticky-offset, var(--site-bottom-bar-height, 0px)));
 }
 
 /* In the editor the block is an explanation in the flow of the template. */
