@@ -3,7 +3,7 @@
  * WhatsApp number: one reading of what the store owner typed, shared by the
  * storefront and the editor.
  *
- * wa.me needs the number in international form: the country code, then the
+ * The wa.me link needs the number in international form: the country code, then the
  * number without its leading zero, digits only. Store owners type it the way
  * they say it: with Arabic or Persian digits, with spaces and dashes, in the
  * local form (05…), or with the zero left in after the country code. Each of

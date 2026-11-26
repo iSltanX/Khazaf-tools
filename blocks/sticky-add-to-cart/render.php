@@ -28,7 +28,7 @@ if ( ! function_exists( 'wc_get_product' ) || ! is_singular( 'product' ) ) {
 }
 
 $mizan_tools_post_id = isset( $block->context['postId'] ) ? (int) $block->context['postId'] : get_queried_object_id();
-if ( $mizan_tools_post_id !== get_queried_object_id() ) {
+if ( get_queried_object_id() !== $mizan_tools_post_id ) {
 	return;
 }
 

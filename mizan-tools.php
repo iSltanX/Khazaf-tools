@@ -35,6 +35,8 @@ require_once MIZAN_TOOLS_DIR . 'includes/settings.php';
 require_once MIZAN_TOOLS_DIR . 'includes/currency.php';
 require_once MIZAN_TOOLS_DIR . 'includes/free-shipping.php';
 require_once MIZAN_TOOLS_DIR . 'includes/whatsapp.php';
+require_once MIZAN_TOOLS_DIR . 'includes/search.php';
+require_once MIZAN_TOOLS_DIR . 'includes/variable-discount.php';
 require_once MIZAN_TOOLS_DIR . 'includes/color-scheme.php';
 require_once MIZAN_TOOLS_DIR . 'includes/blocks.php';
 require_once MIZAN_TOOLS_DIR . 'includes/patterns.php';

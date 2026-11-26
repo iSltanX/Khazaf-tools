@@ -50,7 +50,7 @@ function mizan_tools_riyal_is_enabled() {
 /**
  * Tracks whether WooCommerce is building an email.
  *
- * @param int $change 1 on entering an email, -1 on leaving it, 0 to read.
+ * @param int  $change 1 on entering an email, -1 on leaving it, 0 to read.
  * @param bool $reset Whether to forget any email left open, as after one that failed.
  * @return int Depth; 0 when no email is being built.
  */

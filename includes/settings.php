@@ -41,13 +41,13 @@ function mizan_tools_general_settings( $settings ) {
 	$legacy  = isset( $symbols['SAR'] ) ? html_entity_decode( $symbols['SAR'], ENT_QUOTES, 'UTF-8' ) : 'SAR';
 
 	$field = array(
-		'title'    => __( 'Saudi riyal symbol', 'mizan-tools' ),
+		'title'             => __( 'Saudi riyal symbol', 'mizan-tools' ),
 		/* translators: %s: the symbol WooCommerce shows for the Saudi riyal by default. */
-		'desc'     => sprintf( __( 'Show the new Saudi riyal symbol instead of %s on the storefront', 'mizan-tools' ), $legacy ),
-		'desc_tip' => __( 'Applies only when the store currency is Saudi riyal (SAR). The symbol is the Unicode character U+20C1, drawn by the visitor’s own fonts: a device whose fonts lack it shows a box. It sits to the left of the number with a space, whatever the currency position. On product cards and pages, screen readers hear “Riyal”; in the cart, checkout and mini-cart they get the character itself. The dashboard, emails and the REST API keep the WooCommerce symbol.', 'mizan-tools' ),
-		'id'       => 'mizan_tools_settings[riyal_symbol]',
-		'type'     => 'checkbox',
-		'default'  => 'no',
+		'desc'              => sprintf( __( 'Show the new Saudi riyal symbol instead of %s on the storefront', 'mizan-tools' ), $legacy ),
+		'desc_tip'          => __( 'Applies only when the store currency is Saudi riyal (SAR). The symbol is the Unicode character U+20C1, drawn by the visitor’s own fonts: a device whose fonts lack it shows a box. It sits to the left of the number with a space, whatever the currency position. On product cards and pages, screen readers hear “Riyal”; in the cart, checkout and mini-cart they get the character itself. The dashboard, emails and the REST API keep the WooCommerce symbol.', 'mizan-tools' ),
+		'id'                => 'mizan_tools_settings[riyal_symbol]',
+		'type'              => 'checkbox',
+		'default'           => 'no',
 		// Without this, WooCommerce's installer saves the default under the
 		// id itself, as a stray option named "mizan_tools_settings[riyal_symbol]".
 		'skip_initial_save' => true,
@@ -69,3 +69,51 @@ function mizan_tools_general_settings( $settings ) {
 	return $result;
 }
 add_filter( 'woocommerce_general_settings', 'mizan_tools_general_settings' );
+
+/**
+ * Adds the plugin's product options at the end of Products > General.
+ *
+ * @param array  $settings Settings fields.
+ * @param string $section  Section id; empty for General.
+ * @return array
+ */
+function mizan_tools_product_settings( $settings, $section = '' ) {
+	if ( '' !== (string) $section ) {
+		return $settings;
+	}
+
+	$settings[] = array(
+		'title' => __( 'Mizan Tools', 'mizan-tools' ),
+		'type'  => 'title',
+		'desc'  => __( 'Both options are off until you turn them on.', 'mizan-tools' ),
+		'id'    => 'mizan_tools_product_options',
+	);
+
+	$settings[] = array(
+		'title'             => __( 'Arabic search', 'mizan-tools' ),
+		'desc'              => __( 'Find products whatever the diacritics and letter forms', 'mizan-tools' ),
+		'desc_tip'          => __( 'A shopper who types «دلة» finds «دلّة». The storefront search ignores diacritics and the tatweel, and reads أ إ آ as ا, ى as ي, and ة as ه. Every product is compared on every search, which suits a catalog of a few thousand products.', 'mizan-tools' ),
+		'id'                => 'mizan_tools_settings[arabic_search]',
+		'type'              => 'checkbox',
+		'default'           => 'no',
+		'skip_initial_save' => true,
+	);
+
+	$settings[] = array(
+		'title'             => __( 'Discounts on products with options', 'mizan-tools' ),
+		'desc'              => __( 'Show the cheapest option with its price before the discount', 'mizan-tools' ),
+		'desc_tip'          => __( 'WooCommerce shows a price range for a product with options, without the price before the discount. With this on, the product shows “From” and the price of its cheapest option, with that option’s regular price struck through. When the cheapest option is not discounted, the range stays.', 'mizan-tools' ),
+		'id'                => 'mizan_tools_settings[variable_discount]',
+		'type'              => 'checkbox',
+		'default'           => 'no',
+		'skip_initial_save' => true,
+	);
+
+	$settings[] = array(
+		'type' => 'sectionend',
+		'id'   => 'mizan_tools_product_options',
+	);
+
+	return $settings;
+}
+add_filter( 'woocommerce_get_settings_products', 'mizan_tools_product_settings', 10, 2 );
