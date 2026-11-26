@@ -1,5 +1,5 @@
 === Mizan Tools ===
-Contributors: bysultan
+Contributors: bysltan
 Tags: woocommerce, free shipping, whatsapp, dark mode, saudi riyal
 Requires at least: 7.1
 Tested up to: 7.1
