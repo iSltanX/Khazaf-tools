@@ -5,10 +5,22 @@
 	'use strict';
 
 	var el = element.createElement;
+	var interpolate = element.createInterpolateElement;
 	var __ = i18n.__;
 	var PREFIX = 'wp-block-mizan-tools-whatsapp-button__';
 
 	var MESSAGE_LENGTH = 500;
+
+	// The country code the examples start with: the store's own, or Saudi Arabia's.
+	var countryCode = '+' + ( ( window.mizanToolsEditor && window.mizanToolsEditor.callingCode ) || '966' );
+
+	/**
+	 * A phone number reads left to right inside an Arabic sentence, so it goes
+	 * into the sentence as an element of its own, not as part of its text.
+	 */
+	function ltr( text ) {
+		return el( 'bdi', { dir: 'ltr' }, text );
+	}
 
 	/**
 	 * Reads a phone number as wa.me needs it. Mirrors
@@ -58,7 +70,11 @@
 			if ( tooLong ) {
 				warning = __( 'A phone number has at most 15 digits, country code included. Until it is corrected the button does not show on the storefront.', 'mizan-tools' );
 			} else if ( local ) {
-				warning = __( 'Write the number in international form, starting with the country code (such as +966), not with 0. Until then the button does not show on the storefront.', 'mizan-tools' );
+				warning = interpolate(
+					/* translators: <code /> is replaced by the store's country code, such as +966. */
+					__( 'Write the number in international form, starting with the country code (such as <code />), not with 0. Until then the button does not show on the storefront.', 'mizan-tools' ),
+					{ code: ltr( countryCode ) }
+				);
 			}
 
 			function set( key ) {
@@ -86,7 +102,11 @@
 										__( 'The button opens %s.', 'mizan-tools' ),
 										'wa.me/' + number
 								  )
-								: __( 'The full number with the country code, e.g. +966 50 000 0000.', 'mizan-tools' ),
+								: interpolate(
+										/* translators: <number /> is replaced by an example phone number that starts with the store's country code. */
+										__( 'The full number with the country code, such as <number />.', 'mizan-tools' ),
+										{ number: ltr( countryCode + ' 50 000 0000' ) }
+								  ),
 							type: 'tel',
 							value: attributes.phone,
 							onChange: set( 'phone' ),

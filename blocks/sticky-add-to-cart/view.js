@@ -133,6 +133,26 @@
 			root.style.setProperty( '--mizan-tools-sticky-height', bar.offsetHeight + 'px' );
 		} );
 
+		// Browsers differ on when they scroll to a focused control: some leave
+		// one that is already partly in view where it is, with its lower edge
+		// under the bar. Ask for the nearest position then; it honors the
+		// scroll padding that style.css sets while the bar is showing.
+		document.addEventListener( 'focusin', function ( event ) {
+			var control = event.target;
+			var edge = bar.getBoundingClientRect();
+
+			if ( ! bar.classList.contains( 'is-visible' ) || ! edge.height || ! control || ! control.getBoundingClientRect || bar.contains( control ) ) {
+				return;
+			}
+
+			var box = control.getBoundingClientRect();
+
+			// Only what can fit above the bar; a taller element stays put.
+			if ( box.bottom > edge.top && box.top < edge.bottom && box.height < edge.top ) {
+				control.scrollIntoView( { block: 'nearest', inline: 'nearest' } );
+			}
+		} );
+
 		if ( ! form || ! button ) {
 			return;
 		}

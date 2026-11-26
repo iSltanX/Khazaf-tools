@@ -41,13 +41,13 @@ The plugin prints the symbol as the Unicode character U+20C1 (SAUDI RIYAL SIGN, 
 
 * **Position.** The symbol sits to the left of the number, with a space, in Arabic and in English, as the Saudi Central Bank's guideline asks, whatever your “Currency position” setting.
 * **Where.** On the storefront and in the WooCommerce Store API, which the cart, checkout and mini-cart blocks read. The dashboard, the emails WooCommerce builds, the REST API (wc/v3), scheduled tasks and WP-CLI keep the WooCommerce symbol.
-* **Screen readers.** On product cards and product pages the character is named “Riyal”, and in the text WooCommerce writes for screen readers beside a discounted price or a price range it becomes the word. In the cart, checkout and mini-cart, WooCommerce builds the price in the browser from the bare character, which a screen reader names only if its speech data already knows it.
+* **Screen readers.** On product cards and product pages the character is named “Riyal”, and in the text WooCommerce writes for screen readers beside a discounted price or a price range it becomes the word. In the cart, checkout and mini-cart, and in the fields of the price filter, WooCommerce builds the price in the browser from the bare character, which a screen reader names only if its speech data already knows it.
 
 **Accessibility**
 
 * Every control is a real button or link, reachable with the keyboard, with a visible focus outline from your theme.
 * The free-shipping bar is a labelled progress bar with a text value, and changes are announced politely.
-* While the sticky bar is showing, the browser keeps a focused field or link above it when it scrolls to it.
+* While the sticky bar is showing, a field or link that takes focus is moved clear of it.
 * Links that open a new tab say so to screen readers and show an icon.
 * Animations respect the reduced-motion preference, and high-contrast modes keep the bar and the riyal symbol visible.
 

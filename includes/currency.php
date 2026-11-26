@@ -298,7 +298,9 @@ add_filter( 'woocommerce_get_price_html', 'mizan_tools_riyal_spoken', 20 );
  * @return void
  */
 function mizan_tools_riyal_styles() {
-	if ( 'SAR' !== get_woocommerce_currency() || ! mizan_tools_riyal_replaces() ) {
+	// The plugin stays loaded when WooCommerce stops (a failed update, recovery
+	// mode, a command that deactivates it): nothing here may assume it is there.
+	if ( ! function_exists( 'get_woocommerce_currency' ) || 'SAR' !== get_woocommerce_currency() || ! mizan_tools_riyal_replaces() ) {
 		return;
 	}
 

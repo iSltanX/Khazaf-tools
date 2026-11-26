@@ -73,13 +73,16 @@ function mizan_tools_variable_price_html( $price_html, $product ) {
 		return $price_html;
 	}
 
-	$price = wc_format_sale_price( $regular, $lowest );
+	// "From" belongs to the price asked now, so it sits with it, after the
+	// struck-through one: a screen reader hears "Original price was 420.
+	// Current price is from 365", not "from" before a price nobody pays.
+	$current = $lowest;
 
 	if ( $from ) {
-		/* translators: %s: the price of a product's cheapest option, with that option's regular price struck through before it. */
-		$price = sprintf( __( 'From %s', 'mizan-tools' ), $price );
+		/* translators: %s: the price of a product's cheapest option. */
+		$current = sprintf( __( 'From %s', 'mizan-tools' ), wc_price( $lowest ) );
 	}
 
-	return $price . $product->get_price_suffix();
+	return wc_format_sale_price( $regular, $current ) . $product->get_price_suffix();
 }
 add_filter( 'woocommerce_variable_price_html', 'mizan_tools_variable_price_html', 10, 2 );

@@ -2,6 +2,8 @@
 /**
  * Logic tests for Mizan Tools, run inside a real store.
  *
+ * Run them with WP-CLI:
+ *
  *   wp eval-file wp-content/plugins/mizan-tools/tools/run-tests.php
  *
  * What it needs: a development site with WooCommerce and Mizan Tools active
@@ -9,6 +11,11 @@
  * when it ends: one shipping zone for Antarctica with a flat rate and a free
  * shipping method, a few products, and two coupons. It changes no setting:
  * the plugin's options are switched through filters for the length of the run.
+ *
+ * Run it a second time with WooCommerce deactivated and Mizan Tools still
+ * active: it then checks one thing only, that the plugin stays silent and
+ * breaks nothing when WooCommerce is not there (a failed update, recovery
+ * mode, a command that deactivates it).
  *
  * What it checks:
  *
@@ -38,8 +45,8 @@ if ( ! defined( 'ABSPATH' ) || ! defined( 'WP_CLI' ) || ! WP_CLI ) {
 	exit( 1 );
 }
 
-if ( ! function_exists( 'WC' ) || ! function_exists( 'mizan_tools_free_shipping_state' ) ) {
-	echo "WooCommerce and Mizan Tools must both be active.\n";
+if ( ! function_exists( 'mizan_tools_free_shipping_state' ) ) {
+	echo "Mizan Tools must be active.\n";
 	exit( 1 );
 }
 
@@ -49,9 +56,95 @@ $results = array(
 );
 
 $check = static function ( $name, $ok, $detail = '' ) use ( &$results ) {
-	$results[ $ok ? 'pass' : 'fail' ]++;
+	++$results[ $ok ? 'pass' : 'fail' ];
 	echo ( $ok ? 'PASS  ' : 'FAIL  ' ) . $name . ( '' !== $detail && ! $ok ? '   [' . $detail . ']' : '' ) . "\n";
 };
+
+/*
+ * Without WooCommerce: every path a storefront request takes through the
+ * plugin must end quietly. A call to a WooCommerce function with no guard
+ * would be a fatal error on every page of the site.
+ */
+if ( ! function_exists( 'WC' ) ) {
+	echo "Without WooCommerce\n";
+
+	$quiet = static function ( $name, $run ) use ( $check ) {
+		try {
+			$run();
+			$check( $name, true );
+		} catch ( Throwable $error ) {
+			$check( $name, false, $error->getMessage() . ' in ' . basename( $error->getFile() ) . ':' . $error->getLine() );
+		}
+	};
+
+	// The riyal option on, since its code runs on every page when it is.
+	$with_riyal = static function ( $value ) {
+		return array_merge( is_array( $value ) ? $value : array(), array( 'riyal_symbol' => 'yes' ) );
+	};
+	add_filter( 'option_mizan_tools_settings', $with_riyal );
+	add_filter( 'default_option_mizan_tools_settings', $with_riyal );
+
+	$quiet(
+		'the page head: styles and scripts are enqueued',
+		static function () {
+			do_action( 'wp_enqueue_scripts' );
+		}
+	);
+
+	foreach ( array( 'free-shipping-bar', 'delivery-promise', 'whatsapp-button', 'trust-line', 'sticky-add-to-cart', 'color-scheme-toggle' ) as $block_name ) {
+		$quiet(
+			"the {$block_name} block renders",
+			static function () use ( $block_name ) {
+				do_blocks( '<!-- wp:mizan-tools/' . $block_name . ' {"phone":"0501234567","title":"Delivery","details":"Two days","crNumber":"1010000000"} /-->' );
+			}
+		);
+	}
+
+	$quiet(
+		'the free-shipping state is empty',
+		static function () {
+			if ( null !== mizan_tools_free_shipping_state() ) {
+				throw new RuntimeException( 'a state without WooCommerce' );
+			}
+		}
+	);
+	$quiet(
+		'the free-shipping REST route answers',
+		static function () {
+			rest_do_request( new WP_REST_Request( 'GET', '/mizan-tools/v1/free-shipping' ) );
+		}
+	);
+	$quiet(
+		'a WhatsApp number is still read',
+		static function () {
+			if ( '966501234567' !== mizan_tools_whatsapp_number( '+966 50 123 4567' ) ) {
+				throw new RuntimeException( 'the number changed' );
+			}
+		}
+	);
+	$quiet(
+		'a search runs',
+		static function () {
+			new WP_Query(
+				array(
+					's'              => 'دلة',
+					'posts_per_page' => 1,
+				)
+			);
+		}
+	);
+	$quiet(
+		'the options WooCommerce would read can be read',
+		static function () {
+			get_option( 'woocommerce_currency_pos' );
+			apply_filters( 'woocommerce_currency_symbol', 'ر.س', 'SAR' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's own filter, applied to see that the plugin's callback survives without WooCommerce.
+		}
+	);
+
+	echo "\n" . $results['pass'] . ' passed, ' . $results['fail'] . " failed.\n";
+
+	exit( $results['fail'] ? 1 : 0 );
+}
 
 // The plugin's options for the length of the run, without saving anything.
 $options = array();
@@ -102,7 +195,13 @@ try {
 	add_filter(
 		'woocommerce_countries_shipping_countries',
 		static function ( $countries ) {
-			return array_merge( $countries, array( 'AQ' => 'Antarctica', 'BV' => 'Bouvet Island' ) );
+			return array_merge(
+				$countries,
+				array(
+					'AQ' => 'Antarctica',
+					'BV' => 'Bouvet Island',
+				)
+			);
 		}
 	);
 
@@ -315,20 +414,20 @@ try {
 	if ( '' !== $code ) {
 		$number = $code . '501234567';
 		$typed  = array(
-			'+' . $code . ' 0501234567'                => 'a zero left in after the country code',
-			'00' . $code . '501234567'                 => 'the 00 prefix',
-			'0501234567'                               => 'the local form',
-			'+' . $code . '-50-123-4567'               => 'dashes',
+			'+' . $code . ' 0501234567'  => 'a zero left in after the country code',
+			'00' . $code . '501234567'   => 'the 00 prefix',
+			'0501234567'                 => 'the local form',
+			'+' . $code . '-50-123-4567' => 'dashes',
 		);
 
 		foreach ( $typed as $input => $label ) {
-			$check( $label . ': ' . $input, $number === mizan_tools_whatsapp_number( $input ), mizan_tools_whatsapp_number( $input ) );
+			$check( $label . ': ' . $input, mizan_tools_whatsapp_number( $input ) === $number, mizan_tools_whatsapp_number( $input ) );
 		}
 
 		$arabic  = str_replace( array( '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ), array( '٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩' ), '0501234567' );
 		$persian = str_replace( array( '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ), array( '۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹' ), '+' . $code . '501234567' );
-		$check( 'Arabic digits, local form', $number === mizan_tools_whatsapp_number( $arabic ), mizan_tools_whatsapp_number( $arabic ) );
-		$check( 'Persian digits, international form', $number === mizan_tools_whatsapp_number( $persian ), mizan_tools_whatsapp_number( $persian ) );
+		$check( 'Arabic digits, local form', mizan_tools_whatsapp_number( $arabic ) === $number, mizan_tools_whatsapp_number( $arabic ) );
+		$check( 'Persian digits, international form', mizan_tools_whatsapp_number( $persian ) === $number, mizan_tools_whatsapp_number( $persian ) );
 	}
 
 	$check( 'another country is left as typed', '447700900123' === mizan_tools_whatsapp_number( '+44 7700 900123' ) );
@@ -432,6 +531,15 @@ try {
 			&& false !== strpos( $shown, $displayed( $small_one, 420 ) )
 			&& false !== strpos( $shown, $displayed( $small_one, 365 ) )
 			&& false === strpos( $shown, $displayed( $large_one, 590 ) ),
+		wp_strip_all_tags( $shown )
+	);
+
+	// "From" goes with the price asked now, inside <ins>, after the struck-through one.
+	/* translators: %s: the price of a product's cheapest option. */
+	$from_word = trim( sprintf( __( 'From %s', 'mizan-tools' ), '' ) );
+	$check(
+		'on: "From" sits with the current price, after the earlier one',
+		1 === preg_match( '#<del[^>]*>.*</del>.*<ins[^>]*>\\s*' . preg_quote( $from_word, '#' ) . '#us', $shown ),
 		wp_strip_all_tags( $shown )
 	);
 

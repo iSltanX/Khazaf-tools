@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Mizan Tools 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mizan-tools\n"
-"POT-Creation-Date: 2026-11-26T16:19:55+00:00\n"
+"POT-Creation-Date: 2026-11-26T19:26:22+00:00\n"
 "PO-Revision-Date: 2026-11-26 06:52+0000\n"
 "Last-Translator: Sultan\n"
 "Language-Team: Arabic\n"
@@ -71,7 +71,7 @@ msgstr "تحقّق من المنشأة"
 msgid "(opens in a new tab)"
 msgstr "(يُفتح في علامة تبويب جديدة)"
 
-#: blocks/whatsapp-button/render.php:37 blocks/whatsapp-button/index.js:137
+#: blocks/whatsapp-button/render.php:37 blocks/whatsapp-button/index.js:157
 msgid "Chat on WhatsApp"
 msgstr "راسلنا في واتساب"
 
@@ -79,24 +79,24 @@ msgstr "راسلنا في واتساب"
 msgid "Riyal"
 msgstr "ريال"
 
-#: includes/free-shipping.php:209
+#: includes/free-shipping.php:212
 msgid "Your order qualifies for <strong>free shipping</strong>."
 msgstr "طلبك يستحق <strong>الشحن المجاني</strong>."
 
 #. translators: %s: amount left to reach free shipping, with currency.
-#: includes/free-shipping.php:213 blocks/free-shipping-bar/index.js:94
+#: includes/free-shipping.php:216 blocks/free-shipping-bar/index.js:94
 #, php-format
 msgid "Add %s to get <strong>free shipping</strong>."
 msgstr "أضف %s لتحصل على <strong>شحن مجاني</strong>."
 
 #. translators: %s: minimum order amount for free shipping, with currency.
-#: includes/free-shipping.php:217
+#: includes/free-shipping.php:220
 #, php-format
 msgid "Free shipping on orders over %s."
 msgstr "شحن مجاني للطلبات فوق %s."
 
 #. translators: 1: cart total counted toward free shipping. 2: minimum order amount for free shipping. Both include the currency.
-#: includes/free-shipping.php:232
+#: includes/free-shipping.php:235
 #, php-format
 msgid "%1$s of %2$s"
 msgstr "%1$s من %2$s"
@@ -172,8 +172,8 @@ msgstr "اعرض أرخص خيار مع سعره قبل الخصم"
 msgid "WooCommerce shows a price range for a product with options, without the price before the discount. With this on, the product shows “From” and the price of its cheapest option, with that option’s regular price struck through. When the cheapest option is not discounted, the range stays."
 msgstr "يعرض WooCommerce للمنتج ذي الخيارات نطاق سعر بلا السعر قبل الخصم. مع هذا الخيار يعرض المنتج «من» وسعر أرخص خياراته، وبجانبه السعر الأصلي لذلك الخيار نفسه مشطوبًا. وإن لم يكن أرخص الخيارات مخفّضًا بقي النطاق."
 
-#. translators: %s: the price of a product's cheapest option, with that option's regular price struck through before it.
-#: includes/variable-discount.php:80
+#. translators: %s: the price of a product's cheapest option.
+#: includes/variable-discount.php:83
 #, php-format
 msgid "From %s"
 msgstr "من %s"
@@ -350,7 +350,7 @@ msgstr "نص الرابط"
 msgid "Leave empty for “Verify this business”."
 msgstr "اتركه فارغًا لتظهر عبارة «تحقّق من المنشأة»."
 
-#: blocks/trust-line/index.js:72 blocks/whatsapp-button/index.js:111
+#: blocks/trust-line/index.js:72 blocks/whatsapp-button/index.js:131
 msgid "Open in a new tab"
 msgstr "افتحه في علامة تبويب جديدة"
 
@@ -366,52 +366,54 @@ msgstr "سطر الثقة"
 msgid "Add your commercial registration and VAT numbers in the block settings."
 msgstr "أضف رقم السجل التجاري والرقم الضريبي من إعدادات المكوّن."
 
-#: blocks/whatsapp-button/index.js:56
+#: blocks/whatsapp-button/index.js:68
 msgid "Add your WhatsApp number in the block settings. Until then the button does not show on the storefront."
 msgstr "أضف رقم واتساب من إعدادات المكوّن. ولن يظهر الزر في واجهة المتجر قبل ذلك."
 
-#: blocks/whatsapp-button/index.js:59
+#: blocks/whatsapp-button/index.js:71
 msgid "A phone number has at most 15 digits, country code included. Until it is corrected the button does not show on the storefront."
 msgstr "رقم الهاتف لا يزيد على 15 خانة مع رمز الدولة. ولن يظهر الزر في واجهة المتجر حتى يُصحَّح."
 
-#: blocks/whatsapp-button/index.js:61
-msgid "Write the number in international form, starting with the country code (such as +966), not with 0. Until then the button does not show on the storefront."
-msgstr "اكتب الرقم بالصيغة الدولية مبتدئًا برمز الدولة (مثل ‎+966) لا بالصفر. ولن يظهر الزر في واجهة المتجر قبل ذلك."
+#. translators: <code /> is replaced by the store's country code, such as +966.
+#: blocks/whatsapp-button/index.js:75
+msgid "Write the number in international form, starting with the country code (such as <code />), not with 0. Until then the button does not show on the storefront."
+msgstr "اكتب الرقم بالصيغة الدولية مبتدئًا برمز الدولة (مثل <code />) لا بالصفر. ولن يظهر الزر في واجهة المتجر قبل ذلك."
 
-#: blocks/whatsapp-button/index.js:80
+#: blocks/whatsapp-button/index.js:96
 msgid "WhatsApp"
 msgstr "واتساب"
 
-#: blocks/whatsapp-button/index.js:82
+#: blocks/whatsapp-button/index.js:98
 msgid "WhatsApp number"
 msgstr "رقم واتساب"
 
 #. translators: %s: the WhatsApp link the button opens, such as wa.me/966500000000.
-#: blocks/whatsapp-button/index.js:86
+#: blocks/whatsapp-button/index.js:102
 msgid "The button opens %s."
 msgstr "الزر يفتح %s."
 
-#: blocks/whatsapp-button/index.js:89
-msgid "The full number with the country code, e.g. +966 50 000 0000."
-msgstr "الرقم كاملًا مع رمز الدولة، مثل ‎+966 50 000 0000."
+#. translators: <number /> is replaced by an example phone number that starts with the store's country code.
+#: blocks/whatsapp-button/index.js:107
+msgid "The full number with the country code, such as <number />."
+msgstr "الرقم كاملًا مع رمز الدولة، مثل <number />."
 
-#: blocks/whatsapp-button/index.js:97
+#: blocks/whatsapp-button/index.js:117
 msgid "Prefilled message (optional)"
 msgstr "رسالة جاهزة (اختيارية)"
 
-#: blocks/whatsapp-button/index.js:98
+#: blocks/whatsapp-button/index.js:118
 msgid "Shoppers can edit it before sending. Up to 500 characters."
 msgstr "يستطيع المشتري تعديلها قبل الإرسال. حتى 500 حرف."
 
-#: blocks/whatsapp-button/index.js:105
+#: blocks/whatsapp-button/index.js:125
 msgid "Show the number on the button"
 msgstr "أظهر الرقم على الزر"
 
-#: blocks/whatsapp-button/index.js:112
+#: blocks/whatsapp-button/index.js:132
 msgid "Screen reader users hear that the link opens a new tab, and an icon shows it."
 msgstr "ينطق قارئ الشاشة أن الرابط يُفتح في علامة تبويب جديدة، وتدل على ذلك أيقونة."
 
-#: blocks/whatsapp-button/index.js:138
+#: blocks/whatsapp-button/index.js:158
 msgid "Button text"
 msgstr "نص الزر"
 
