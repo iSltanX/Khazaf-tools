@@ -80,7 +80,12 @@ function mizan_tools_variable_price_html( $price_html, $product ) {
 
 	if ( $from ) {
 		/* translators: %s: the price of a product's cheapest option. */
-		$current = sprintf( __( 'From %s', 'mizan-tools' ), wc_price( $lowest ) );
+		$label = sprintf( __( 'From %s', 'mizan-tools' ), '{price}' );
+
+		// "From" stays on the line of its price: on a narrow card the two
+		// would otherwise part, the word ending one line and the number
+		// starting the next.
+		$current = str_replace( array( ' ', '{price}' ), array( '&nbsp;', wc_price( $lowest ) ), $label );
 	}
 
 	return wc_format_sale_price( $regular, $current ) . $product->get_price_suffix();

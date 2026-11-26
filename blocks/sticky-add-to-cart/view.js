@@ -117,8 +117,37 @@
 		root.style.setProperty( '--mizan-tools-sticky-height', bar.offsetHeight + 'px' );
 		followPrice( bar );
 
+		// Browsers differ on when they scroll to a focused control, and on the
+		// box they scroll into view: some leave a control that is already
+		// partly in view where it is, with its lower edge under the bar. Then
+		// the page is moved by exactly what the bar covers, and a little air.
+		function clear( control ) {
+			var edge = bar.getBoundingClientRect();
+			var air = 8;
+
+			if ( ! bar.classList.contains( 'is-visible' ) || ! edge.height || ! control || control === document.body || ! control.getBoundingClientRect || bar.contains( control ) ) {
+				return;
+			}
+
+			var box = control.getBoundingClientRect();
+			var covered = box.bottom - edge.top;
+
+			// Only what can fit above the bar; a taller element stays put.
+			if ( covered >= 1 && box.top < edge.bottom && box.height + air < edge.top ) {
+				window.scrollBy( 0, Math.ceil( covered ) + air );
+			}
+		}
+
 		function show( visible ) {
 			bar.classList.toggle( 'is-visible', visible );
+
+			// The bar can appear after the page scrolled to a focused control,
+			// when that scroll took the main button out of view: look again.
+			if ( visible && window.requestAnimationFrame ) {
+				window.requestAnimationFrame( function () {
+					clear( document.activeElement );
+				} );
+			}
 		}
 
 		if ( target && window.IntersectionObserver ) {
@@ -133,24 +162,22 @@
 			root.style.setProperty( '--mizan-tools-sticky-height', bar.offsetHeight + 'px' );
 		} );
 
-		// Browsers differ on when they scroll to a focused control: some leave
-		// one that is already partly in view where it is, with its lower edge
-		// under the bar. Ask for the nearest position then; it honors the
-		// scroll padding that style.css sets while the bar is showing.
+		// Some browsers scroll to the control after the focus event, and to a
+		// text field once more when they place the caret. So the check runs
+		// now and again shortly after, while the control still has focus. It
+		// stops there: later the shopper's own scrolling is left alone.
 		document.addEventListener( 'focusin', function ( event ) {
 			var control = event.target;
-			var edge = bar.getBoundingClientRect();
 
-			if ( ! bar.classList.contains( 'is-visible' ) || ! edge.height || ! control || ! control.getBoundingClientRect || bar.contains( control ) ) {
-				return;
-			}
+			clear( control );
 
-			var box = control.getBoundingClientRect();
-
-			// Only what can fit above the bar; a taller element stays put.
-			if ( box.bottom > edge.top && box.top < edge.bottom && box.height < edge.top ) {
-				control.scrollIntoView( { block: 'nearest', inline: 'nearest' } );
-			}
+			[ 60, 180, 360 ].forEach( function ( delay ) {
+				window.setTimeout( function () {
+					if ( control === document.activeElement ) {
+						clear( control );
+					}
+				}, delay );
+			} );
 		} );
 
 		if ( ! form || ! button ) {
