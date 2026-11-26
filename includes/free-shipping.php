@@ -1,0 +1,267 @@
+<?php
+/**
+ * Free-shipping progress: the threshold comes from the store's real shipping
+ * settings, never from a number typed into the block.
+ *
+ * The rule is the “Free shipping” method of the shipping zone that matches the
+ * customer's shipping address (or the store's base address before the
+ * customer gives one), when that method is enabled and requires a minimum
+ * order amount. The cart total is measured the way WooCommerce measures it
+ * when it decides whether free shipping is available.
+ *
+ * @package mizan-tools
+ * @author Sultan <https://bysltan.com/themes>
+ * @license GPL-2.0-or-later
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Finds the free-shipping rule that applies to the current customer.
+ *
+ * @return array|null { min_amount: float, requires: string, ignore_discounts: bool, zone: string } or null when no rule applies.
+ */
+function mizan_tools_free_shipping_rule() {
+	static $rule = false;
+
+	if ( false !== $rule ) {
+		return $rule;
+	}
+
+	$rule = null;
+
+	if ( ! class_exists( 'WC_Shipping_Zones' ) || ! function_exists( 'wc_shipping_enabled' ) || ! wc_shipping_enabled() ) {
+		return $rule;
+	}
+
+	$base        = wc_get_base_location();
+	$destination = array(
+		'country'  => $base['country'],
+		'state'    => $base['state'],
+		'postcode' => '',
+		'city'     => '',
+		'address'  => '',
+	);
+
+	if ( function_exists( 'WC' ) && WC()->customer && WC()->customer->get_shipping_country() ) {
+		$destination['country']  = WC()->customer->get_shipping_country();
+		$destination['state']    = WC()->customer->get_shipping_state();
+		$destination['postcode'] = WC()->customer->get_shipping_postcode();
+		$destination['city']     = WC()->customer->get_shipping_city();
+	}
+
+	$zone = WC_Shipping_Zones::get_zone_matching_package( array( 'destination' => $destination ) );
+
+	$candidate = null;
+
+	foreach ( $zone->get_shipping_methods( true ) as $method ) {
+		if ( 'free_shipping' !== $method->id ) {
+			continue;
+		}
+
+		// Free shipping without conditions: every order already ships free, so there is nothing to count toward.
+		if ( '' === (string) $method->requires ) {
+			return $rule;
+		}
+
+		if ( ! in_array( $method->requires, array( 'min_amount', 'either' ), true ) ) {
+			continue;
+		}
+
+		$min_amount = (float) wc_format_decimal( $method->min_amount );
+		if ( $min_amount <= 0 ) {
+			continue;
+		}
+
+		if ( null === $candidate || $min_amount < $candidate['min_amount'] ) {
+			$candidate = array(
+				'min_amount'       => $min_amount,
+				'requires'         => $method->requires,
+				'ignore_discounts' => 'yes' === $method->ignore_discounts,
+				'zone'             => $zone->get_zone_name(),
+			);
+		}
+	}
+
+	$rule = $candidate;
+
+	return $rule;
+}
+
+/**
+ * Measures the cart against the free-shipping rule.
+ *
+ * @return array|null Progress state, or null when no rule applies.
+ */
+function mizan_tools_free_shipping_state() {
+	$rule = mizan_tools_free_shipping_rule();
+	if ( ! $rule ) {
+		return null;
+	}
+
+	$cart        = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart : null;
+	$count       = 0;
+	$total       = 0.0;
+	$has_coupon  = false;
+	$needs_items = true;
+
+	if ( $cart ) {
+		$count = $cart->get_cart_contents_count();
+		$total = (float) $cart->get_displayed_subtotal();
+
+		if ( ! $rule['ignore_discounts'] ) {
+			$total -= (float) $cart->get_discount_total();
+			if ( $cart->display_prices_including_tax() ) {
+				$total -= (float) $cart->get_discount_tax();
+			}
+		}
+
+		$total = round( $total, wc_get_price_decimals() );
+
+		if ( 'either' === $rule['requires'] ) {
+			foreach ( $cart->get_coupons() as $coupon ) {
+				if ( $coupon->is_valid() && $coupon->get_free_shipping() ) {
+					$has_coupon = true;
+					break;
+				}
+			}
+		}
+
+		$needs_items = 0 === $count || $cart->needs_shipping();
+	}
+
+	$threshold = $rule['min_amount'];
+	$remaining = max( 0, $threshold - $total );
+
+	if ( ! $needs_items ) {
+		$status = 'not-needed';
+	} elseif ( 0 === $count ) {
+		$status = 'empty';
+	} elseif ( $has_coupon || $remaining <= 0 ) {
+		$status = 'reached';
+	} else {
+		$status = 'progress';
+	}
+
+	return array(
+		'status'    => $status,
+		'threshold' => $threshold,
+		'total'     => $total,
+		'remaining' => $remaining,
+		'percent'   => 'reached' === $status ? 100 : min( 100, max( 0, round( $total / $threshold * 100, 1 ) ) ),
+	);
+}
+
+/**
+ * Price as plain text, for attributes read by screen readers. The new riyal
+ * symbol is spelled out as its spoken name, which lives in an attribute of
+ * its markup and would be lost with the tags.
+ *
+ * @param float $amount Amount.
+ * @return string
+ */
+function mizan_tools_plain_price( $amount ) {
+	$html = str_replace( mizan_tools_riyal_markup(), esc_html__( 'Riyal', 'mizan-tools' ), wc_price( $amount ) );
+
+	return trim( html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' ) );
+}
+
+/**
+ * The tags allowed in a free-shipping message.
+ *
+ * @return array
+ */
+function mizan_tools_free_shipping_allowed_html() {
+	return array(
+		'strong' => array(),
+		'span'   => array(
+			'class'       => true,
+			'aria-hidden' => true,
+			'translate'   => true,
+			'dir'         => true,
+			'role'        => true,
+			'aria-label'  => true,
+		),
+		'bdi'    => array(),
+	);
+}
+
+/**
+ * Builds what the block shows for a progress state.
+ *
+ * @param array $state Result of mizan_tools_free_shipping_state().
+ * @return array { message: string, now: float, max: float, valuetext: string, percent: float }
+ */
+function mizan_tools_free_shipping_view( $state ) {
+	switch ( $state['status'] ) {
+		case 'reached':
+			$message = __( 'Your order qualifies for <strong>free shipping</strong>.', 'mizan-tools' );
+			break;
+		case 'progress':
+			/* translators: %s: amount left to reach free shipping, with currency. */
+			$message = sprintf( __( 'Add %s to get <strong>free shipping</strong>.', 'mizan-tools' ), wc_price( $state['remaining'] ) );
+			break;
+		case 'empty':
+			/* translators: %s: minimum order amount for free shipping, with currency. */
+			$message = sprintf( __( 'Free shipping on orders over %s.', 'mizan-tools' ), wc_price( $state['threshold'] ) );
+			break;
+		default:
+			$message = '';
+	}
+
+	$now = min( $state['total'], $state['threshold'] );
+
+	return array(
+		'status'    => $state['status'],
+		'message'   => wp_kses( $message, mizan_tools_free_shipping_allowed_html() ),
+		'now'       => $now,
+		'max'       => $state['threshold'],
+		'percent'   => $state['percent'],
+		/* translators: 1: cart total counted toward free shipping. 2: minimum order amount for free shipping. Both include the currency. */
+		'valuetext' => sprintf( __( '%1$s of %2$s', 'mizan-tools' ), mizan_tools_plain_price( $now ), mizan_tools_plain_price( $state['threshold'] ) ),
+	);
+}
+
+/**
+ * Registers the read-only route the block calls after the cart changes.
+ *
+ * It returns only the current visitor's own progress, built from their
+ * session cart, and sends nothing outside the site.
+ *
+ * @return void
+ */
+function mizan_tools_register_free_shipping_route() {
+	register_rest_route(
+		'mizan-tools/v1',
+		'/free-shipping',
+		array(
+			'methods'             => WP_REST_Server::READABLE,
+			'callback'            => 'mizan_tools_free_shipping_route',
+			'permission_callback' => '__return_true',
+		)
+	);
+}
+add_action( 'rest_api_init', 'mizan_tools_register_free_shipping_route' );
+
+/**
+ * Responds with the visitor's free-shipping progress.
+ *
+ * @return WP_REST_Response
+ */
+function mizan_tools_free_shipping_route() {
+	if ( function_exists( 'wc_load_cart' ) && function_exists( 'WC' ) && null === WC()->cart ) {
+		wc_load_cart();
+	}
+
+	if ( function_exists( 'WC' ) && WC()->cart ) {
+		WC()->cart->get_cart();
+	}
+
+	$state    = mizan_tools_free_shipping_state();
+	$response = new WP_REST_Response( $state ? mizan_tools_free_shipping_view( $state ) : array( 'status' => 'none' ) );
+	$response->header( 'Cache-Control', 'no-store, private' );
+
+	return $response;
+}

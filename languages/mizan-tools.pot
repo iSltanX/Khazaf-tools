@@ -1,0 +1,553 @@
+# Copyright (C) 2026 Sultan
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Mizan Tools 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mizan-tools\n"
+"Last-Translator: Sultan\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-26T06:51:30+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: mizan-tools\n"
+
+#. Plugin Name of the plugin
+#: mizan-tools.php
+#: includes/patterns.php:25
+msgid "Mizan Tools"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: mizan-tools.php
+msgid "https://bysltan.com/themes/mizan-tools"
+msgstr ""
+
+#. Description of the plugin
+#: mizan-tools.php
+msgid "Honest store blocks for WooCommerce: free-shipping bar, delivery promise, WhatsApp, trust line, sticky add to cart, dark mode, riyal sign."
+msgstr ""
+
+#. Author of the plugin
+#: mizan-tools.php
+msgid "Sultan"
+msgstr ""
+
+#. Author URI of the plugin
+#: mizan-tools.php
+msgid "https://bysltan.com/themes"
+msgstr ""
+
+#: blocks/color-scheme-toggle/render.php:52
+#: blocks/color-scheme-toggle/index.js:96
+msgid "Dark mode"
+msgstr ""
+
+#: blocks/free-shipping-bar/render.php:55
+msgid "Progress toward free shipping"
+msgstr ""
+
+#: blocks/sticky-add-to-cart/render.php:53
+msgid "Added to your cart."
+msgstr ""
+
+#: blocks/trust-line/render.php:23
+#: blocks/trust-line/index.js:14
+msgid "Commercial registration"
+msgstr ""
+
+#: blocks/trust-line/render.php:24
+#: blocks/trust-line/index.js:15
+#: blocks/trust-line/index.js:47
+msgid "VAT number"
+msgstr ""
+
+#: blocks/trust-line/render.php:47
+#: blocks/trust-line/index.js:16
+msgid "Verify this business"
+msgstr ""
+
+#: blocks/trust-line/render.php:59
+#: blocks/whatsapp-button/render.php:48
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: blocks/whatsapp-button/render.php:37
+#: blocks/whatsapp-button/index.js:98
+msgid "Chat on WhatsApp"
+msgstr ""
+
+#: includes/currency.php:86
+#: includes/free-shipping.php:166
+msgid "Riyal"
+msgstr ""
+
+#: includes/free-shipping.php:200
+msgid "Your order qualifies for <strong>free shipping</strong>."
+msgstr ""
+
+#. translators: %s: amount left to reach free shipping, with currency.
+#: includes/free-shipping.php:204
+#: blocks/free-shipping-bar/index.js:94
+#, php-format,js-format
+msgid "Add %s to get <strong>free shipping</strong>."
+msgstr ""
+
+#. translators: %s: minimum order amount for free shipping, with currency.
+#: includes/free-shipping.php:208
+#, php-format
+msgid "Free shipping on orders over %s."
+msgstr ""
+
+#. translators: 1: cart total counted toward free shipping. 2: minimum order amount for free shipping. Both include the currency.
+#: includes/free-shipping.php:223
+#, php-format
+msgid "%1$s of %2$s"
+msgstr ""
+
+#: includes/patterns.php:26
+msgid "Store blocks from the Mizan Tools plugin."
+msgstr ""
+
+#: includes/patterns.php:33
+#: includes/patterns.php:37
+msgid "Shipping, delivery and help"
+msgstr ""
+
+#: includes/patterns.php:34
+msgid "Free-shipping progress, your delivery promise and a WhatsApp button, stacked. Fits under the Add to cart button or in the cart."
+msgstr ""
+
+#: includes/patterns.php:50
+#: includes/patterns.php:54
+msgid "Business details and dark mode"
+msgstr ""
+
+#: includes/patterns.php:51
+msgid "Your registration and VAT numbers beside a dark mode toggle. Fits at the bottom of the footer."
+msgstr ""
+
+#: includes/settings.php:44
+msgid "Saudi riyal symbol"
+msgstr ""
+
+#. translators: %s: the symbol WooCommerce shows for the Saudi riyal by default.
+#: includes/settings.php:46
+#, php-format
+msgid "Show the new Saudi riyal symbol instead of %s on the storefront"
+msgstr ""
+
+#: includes/settings.php:47
+msgid "Applies only when the store currency is Saudi riyal (SAR). The storefront shows the Unicode character U+20C1 in the visitor’s own fonts, so devices whose fonts lack it show a box instead. In prices, screen readers announce it as “Riyal”. Emails and the dashboard keep the WooCommerce symbol."
+msgstr ""
+
+#. translators: %s: name of the style variation picked automatically.
+#: blocks/color-scheme-toggle/index.js:31
+#, js-format
+msgid "Automatic (%s)"
+msgstr ""
+
+#: blocks/color-scheme-toggle/index.js:32
+msgid "Automatic"
+msgstr ""
+
+#: blocks/color-scheme-toggle/index.js:42
+msgid "Your site already uses a dark style, so the toggle does not show on the storefront."
+msgstr ""
+
+#: blocks/color-scheme-toggle/index.js:44
+msgid "Your theme has no dark style variation, so the toggle does not show on the storefront."
+msgstr ""
+
+#: blocks/color-scheme-toggle/index.js:55
+#: blocks/delivery-promise/index.js:29
+#: blocks/sticky-add-to-cart/index.js:21
+msgid "Settings"
+msgstr ""
+
+#: blocks/color-scheme-toggle/index.js:57
+msgid "Dark style"
+msgstr ""
+
+#: blocks/color-scheme-toggle/index.js:58
+msgid "The style variation of your theme that the toggle switches to."
+msgstr ""
+
+#: blocks/color-scheme-toggle/index.js:68
+msgid "Follow the device setting"
+msgstr ""
+
+#: blocks/color-scheme-toggle/index.js:69
+msgid "Until visitors choose, use dark mode when their device is set to dark."
+msgstr ""
+
+#: blocks/color-scheme-toggle/index.js:77
+msgid "Show the label"
+msgstr ""
+
+#: blocks/color-scheme-toggle/index.js:78
+msgid "Without it, the label is still read by screen readers."
+msgstr ""
+
+#: blocks/delivery-promise/index.js:31
+msgid "Icon"
+msgstr ""
+
+#: blocks/delivery-promise/index.js:34
+msgid "Delivery truck"
+msgstr ""
+
+#: blocks/delivery-promise/index.js:35
+msgid "Clock"
+msgstr ""
+
+#: blocks/delivery-promise/index.js:36
+msgid "Store pickup"
+msgstr ""
+
+#: blocks/delivery-promise/index.js:37
+msgid "No icon"
+msgstr ""
+
+#: blocks/delivery-promise/index.js:48
+msgid "Write only what you can keep. This block never adds countdowns or deadlines of its own, and shows nothing when both lines are empty."
+msgstr ""
+
+#: blocks/delivery-promise/index.js:66
+msgid "Your promise, e.g. Delivered in 1–3 business days"
+msgstr ""
+
+#: blocks/delivery-promise/index.js:67
+msgid "Delivery promise"
+msgstr ""
+
+#: blocks/delivery-promise/index.js:77
+msgid "Details, e.g. Same-day delivery in the city for orders placed before 2 pm"
+msgstr ""
+
+#: blocks/delivery-promise/index.js:78
+msgid "Delivery details"
+msgstr ""
+
+#: blocks/free-shipping-bar/index.js:34
+msgid "Display"
+msgstr ""
+
+#. translators: 1: minimum order amount for free shipping. 2: shipping zone name.
+#: blocks/free-shipping-bar/index.js:41
+#, js-format
+msgid "Free shipping starts at %1$s in the “%2$s” shipping zone. The preview uses a sample cart."
+msgstr ""
+
+#: blocks/free-shipping-bar/index.js:47
+msgid "Show when the cart is empty"
+msgstr ""
+
+#: blocks/free-shipping-bar/index.js:48
+msgid "Tells shoppers the free-shipping amount before they add anything."
+msgstr ""
+
+#: blocks/free-shipping-bar/index.js:56
+msgid "Show once free shipping is reached"
+msgstr ""
+
+#: blocks/free-shipping-bar/index.js:74
+msgid "No free shipping method with a minimum order amount was found for your store’s address, so this block shows nothing on the storefront. Add one in WooCommerce → Settings → Shipping."
+msgstr ""
+
+#: blocks/sticky-add-to-cart/index.js:23
+msgid "Show on large screens too"
+msgstr ""
+
+#: blocks/sticky-add-to-cart/index.js:24
+msgid "By default the bar appears only on screens narrower than 782 pixels."
+msgstr ""
+
+#: blocks/sticky-add-to-cart/index.js:35
+msgid "Sticky Add to Cart"
+msgstr ""
+
+#: blocks/sticky-add-to-cart/index.js:36
+msgid "On product pages, phones show the price and an Add to cart button at the bottom of the screen while the main button is scrolled out of view. It does not appear for products that are out of stock."
+msgstr ""
+
+#: blocks/trust-line/index.js:44
+msgid "Business details"
+msgstr ""
+
+#: blocks/trust-line/index.js:45
+msgid "Commercial registration number"
+msgstr ""
+
+#: blocks/trust-line/index.js:46
+#: blocks/trust-line/index.js:48
+msgid "Label"
+msgstr ""
+
+#: blocks/trust-line/index.js:46
+msgid "Leave empty for “Commercial registration”."
+msgstr ""
+
+#: blocks/trust-line/index.js:48
+msgid "Leave empty for “VAT number”."
+msgstr ""
+
+#: blocks/trust-line/index.js:52
+msgid "Verification link"
+msgstr ""
+
+#: blocks/trust-line/index.js:55
+msgid "Verification page URL (optional)"
+msgstr ""
+
+#: blocks/trust-line/index.js:56
+msgid "A public page where shoppers can check your registration. The link shows only when you add one."
+msgstr ""
+
+#: blocks/trust-line/index.js:59
+msgid "Link text"
+msgstr ""
+
+#: blocks/trust-line/index.js:59
+msgid "Leave empty for “Verify this business”."
+msgstr ""
+
+#: blocks/trust-line/index.js:61
+#: blocks/whatsapp-button/index.js:70
+msgid "Open in a new tab"
+msgstr ""
+
+#: blocks/trust-line/index.js:62
+msgid "Screen reader users hear that the link opens a new tab."
+msgstr ""
+
+#: blocks/trust-line/index.js:77
+msgid "Business Trust Line"
+msgstr ""
+
+#: blocks/trust-line/index.js:78
+msgid "Add your commercial registration and VAT numbers in the block settings."
+msgstr ""
+
+#: blocks/whatsapp-button/index.js:46
+msgid "WhatsApp"
+msgstr ""
+
+#: blocks/whatsapp-button/index.js:48
+msgid "WhatsApp number"
+msgstr ""
+
+#: blocks/whatsapp-button/index.js:49
+msgid "The full number with the country code, e.g. +966 50 000 0000."
+msgstr ""
+
+#: blocks/whatsapp-button/index.js:57
+msgid "Prefilled message (optional)"
+msgstr ""
+
+#: blocks/whatsapp-button/index.js:58
+msgid "Shoppers can edit it before sending."
+msgstr ""
+
+#: blocks/whatsapp-button/index.js:64
+msgid "Show the number on the button"
+msgstr ""
+
+#: blocks/whatsapp-button/index.js:71
+msgid "Screen reader users hear that the link opens a new tab, and an icon shows it."
+msgstr ""
+
+#: blocks/whatsapp-button/index.js:83
+msgid "Write the number in international form, starting with the country code (such as +966), not with 0. Until then the button does not show on the storefront."
+msgstr ""
+
+#: blocks/whatsapp-button/index.js:84
+msgid "Add your WhatsApp number in the block settings. Until then the button does not show on the storefront."
+msgstr ""
+
+#: blocks/whatsapp-button/index.js:99
+msgid "Button text"
+msgstr ""
+
+#: blocks/color-scheme-toggle/block.json
+msgctxt "block title"
+msgid "Dark Mode Toggle"
+msgstr ""
+
+#: blocks/color-scheme-toggle/block.json
+msgctxt "block description"
+msgid "A button that lets visitors switch to your theme’s dark style variation. Their choice stays in their own browser."
+msgstr ""
+
+#: blocks/color-scheme-toggle/block.json
+msgctxt "block keyword"
+msgid "dark"
+msgstr ""
+
+#: blocks/color-scheme-toggle/block.json
+msgctxt "block keyword"
+msgid "night"
+msgstr ""
+
+#: blocks/color-scheme-toggle/block.json
+msgctxt "block keyword"
+msgid "theme"
+msgstr ""
+
+#: blocks/color-scheme-toggle/block.json
+msgctxt "block keyword"
+msgid "color scheme"
+msgstr ""
+
+#: blocks/delivery-promise/block.json
+msgctxt "block title"
+msgid "Delivery Promise"
+msgstr ""
+
+#: blocks/delivery-promise/block.json
+msgctxt "block description"
+msgid "A short line you write about delivery times or pickup. It shows exactly what you type: no countdowns or invented deadlines."
+msgstr ""
+
+#: blocks/delivery-promise/block.json
+msgctxt "block keyword"
+msgid "delivery"
+msgstr ""
+
+#: blocks/delivery-promise/block.json
+#: blocks/free-shipping-bar/block.json
+msgctxt "block keyword"
+msgid "shipping"
+msgstr ""
+
+#: blocks/delivery-promise/block.json
+msgctxt "block keyword"
+msgid "pickup"
+msgstr ""
+
+#: blocks/delivery-promise/block.json
+msgctxt "block keyword"
+msgid "eta"
+msgstr ""
+
+#: blocks/free-shipping-bar/block.json
+msgctxt "block title"
+msgid "Free Shipping Progress"
+msgstr ""
+
+#: blocks/free-shipping-bar/block.json
+msgctxt "block description"
+msgid "Shows how much more the cart needs for free shipping. The amount comes from your WooCommerce shipping settings, and the bar updates as the cart changes."
+msgstr ""
+
+#: blocks/free-shipping-bar/block.json
+msgctxt "block keyword"
+msgid "cart"
+msgstr ""
+
+#: blocks/free-shipping-bar/block.json
+msgctxt "block keyword"
+msgid "progress"
+msgstr ""
+
+#: blocks/free-shipping-bar/block.json
+msgctxt "block keyword"
+msgid "threshold"
+msgstr ""
+
+#: blocks/sticky-add-to-cart/block.json
+msgctxt "block title"
+msgid "Sticky Add to Cart"
+msgstr ""
+
+#: blocks/sticky-add-to-cart/block.json
+msgctxt "block description"
+msgid "On phones, keeps the product price and the Add to cart button at the bottom of the screen while the main button is scrolled away. Add it once to the single product template."
+msgstr ""
+
+#: blocks/sticky-add-to-cart/block.json
+msgctxt "block keyword"
+msgid "add to cart"
+msgstr ""
+
+#: blocks/sticky-add-to-cart/block.json
+msgctxt "block keyword"
+msgid "mobile"
+msgstr ""
+
+#: blocks/sticky-add-to-cart/block.json
+msgctxt "block keyword"
+msgid "sticky"
+msgstr ""
+
+#: blocks/sticky-add-to-cart/block.json
+msgctxt "block keyword"
+msgid "product"
+msgstr ""
+
+#: blocks/trust-line/block.json
+msgctxt "block title"
+msgid "Business Trust Line"
+msgstr ""
+
+#: blocks/trust-line/block.json
+msgctxt "block description"
+msgid "Your commercial registration and VAT numbers on one line, with an optional link where shoppers can check them."
+msgstr ""
+
+#: blocks/trust-line/block.json
+msgctxt "block keyword"
+msgid "commercial registration"
+msgstr ""
+
+#: blocks/trust-line/block.json
+msgctxt "block keyword"
+msgid "vat"
+msgstr ""
+
+#: blocks/trust-line/block.json
+msgctxt "block keyword"
+msgid "tax"
+msgstr ""
+
+#: blocks/trust-line/block.json
+msgctxt "block keyword"
+msgid "verified"
+msgstr ""
+
+#: blocks/trust-line/block.json
+msgctxt "block keyword"
+msgid "business"
+msgstr ""
+
+#: blocks/whatsapp-button/block.json
+msgctxt "block title"
+msgid "WhatsApp Button"
+msgstr ""
+
+#: blocks/whatsapp-button/block.json
+msgctxt "block description"
+msgid "A plain link that opens a WhatsApp chat with your store number. No script or tracking from WhatsApp is loaded on your site."
+msgstr ""
+
+#: blocks/whatsapp-button/block.json
+msgctxt "block keyword"
+msgid "whatsapp"
+msgstr ""
+
+#: blocks/whatsapp-button/block.json
+msgctxt "block keyword"
+msgid "chat"
+msgstr ""
+
+#: blocks/whatsapp-button/block.json
+msgctxt "block keyword"
+msgid "contact"
+msgstr ""
+
+#: blocks/whatsapp-button/block.json
+msgctxt "block keyword"
+msgid "support"
+msgstr ""

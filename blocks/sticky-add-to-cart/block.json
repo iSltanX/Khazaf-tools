@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mizan-tools/sticky-add-to-cart",
+	"version": "0.1.0",
+	"title": "Sticky Add to Cart",
+	"category": "woocommerce",
+	"icon": "cart",
+	"description": "On phones, keeps the product price and the Add to cart button at the bottom of the screen while the main button is scrolled away. Add it once to the single product template.",
+	"keywords": [ "add to cart", "mobile", "sticky", "product" ],
+	"textdomain": "mizan-tools",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"showOnLargeScreens": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false,
+		"color": {
+			"text": true,
+			"background": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "mizan-tools-common", "file:./style.css" ],
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

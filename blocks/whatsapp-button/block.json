@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mizan-tools/whatsapp-button",
+	"version": "0.1.0",
+	"title": "WhatsApp Button",
+	"category": "widgets",
+	"icon": "whatsapp",
+	"description": "A plain link that opens a WhatsApp chat with your store number. No script or tracking from WhatsApp is loaded on your site.",
+	"keywords": [ "whatsapp", "chat", "contact", "support" ],
+	"textdomain": "mizan-tools",
+	"attributes": {
+		"phone": {
+			"type": "string",
+			"default": ""
+		},
+		"message": {
+			"type": "string",
+			"default": ""
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"showNumber": {
+			"type": "boolean",
+			"default": false
+		},
+		"openInNewTab": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"spacing": {
+			"margin": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "mizan-tools-common", "file:./style.css" ],
+	"render": "file:./render.php"
+}

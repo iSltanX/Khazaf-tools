@@ -1,0 +1,41 @@
+/**
+ * WhatsApp Button. The link takes the theme's button style (wp-element-button)
+ * and only adds the icon spacing.
+ */
+.wp-block-mizan-tools-whatsapp-button__link {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.25em 0.5em;
+	box-sizing: border-box;
+	min-block-size: 44px;
+	max-inline-size: 100%;
+	text-decoration: none;
+}
+
+.wp-block-mizan-tools-whatsapp-button__label,
+.wp-block-mizan-tools-whatsapp-button__number {
+	white-space: nowrap;
+}
+
+.wp-block-mizan-tools-whatsapp-button__link .mizan-tools-icon {
+	inline-size: 1.25em;
+	block-size: 1.25em;
+}
+
+.wp-block-mizan-tools-whatsapp-button__label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+}
+
+.wp-block-mizan-tools-whatsapp-button__link .wp-block-mizan-tools-whatsapp-button__external {
+	inline-size: 0.95em;
+	block-size: 0.95em;
+}
+
+.wp-block-mizan-tools-whatsapp-button__number {
+	font-variant-numeric: lining-nums tabular-nums;
+	font-weight: 400;
+}

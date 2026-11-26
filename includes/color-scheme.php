@@ -1,0 +1,278 @@
+<?php
+/**
+ * Dark mode for the color scheme toggle block.
+ *
+ * The plugin brings no colors of its own. It reads the active theme's style
+ * variations (styles/*.json), picks the dark one, and turns its palette,
+ * shadows and custom values into CSS variables scoped to
+ * :root[data-mizan-tools-scheme="dark"]. Themes that build their styles from
+ * --wp--preset--* variables then switch as a whole.
+ *
+ * The visitor's choice is kept in their own browser (localStorage) and is
+ * never sent to the site or anywhere else.
+ *
+ * @package mizan-tools
+ * @author Sultan <https://bysltan.com/themes>
+ * @license GPL-2.0-or-later
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Reads the active theme's style variations that define a color palette.
+ *
+ * @return array[] Keyed by slug (the file name): { slug, title, data, dark }.
+ */
+function mizan_tools_style_variations() {
+	static $variations = null;
+
+	if ( null !== $variations ) {
+		return $variations;
+	}
+
+	$variations  = array();
+	$directories = array_unique( array( get_stylesheet_directory(), get_template_directory() ) );
+	$theme       = wp_get_theme();
+
+	foreach ( $directories as $directory ) {
+		$files = array_merge(
+			(array) glob( $directory . '/styles/*.json' ),
+			(array) glob( $directory . '/styles/*/*.json' )
+		);
+
+		foreach ( $files as $file ) {
+			$slug = sanitize_key( basename( $file, '.json' ) );
+			if ( isset( $variations[ $slug ] ) ) {
+				continue;
+			}
+
+			$data = wp_json_file_decode( $file, array( 'associative' => true ) );
+			if ( ! is_array( $data ) || empty( $data['settings']['color']['palette'] ) ) {
+				continue;
+			}
+
+			$title = isset( $data['title'] ) ? (string) $data['title'] : $slug;
+			// phpcs:ignore WordPress.WP.I18n.LowLevelTranslationFunction, WordPress.WP.I18n.NonSingularStringLiteralText, WordPress.WP.I18n.NonSingularStringLiteralContext, WordPress.WP.I18n.NonSingularStringLiteralDomain -- The theme's own variation titles, translated with the theme's domain and context exactly as WordPress core does in WP_Theme_JSON_Resolver.
+			$title = translate_with_gettext_context( $title, 'Style variation name', $theme->get( 'TextDomain' ) );
+
+			$variations[ $slug ] = array(
+				'slug'  => $slug,
+				'title' => $title,
+				'data'  => $data,
+				'dark'  => mizan_tools_is_dark_color( mizan_tools_variation_background( $data ) ),
+			);
+		}
+	}
+
+	return $variations;
+}
+
+/**
+ * Finds the page background color a variation would give.
+ *
+ * @param array $data Variation data.
+ * @return string Color value, or an empty string when it cannot be resolved.
+ */
+function mizan_tools_variation_background( $data ) {
+	$base       = WP_Theme_JSON_Resolver::get_theme_data()->get_raw_data();
+	$background = $data['styles']['color']['background'] ?? ( $base['styles']['color']['background'] ?? '' );
+	$palette    = mizan_tools_flatten_palette( $data['settings']['color']['palette'] ?? array() );
+	$fallback   = mizan_tools_flatten_palette( $base['settings']['color']['palette'] ?? array() );
+
+	if ( preg_match( '/^var(?::preset\|color\||\(--wp--preset--color--)([a-z0-9-]+)/i', (string) $background, $match ) ) {
+		$slug       = strtolower( $match[1] );
+		$background = $palette[ $slug ] ?? ( $fallback[ $slug ] ?? '' );
+	}
+
+	return is_string( $background ) ? $background : '';
+}
+
+/**
+ * Turns a palette (a list, or lists keyed by origin) into slug => color.
+ *
+ * @param array $palette Palette from theme.json.
+ * @return array
+ */
+function mizan_tools_flatten_palette( $palette ) {
+	$colors = array();
+
+	if ( isset( $palette['theme'] ) || isset( $palette['custom'] ) || isset( $palette['default'] ) ) {
+		$palette = array_merge( $palette['default'] ?? array(), $palette['theme'] ?? array(), $palette['custom'] ?? array() );
+	}
+
+	foreach ( (array) $palette as $entry ) {
+		if ( isset( $entry['slug'], $entry['color'] ) ) {
+			$colors[ strtolower( _wp_to_kebab_case( $entry['slug'] ) ) ] = $entry['color'];
+		}
+	}
+
+	return $colors;
+}
+
+/**
+ * Whether a hex color is dark (relative luminance below 0.2).
+ *
+ * @param string $color Color value.
+ * @return bool
+ */
+function mizan_tools_is_dark_color( $color ) {
+	if ( ! preg_match( '/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', trim( $color ), $match ) ) {
+		return false;
+	}
+
+	$hex = $match[1];
+	if ( 3 === strlen( $hex ) ) {
+		$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+	}
+
+	$channels = array();
+	foreach ( str_split( $hex, 2 ) as $part ) {
+		$value      = hexdec( $part ) / 255;
+		$channels[] = $value <= 0.03928 ? $value / 12.92 : pow( ( $value + 0.055 ) / 1.055, 2.4 );
+	}
+
+	return ( 0.2126 * $channels[0] + 0.7152 * $channels[1] + 0.0722 * $channels[2] ) < 0.2;
+}
+
+/**
+ * Whether the site already shows a dark page background.
+ *
+ * @return bool
+ */
+function mizan_tools_site_is_dark() {
+	$background = (string) wp_get_global_styles( array( 'color', 'background' ) );
+	$palette    = mizan_tools_flatten_palette( wp_get_global_settings( array( 'color', 'palette' ) ) );
+
+	if ( preg_match( '/^var(?::preset\|color\||\(--wp--preset--color--)([a-z0-9-]+)/i', $background, $match ) ) {
+		$background = $palette[ strtolower( $match[1] ) ] ?? '';
+	}
+
+	return mizan_tools_is_dark_color( $background );
+}
+
+/**
+ * Picks the dark variation: the one the block names, else one named “dark”,
+ * else the first variation with a dark background.
+ *
+ * @param string $slug Variation chosen in the block, or empty for automatic.
+ * @return array|null
+ */
+function mizan_tools_dark_variation( $slug = '' ) {
+	$variations = mizan_tools_style_variations();
+	$slug       = sanitize_key( $slug );
+
+	if ( $slug && isset( $variations[ $slug ] ) ) {
+		return $variations[ $slug ];
+	}
+
+	if ( isset( $variations['dark'] ) ) {
+		return $variations['dark'];
+	}
+
+	foreach ( $variations as $variation ) {
+		if ( $variation['dark'] ) {
+			return $variation;
+		}
+	}
+
+	return null;
+}
+
+/**
+ * CSS variables for the dark scheme.
+ *
+ * @param array $variation A variation from mizan_tools_style_variations().
+ * @return string
+ */
+function mizan_tools_dark_scheme_css( $variation ) {
+	$settings = array_intersect_key( $variation['data']['settings'], array_flip( array( 'color', 'shadow', 'custom' ) ) );
+	$theme    = new WP_Theme_JSON(
+		array(
+			'version'  => WP_Theme_JSON::LATEST_SCHEMA,
+			'settings' => $settings,
+		),
+		'theme'
+	);
+
+	$css = $theme->get_stylesheet( array( 'variables' ), array( 'theme' ) );
+
+	if ( ! preg_match( '/^:root\s*\{(.*)\}\s*$/s', trim( $css ), $match ) ) {
+		return '';
+	}
+
+	return ':root[data-mizan-tools-scheme="dark"]{color-scheme:dark;' . $match[1] . '}';
+}
+
+/**
+ * Adds the dark scheme variables to the page once per variation.
+ *
+ * Block themes render the template before the head is printed, so the CSS
+ * joins the shared stylesheet in the head. When a block renders later (in a
+ * classic theme), the CSS is returned to be printed beside the button.
+ *
+ * @param array $variation A variation from mizan_tools_style_variations().
+ * @return string|false Empty string when queued, CSS to print inline, or false when there is nothing to switch to.
+ */
+function mizan_tools_enqueue_dark_scheme( $variation ) {
+	static $done = array();
+
+	if ( isset( $done[ $variation['slug'] ] ) ) {
+		return $done[ $variation['slug'] ] ? '' : false;
+	}
+
+	$css                        = mizan_tools_dark_scheme_css( $variation );
+	$done[ $variation['slug'] ] = '' !== $css;
+
+	if ( '' === $css ) {
+		return false;
+	}
+
+	if ( wp_style_is( 'mizan-tools-common', 'done' ) ) {
+		return $css;
+	}
+
+	wp_add_inline_style( 'mizan-tools-common', $css );
+
+	return '';
+}
+
+/**
+ * Remembers that a toggle is on the page, so the head script can apply the
+ * saved choice before the first paint. Block themes render the template
+ * before wp_head, so the flag is set in time there.
+ *
+ * @param bool|null $follow_system Whether the toggle follows the device setting; null to read.
+ * @return array|null { follow: bool } once a toggle rendered.
+ */
+function mizan_tools_color_scheme_page( $follow_system = null ) {
+	static $page = null;
+
+	if ( null !== $follow_system && null === $page ) {
+		$page = array( 'follow' => (bool) $follow_system );
+	}
+
+	return $page;
+}
+
+/**
+ * Applies the saved scheme before the page paints, to avoid a flash of the
+ * other scheme. Only printed on pages that show the toggle.
+ *
+ * @return void
+ */
+function mizan_tools_color_scheme_head_script() {
+	$page = mizan_tools_color_scheme_page();
+	if ( ! $page ) {
+		return;
+	}
+
+	$script = sprintf(
+		'(function(){try{var s=localStorage.getItem("mizan-tools-color-scheme");if(s!=="dark"&&s!=="light"){s=%s&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"";}if(s){document.documentElement.setAttribute("data-mizan-tools-scheme",s);}}catch(e){}})();',
+		$page['follow'] ? 'true' : 'false'
+	);
+
+	wp_print_inline_script_tag( $script, array( 'id' => 'mizan-tools-color-scheme-init' ) );
+}
+add_action( 'wp_head', 'mizan_tools_color_scheme_head_script', 1 );

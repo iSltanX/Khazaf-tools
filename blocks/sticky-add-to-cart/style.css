@@ -1,0 +1,112 @@
+/**
+ * Sticky Add to Cart: a bar fixed to the bottom of phone screens, above the
+ * home indicator, that slides in while the main Add to cart button is out of
+ * view. Space is kept at the end of the page so it never covers the footer.
+ */
+.wp-block-mizan-tools-sticky-add-to-cart {
+	position: fixed;
+	inset-inline: 0;
+	inset-block-end: var(--mizan-tools-sticky-offset, 0px);
+	z-index: 90;
+	padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+	border-block-start: 1px solid var(--mizan-tools-line);
+	background: var(--mizan-tools-surface);
+	box-shadow: 0 -8px 24px color-mix(in srgb, CanvasText 8%, transparent);
+	transform: translateY(100%);
+	visibility: hidden;
+}
+
+.wp-block-mizan-tools-sticky-add-to-cart[hidden] {
+	display: none;
+}
+
+.wp-block-mizan-tools-sticky-add-to-cart.is-visible {
+	transform: none;
+	visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-mizan-tools-sticky-add-to-cart {
+		transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.25s;
+	}
+}
+
+.wp-block-mizan-tools-sticky-add-to-cart__inner {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	max-inline-size: var(--wp--style--global--wide-size, 1360px);
+	margin-inline: auto;
+}
+
+.wp-block-mizan-tools-sticky-add-to-cart__summary {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-inline-size: 0;
+}
+
+.wp-block-mizan-tools-sticky-add-to-cart__name {
+	overflow: hidden;
+	font-size: var(--mizan-tools-x-small);
+	line-height: 1.5;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	color: var(--mizan-tools-muted);
+}
+
+.wp-block-mizan-tools-sticky-add-to-cart__price {
+	font-weight: 700;
+	line-height: 1.3;
+	white-space: nowrap;
+}
+
+.wp-block-mizan-tools-sticky-add-to-cart__price del {
+	font-size: 0.8em;
+	font-weight: 400;
+	color: var(--mizan-tools-muted);
+}
+
+.wp-block-mizan-tools-sticky-add-to-cart__price ins {
+	text-decoration: none;
+}
+
+.wp-block-mizan-tools-sticky-add-to-cart__button {
+	flex: 1 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-block-size: 48px;
+	text-align: center;
+	text-decoration: none;
+}
+
+/* Phones and small tablets only, unless the block asks for every screen. */
+@media (min-width: 782px) {
+	.wp-block-mizan-tools-sticky-add-to-cart:not(.is-always-shown) {
+		display: none;
+	}
+}
+
+@media (max-width: 781px) {
+	body:has(.wp-block-mizan-tools-sticky-add-to-cart:not([hidden], .is-editor-preview)) {
+		padding-block-end: var(--mizan-tools-sticky-height, 80px);
+	}
+}
+
+body:has(.wp-block-mizan-tools-sticky-add-to-cart.is-always-shown:not([hidden], .is-editor-preview)) {
+	padding-block-end: var(--mizan-tools-sticky-height, 80px);
+}
+
+/* In the editor the block is an explanation in the flow of the template. */
+.wp-block-mizan-tools-sticky-add-to-cart.is-editor-preview {
+	position: static;
+	display: block;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	transform: none;
+	visibility: visible;
+}

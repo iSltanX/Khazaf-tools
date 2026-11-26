@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mizan-tools/free-shipping-bar",
+	"version": "0.1.0",
+	"title": "Free Shipping Progress",
+	"category": "woocommerce",
+	"icon": "car",
+	"description": "Shows how much more the cart needs for free shipping. The amount comes from your WooCommerce shipping settings, and the bar updates as the cart changes.",
+	"keywords": [ "shipping", "cart", "progress", "threshold" ],
+	"textdomain": "mizan-tools",
+	"attributes": {
+		"showWhenEmpty": {
+			"type": "boolean",
+			"default": true
+		},
+		"showWhenReached": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"color": {
+			"text": true,
+			"background": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "mizan-tools-common", "file:./style.css" ],
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

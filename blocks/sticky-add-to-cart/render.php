@@ -1,0 +1,54 @@
+<?php
+/**
+ * Sticky Add to Cart — server render.
+ *
+ * Shows on the single product page only, for a product that can be bought
+ * now. The bar is printed hidden; view.js reveals it, so without JavaScript
+ * nothing changes. Its button is a real link (WooCommerce's own add-to-cart
+ * URL and text), and view.js hands the click to the page's main form when
+ * there is one, so quantities, options and notices work as usual.
+ *
+ * @package mizan-tools
+ * @author Sultan <https://bysltan.com/themes>
+ * @license GPL-2.0-or-later
+ *
+ * @var array    $attributes Block attributes.
+ * @var string   $content    Block content.
+ * @var WP_Block $block      Block instance.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+if ( ! function_exists( 'wc_get_product' ) || ! is_singular( 'product' ) ) {
+	return;
+}
+
+$mizan_tools_post_id = isset( $block->context['postId'] ) ? (int) $block->context['postId'] : get_queried_object_id();
+if ( $mizan_tools_post_id !== get_queried_object_id() ) {
+	return;
+}
+
+$mizan_tools_product = wc_get_product( $mizan_tools_post_id );
+if ( ! $mizan_tools_product || ! $mizan_tools_product->is_purchasable() || ! $mizan_tools_product->is_in_stock() ) {
+	return;
+}
+
+$mizan_tools_wrapper = get_block_wrapper_attributes(
+	array(
+		'class'                   => ! empty( $attributes['showOnLargeScreens'] ) ? 'is-always-shown' : '',
+		'data-mizan-tools-sticky' => $mizan_tools_product->is_type( 'simple' ) ? 'add' : 'choose',
+	)
+);
+?>
+<div <?php echo $mizan_tools_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by get_block_wrapper_attributes(). ?> hidden>
+	<div class="wp-block-mizan-tools-sticky-add-to-cart__inner">
+		<div class="wp-block-mizan-tools-sticky-add-to-cart__summary">
+			<span class="wp-block-mizan-tools-sticky-add-to-cart__name"><?php echo esc_html( $mizan_tools_product->get_name() ); ?></span>
+			<span class="wp-block-mizan-tools-sticky-add-to-cart__price"><?php echo wp_kses( $mizan_tools_product->get_price_html(), mizan_tools_price_allowed_html() ); ?></span>
+		</div>
+		<a class="wp-block-mizan-tools-sticky-add-to-cart__button wp-element-button" href="<?php echo esc_url( $mizan_tools_product->add_to_cart_url() ); ?>" rel="nofollow"><?php echo esc_html( $mizan_tools_product->add_to_cart_text() ); ?></a>
+	</div>
+	<p class="mizan-tools-visually-hidden" role="status" data-mizan-tools-sticky-status data-added="<?php esc_attr_e( 'Added to your cart.', 'mizan-tools' ); ?>"></p>
+</div>
