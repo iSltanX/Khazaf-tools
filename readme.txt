@@ -91,6 +91,10 @@ It needs a “Free shipping” method that is enabled and requires a minimum ord
 
 It counts the cart the same way WooCommerce does when it decides whether free shipping is available, including the method's “Apply minimum order rule before coupon discount” setting.
 
+= Does the free-shipping bar work behind a page cache? =
+
+Yes. A page that shows a cart's amounts tells caches not to store it, as WooCommerce does for its cart pages. When a visitor still gets a page that was built for another cart, or for an empty one, the bar notices and asks your site for that visitor's own progress. Only a visitor without JavaScript, behind a cache that stores such pages anyway, would see what the stored page had.
+
 = The dark mode toggle does not show. Why? =
 
 The toggle switches to a style variation of your theme with a dark background. It shows nothing when the theme has none, or when the site already uses a dark style. You can pick the variation in the block settings.
