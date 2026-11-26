@@ -125,6 +125,8 @@ wp eval-file wp-content/plugins/mizan-tools/tools/run-tests.php
 
 يشغّل اختبارات المنطق على متجر يعمل: قرار الشحن المجاني مقابل قرار WooCommerce نفسه، ورمز الريال في سياقاته، وقراءة رقم واتساب، والبحث العربي، وخصم المنتجات ذات الخيارات. رأس الملف يشرح ما يحتاجه.
 
+وشغّله مرة ثانية وWooCommerce معطّل والإضافة مفعّلة: يفحص حينها شيئًا واحدًا، أن الإضافة تصمت ولا تكسر صفحة حين يغيب WooCommerce.
+
 ثم [Plugin Check](https://wordpress.org/plugins/plugin-check/) على الحزمة، والمطلوب صفر أخطاء.
 
 ### التغليف
@@ -277,6 +279,8 @@ wp eval-file wp-content/plugins/mizan-tools/tools/run-tests.php
 ```
 
 It runs the logic tests on a running store: the free-shipping decision against WooCommerce's own, the riyal symbol in its contexts, the reading of WhatsApp numbers, Arabic search, and discounts on products with options. The top of the file says what it needs.
+
+Run it a second time with WooCommerce deactivated and the plugin still active: it then checks one thing, that the plugin stays silent and breaks no page when WooCommerce is not there.
 
 Then [Plugin Check](https://wordpress.org/plugins/plugin-check/) on the package: zero errors.
 
