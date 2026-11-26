@@ -3,9 +3,10 @@
  * Checks that every version number in the plugin matches.
  *
  * Compares the plugin header Version, the MIZAN_TOOLS_VERSION constant, the
- * readme Stable tag, the version in every blocks/<name>/block.json and the
- * version in every *.asset.php file. Prints each value, then exits with 0
- * when all of them match and 1 otherwise.
+ * readme Stable tag and newest changelog entry, the Project-Id-Version of the
+ * .pot and the Arabic .po, the version lines of README.md, the version in
+ * every blocks/<name>/block.json and the version in every *.asset.php file.
+ * Prints each value, then exits with 0 when all of them match and 1 otherwise.
  *
  * Usage, from any folder: php tools/check-versions.php
  *
@@ -61,6 +62,30 @@ function mizan_tools_check_versions( $root ) {
 		'readme.txt: Stable tag',
 		preg_match( '/^[ \t]*Stable tag:(.*)$/mi', $readme, $match ) ? $match[1] : null
 	);
+
+	mizan_tools_check_add(
+		$versions,
+		$problems,
+		'readme.txt: newest changelog entry',
+		preg_match( '/^== Changelog ==\s+= ([0-9][^ =]*) =/m', $readme, $match ) ? $match[1] : null
+	);
+
+	// Translation files and the repository's own README.
+	$headers = array(
+		'languages/mizan-tools.pot: Project-Id-Version'   => array( '/languages/mizan-tools.pot', '/^"Project-Id-Version: Mizan Tools ([^\\\\"]+)/m' ),
+		'languages/mizan-tools-ar.po: Project-Id-Version' => array( '/languages/mizan-tools-ar.po', '/^"Project-Id-Version: Mizan Tools ([^\\\\"]+)/m' ),
+		'README.md: Arabic version line'                  => array( '/README.md', '/الإصدار ([0-9][0-9.]*[0-9])\s*$/mu' ),
+		'README.md: English version line'                 => array( '/README.md', '/^\s*Version ([0-9][0-9.]*[0-9])\s*$/m' ),
+	);
+
+	foreach ( $headers as $source => $where ) {
+		mizan_tools_check_add(
+			$versions,
+			$problems,
+			$source,
+			preg_match( $where[1], (string) mizan_tools_check_read( $root . $where[0] ), $match ) ? $match[1] : null
+		);
+	}
 
 	// Every block.json.
 	$block_files = glob( $root . '/blocks/*/block.json' );

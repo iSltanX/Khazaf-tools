@@ -2,9 +2,9 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Mizan Tools 0.1.0\n"
+"Project-Id-Version: Mizan Tools 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mizan-tools\n"
-"POT-Creation-Date: 2026-11-26T16:12:44+00:00\n"
+"POT-Creation-Date: 2026-11-26T16:19:55+00:00\n"
 "PO-Revision-Date: 2026-11-26 06:52+0000\n"
 "Last-Translator: Sultan\n"
 "Language-Team: Arabic\n"
@@ -594,4 +594,3 @@ msgstr "تواصل"
 msgctxt "block keyword"
 msgid "support"
 msgstr "دعم"
-

@@ -3,7 +3,7 @@
  * Plugin Name:          Mizan Tools
  * Plugin URI:           https://bysltan.com/themes/mizan-tools
  * Description:          Honest store blocks for WooCommerce: free-shipping bar, delivery promise, WhatsApp, trust line, sticky add to cart, dark mode, riyal sign.
- * Version:              0.1.0
+ * Version:              1.0.0
  * Requires at least:    7.1
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MIZAN_TOOLS_VERSION', '0.1.0' );
+define( 'MIZAN_TOOLS_VERSION', '1.0.0' );
 define( 'MIZAN_TOOLS_FILE', __FILE__ );
 define( 'MIZAN_TOOLS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MIZAN_TOOLS_URL', plugin_dir_url( __FILE__ ) );

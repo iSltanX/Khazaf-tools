@@ -1,0 +1,562 @@
+<?php
+/**
+ * Logic tests for Mizan Tools, run inside a real store.
+ *
+ *   wp eval-file wp-content/plugins/mizan-tools/tools/run-tests.php
+ *
+ * What it needs: a development site with WooCommerce and Mizan Tools active
+ * and shipping enabled. Never run it on a live store. It creates, and deletes
+ * when it ends: one shipping zone for Antarctica with a flat rate and a free
+ * shipping method, a few products, and two coupons. It changes no setting:
+ * the plugin's options are switched through filters for the length of the run.
+ *
+ * What it checks:
+ *
+ *   1. Free shipping. In each case the bar must agree with WooCommerce's own
+ *      decision for the same cart: "reached" exactly when WooCommerce offers
+ *      its free shipping rate.
+ *   2. The riyal sign: markup, position, plain text, spoken text, and where
+ *      the sign is allowed to appear.
+ *   3. WhatsApp numbers, as people type them.
+ *   4. Arabic search.
+ *   5. Discounts on products with options.
+ *   6. The delivery promise on products that cannot be sent now.
+ *   7. Dark mode variables.
+ *
+ * It prints one line per check and ends with the count. Exit code 0 when
+ * every check passed, 1 otherwise. Development tool only: it is left out of
+ * the release zip.
+ *
+ * @package mizan-tools
+ * @author Sultan <https://bysltan.com/themes>
+ * @license GPL-2.0-or-later
+ */
+
+// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.NamingConventions.PrefixAllGlobals -- A command-line tool: it prints plain text to a terminal, and its variables live inside WP-CLI's eval-file function.
+
+if ( ! defined( 'ABSPATH' ) || ! defined( 'WP_CLI' ) || ! WP_CLI ) {
+	exit( 1 );
+}
+
+if ( ! function_exists( 'WC' ) || ! function_exists( 'mizan_tools_free_shipping_state' ) ) {
+	echo "WooCommerce and Mizan Tools must both be active.\n";
+	exit( 1 );
+}
+
+$results = array(
+	'pass' => 0,
+	'fail' => 0,
+);
+
+$check = static function ( $name, $ok, $detail = '' ) use ( &$results ) {
+	$results[ $ok ? 'pass' : 'fail' ]++;
+	echo ( $ok ? 'PASS  ' : 'FAIL  ' ) . $name . ( '' !== $detail && ! $ok ? '   [' . $detail . ']' : '' ) . "\n";
+};
+
+// The plugin's options for the length of the run, without saving anything.
+$options = array();
+$forced  = static function ( $value ) use ( &$options ) {
+	return array_merge( is_array( $value ) ? $value : array(), $options );
+};
+add_filter( 'option_mizan_tools_settings', $forced );
+add_filter( 'default_option_mizan_tools_settings', $forced );
+
+// The riyal sign belongs to storefront requests; WP-CLI is not one, so the
+// tests say where it applies through the plugin's own filter.
+$riyal_on = false;
+add_filter(
+	'mizan_tools_replace_riyal_symbol',
+	static function ( $replace ) use ( &$riyal_on ) {
+		return null === $riyal_on ? $replace : $riyal_on;
+	}
+);
+
+$created = array(
+	'products' => array(),
+	'coupons'  => array(),
+	'zone'     => null,
+);
+
+$make_product = static function ( $name, $price, $changes = array() ) use ( &$created ) {
+	$product = new WC_Product_Simple();
+	$product->set_name( $name );
+	$product->set_regular_price( (string) $price );
+	$product->set_status( 'publish' );
+	foreach ( $changes as $setter => $value ) {
+		$product->{$setter}( $value );
+	}
+	$created['products'][] = $product->save();
+
+	return $product;
+};
+
+try {
+	/*
+	 * 1. Free shipping.
+	 */
+	echo "\n1. Free shipping\n";
+
+	wc_load_cart();
+
+	// Antarctica has no zone in any real store, and stores do not ship there.
+	add_filter(
+		'woocommerce_countries_shipping_countries',
+		static function ( $countries ) {
+			return array_merge( $countries, array( 'AQ' => 'Antarctica', 'BV' => 'Bouvet Island' ) );
+		}
+	);
+
+	$zone = new WC_Shipping_Zone();
+	$zone->set_zone_name( 'Mizan Tools tests' );
+	$zone->add_location( 'AQ', 'country' );
+	$created['zone'] = $zone->save();
+	$zone->add_shipping_method( 'flat_rate' );
+	$free = $zone->add_shipping_method( 'free_shipping' );
+
+	$method = static function ( $settings ) use ( $free ) {
+		update_option(
+			'woocommerce_free_shipping_' . $free . '_settings',
+			array_merge(
+				array(
+					'title'            => 'Free shipping',
+					'requires'         => 'min_amount',
+					'min_amount'       => '300',
+					'ignore_discounts' => 'no',
+				),
+				$settings
+			)
+		);
+	};
+
+	$customer = WC()->customer;
+	$customer->set_shipping_country( 'AQ' );
+	$customer->set_shipping_state( '' );
+	$customer->set_shipping_postcode( '' );
+	$customer->set_billing_country( 'AQ' );
+
+	$big     = $make_product( 'Mizan Tools test: tray', 265 );
+	$small   = $make_product( 'Mizan Tools test: burner', 55 );
+	$virtual = $make_product( 'Mizan Tools test: voucher', 50, array( 'set_virtual' => true ) );
+
+	$percent = new WC_Coupon();
+	$percent->set_code( 'mizan-tools-test-ten' );
+	$percent->set_discount_type( 'percent' );
+	$percent->set_amount( 10 );
+	$created['coupons'][] = $percent->save();
+
+	$ships_free = new WC_Coupon();
+	$ships_free->set_code( 'mizan-tools-test-free' );
+	$ships_free->set_discount_type( 'fixed_cart' );
+	$ships_free->set_amount( 0 );
+	$ships_free->set_free_shipping( true );
+	$created['coupons'][] = $ships_free->save();
+
+	/**
+	 * Compares the bar with WooCommerce for the cart as it stands.
+	 *
+	 * @param string      $name     Case name.
+	 * @param string|null $expected The status the bar must have, or null to check agreement only.
+	 */
+	$case = static function ( $name, $expected = null ) use ( $check ) {
+		WC_Cache_Helper::get_transient_version( 'shipping', true );
+		foreach ( array_keys( (array) WC()->session->get_session_data() ) as $key ) {
+			if ( 0 === strpos( $key, 'shipping_for_package_' ) ) {
+				WC()->session->set( $key, null );
+			}
+		}
+		WC()->shipping()->load_shipping_methods();
+		WC()->cart->calculate_totals();
+		WC()->shipping()->reset_shipping();
+		WC()->shipping()->calculate_shipping( WC()->cart->get_shipping_packages() );
+
+		$offered = false;
+		foreach ( WC()->shipping()->get_packages() as $package ) {
+			foreach ( $package['rates'] as $rate ) {
+				$offered = $offered || 'free_shipping' === $rate->get_method_id();
+			}
+		}
+
+		mizan_tools_free_shipping_rule( true );
+		$state  = mizan_tools_free_shipping_state();
+		$status = $state ? $state['status'] : 'none';
+
+		// "reached" must mean WooCommerce offers the rate. "progress" and "empty"
+		// must mean it does not. With no bar at all, there is nothing to contradict.
+		$agrees = ( 'reached' === $status ) ? $offered : ( in_array( $status, array( 'progress', 'empty' ), true ) ? ! $offered : true );
+		$as_set = null === $expected || $expected === $status;
+
+		$check( $name, $agrees && $as_set, 'bar: ' . $status . ', WooCommerce offers free shipping: ' . ( $offered ? 'yes' : 'no' ) . ( null === $expected ? '' : ', expected: ' . $expected ) );
+
+		return $state;
+	};
+
+	$method( array() );
+	WC()->cart->empty_cart();
+	$case( 'empty cart', 'empty' );
+
+	WC()->cart->add_to_cart( $big->get_id(), 1 );
+	$case( 'one product under the threshold' );
+
+	WC()->cart->add_to_cart( $small->get_id(), 1 );
+	$case( 'two products around the threshold' );
+
+	WC()->cart->apply_coupon( $percent->get_code() );
+	$case( 'a 10% coupon, discounts counted' );
+
+	$method( array( 'ignore_discounts' => 'yes' ) );
+	$case( 'the same cart, threshold applied before the discount' );
+
+	$method( array() );
+	WC()->cart->remove_coupons();
+	WC()->cart->set_quantity( key( WC()->cart->get_cart() ), 3 );
+	$case( 'well over the threshold', 'reached' );
+
+	$method( array( 'requires' => 'either' ) );
+	WC()->cart->empty_cart();
+	WC()->cart->add_to_cart( $small->get_id(), 1 );
+	WC()->cart->apply_coupon( $ships_free->get_code() );
+	$case( 'amount or coupon: a small cart with a free-shipping coupon', 'reached' );
+
+	WC()->cart->remove_coupons();
+	$case( 'amount or coupon: the same cart without the coupon', 'progress' );
+
+	$method( array( 'requires' => 'both' ) );
+	WC()->cart->apply_coupon( $ships_free->get_code() );
+	$case( 'amount and coupon: the bar stays out of it', 'none' );
+	WC()->cart->remove_coupons();
+
+	$method( array( 'requires' => 'coupon' ) );
+	$case( 'coupon only: no bar', 'none' );
+
+	$method( array( 'requires' => '' ) );
+	$case( 'free shipping without conditions: no bar', 'none' );
+
+	$method( array() );
+	WC()->cart->empty_cart();
+	WC()->cart->add_to_cart( $virtual->get_id(), 1 );
+	$case( 'a cart that needs no shipping', 'not-needed' );
+
+	WC()->cart->empty_cart();
+	WC()->cart->add_to_cart( $big->get_id(), 1 );
+	$customer->set_shipping_country( 'BV' );
+	$case( 'a shopper outside the zone' );
+	$customer->set_shipping_country( 'AQ' );
+
+	// A threshold a fraction of a cent above the cart: the bar must not say "Add 0.00".
+	WC()->cart->calculate_totals();
+	$method( array( 'min_amount' => (string) ( (float) WC()->cart->get_displayed_subtotal() + 0.004 ) ) );
+	$state = $case( 'a threshold 0.004 above the cart', 'progress' );
+	$unit  = 1 / pow( 10, wc_get_price_decimals() );
+	$check( 'what is left is rounded up to the smallest amount', $state && abs( $state['remaining'] - $unit ) < 0.0000001, 'remaining: ' . ( $state ? $state['remaining'] : 'none' ) );
+
+	WC()->cart->empty_cart();
+
+	/*
+	 * 2. The riyal sign.
+	 */
+	echo "\n2. The riyal sign\n";
+
+	$sign = "\u{20C1}";
+
+	$check( 'WP-CLI is not a storefront request', false === mizan_tools_riyal_on_storefront() );
+
+	$options['riyal_symbol'] = 'no';
+	$riyal_on                = true;
+	$check( 'off by default: the WooCommerce symbol stays', false === strpos( wc_price( 10, array( 'currency' => 'SAR' ) ), $sign ) );
+
+	$options['riyal_symbol'] = 'yes';
+	$html                    = wc_price( 2950, array( 'currency' => 'SAR' ) );
+
+	$check( 'on: the price carries the sign', false !== strpos( $html, $sign ) );
+	$check( 'the sign is named for screen readers', false !== strpos( $html, 'role="img"' ) && false !== strpos( $html, 'aria-label="' . esc_attr__( 'Riyal', 'mizan-tools' ) . '"' ) );
+	$check( 'the sign is named once', 1 === substr_count( $html, 'class="mizan-tools-riyal"' ) );
+	$check( 'the price reads left to right even without <bdi>', false !== strpos( $html, '<span class="woocommerce-Price-amount amount" dir="ltr">' ) );
+	$check( 'other currencies are left alone', false === strpos( wc_price( 10, array( 'currency' => 'USD' ) ), $sign ) );
+
+	if ( 'SAR' === get_option( 'woocommerce_currency' ) ) {
+		$text = html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' );
+		$check( 'the sign comes before the number, with a space', 1 === preg_match( '/^\x{20C1}\x{00A0}[0-9]/u', $text ), $text );
+		$check( 'the currency position is overridden', 'left_space' === get_option( 'woocommerce_currency_pos' ) );
+
+		$plain = html_entity_decode( wc_price( 2950, array( 'in_span' => false ) ), ENT_QUOTES, 'UTF-8' );
+		$check(
+			'as plain text: ' . ( is_rtl() ? 'number first, then a right-to-left mark and the sign' : 'sign first' ),
+			is_rtl() ? 1 === preg_match( '/^[0-9].*\x{00A0}\x{200F}\x{20C1}$/u', $plain ) : 0 === strpos( $plain, $sign ),
+			$plain
+		);
+
+		$sale = wc_format_sale_price( 3400, 2950 );
+		$read = implode( ' ', array_map( 'wp_strip_all_tags', preg_match_all( '#<span class="screen-reader-text">(.*?)</span>#s', $sale, $found ) ? $found[1] : array() ) );
+		$check( 'a discounted price is read with the word, after the number', false === strpos( $read, $sign ) && 1 === preg_match( '/[0-9]\s*' . preg_quote( __( 'Riyal', 'mizan-tools' ), '/' ) . '/u', html_entity_decode( $read, ENT_QUOTES, 'UTF-8' ) ), $read );
+		$check( 'the price for attributes says the word after the number', 1 === preg_match( '/^[0-9][0-9.,]*\s' . preg_quote( __( 'Riyal', 'mizan-tools' ), '/' ) . '$/u', mizan_tools_plain_price( 50 ) ), mizan_tools_plain_price( 50 ) );
+	} else {
+		echo "      (store currency is not SAR: position and speech checks skipped)\n";
+	}
+
+	$riyal_on = null;
+	apply_filters( 'woocommerce_allow_switching_email_locale', true );
+	$check( 'an email in progress is noticed', 1 === mizan_tools_riyal_email_depth() );
+	do_action( 'wp_mail_failed', new WP_Error( 'test', 'test' ) );
+	$check( 'an email that failed is forgotten', 0 === mizan_tools_riyal_email_depth() );
+	apply_filters( 'woocommerce_allow_switching_email_locale', true );
+	apply_filters( 'woocommerce_allow_restoring_email_locale', true );
+	$check( 'an email that ended is forgotten', 0 === mizan_tools_riyal_email_depth() );
+
+	$options['riyal_symbol'] = 'no';
+
+	/*
+	 * 3. WhatsApp numbers.
+	 */
+	echo "\n3. WhatsApp numbers\n";
+
+	$code = mizan_tools_calling_code();
+	$check( 'the store country has a calling code', '' !== $code, 'none found' );
+
+	if ( '' !== $code ) {
+		$number = $code . '501234567';
+		$typed  = array(
+			'+' . $code . ' 0501234567'                => 'a zero left in after the country code',
+			'00' . $code . '501234567'                 => 'the 00 prefix',
+			'0501234567'                               => 'the local form',
+			'+' . $code . '-50-123-4567'               => 'dashes',
+		);
+
+		foreach ( $typed as $input => $label ) {
+			$check( $label . ': ' . $input, $number === mizan_tools_whatsapp_number( $input ), mizan_tools_whatsapp_number( $input ) );
+		}
+
+		$arabic  = str_replace( array( '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ), array( '٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩' ), '0501234567' );
+		$persian = str_replace( array( '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ), array( '۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹' ), '+' . $code . '501234567' );
+		$check( 'Arabic digits, local form', $number === mizan_tools_whatsapp_number( $arabic ), mizan_tools_whatsapp_number( $arabic ) );
+		$check( 'Persian digits, international form', $number === mizan_tools_whatsapp_number( $persian ), mizan_tools_whatsapp_number( $persian ) );
+	}
+
+	$check( 'another country is left as typed', '447700900123' === mizan_tools_whatsapp_number( '+44 7700 900123' ) );
+	$check( 'too short: no button', '' === mizan_tools_whatsapp_number( '1234567' ) );
+	$check( 'more than 15 digits: no button', '' === mizan_tools_whatsapp_number( '1234567890123456789012345' ) );
+	$check( 'not a number: no button', '' === mizan_tools_whatsapp_number( 'call us' ) );
+
+	/*
+	 * 4. Arabic search.
+	 */
+	echo "\n4. Arabic search\n";
+
+	$check( 'folding drops diacritics and the tatweel', 'دله' === mizan_tools_arabic_fold( 'دَلّـة' ), mizan_tools_arabic_fold( 'دَلّـة' ) );
+	$check( 'folding unifies the alef forms', 'اضاءه' === mizan_tools_arabic_fold( 'إضاءة' ), mizan_tools_arabic_fold( 'إضاءة' ) );
+	$check( 'folding unifies yeh and alef maqsura', 'قطني' === mizan_tools_arabic_fold( 'قطنى' ) );
+
+	$dallah = $make_product( 'دلّة اختبار ميزان النحاسية', 100 );
+
+	$find = static function ( $words ) use ( $dallah ) {
+		$query = new WP_Query(
+			array(
+				's'              => $words,
+				'post_type'      => 'product',
+				'post_status'    => 'publish',
+				'posts_per_page' => 5,
+				'fields'         => 'ids',
+			)
+		);
+
+		return in_array( $dallah->get_id(), $query->posts, true ) ? array_search( $dallah->get_id(), $query->posts, true ) + 1 : 0;
+	};
+
+	$options['arabic_search'] = 'no';
+	$check( 'off: «دلة اختبار ميزان» does not find «دلّة اختبار ميزان»', 0 === $find( 'دلة اختبار ميزان' ) );
+	$check( 'off: the exact words still find it', 1 === $find( 'دلّة اختبار ميزان' ) );
+
+	$options['arabic_search'] = 'yes';
+	$check( 'on: «دلة اختبار ميزان» finds it, first', 1 === $find( 'دلة اختبار ميزان' ), 'position: ' . $find( 'دلة اختبار ميزان' ) );
+	$check( 'on: «دله اختبار ميزان النحاسيه» finds it', 1 === $find( 'دله اختبار ميزان النحاسيه' ) );
+	$check( 'on: the exact words still find it', 1 === $find( 'دلّة اختبار ميزان' ) );
+	$check( 'on: other words still find nothing', 0 === $find( 'كلمة لا توجد في أي منتج قطعًا' ) );
+	$check( 'on: a search that excludes a word is left to WordPress', 0 === $find( 'دلة -ميزان' ) );
+
+	$options['arabic_search'] = 'no';
+
+	/*
+	 * 5. Discounts on products with options.
+	 */
+	echo "\n5. Discounts on products with options\n";
+
+	$variable = new WC_Product_Variable();
+	$variable->set_name( 'Mizan Tools test: dallah' );
+	$variable->set_status( 'publish' );
+	$attribute = new WC_Product_Attribute();
+	$attribute->set_name( 'Size' );
+	$attribute->set_options( array( 'Small', 'Large' ) );
+	$attribute->set_visible( true );
+	$attribute->set_variation( true );
+	$variable->set_attributes( array( $attribute ) );
+	$created['products'][] = $variable->save();
+
+	$variation = static function ( $size, $regular, $sale ) use ( $variable, &$created ) {
+		$item = new WC_Product_Variation();
+		$item->set_parent_id( $variable->get_id() );
+		$item->set_attributes( array( 'size' => $size ) );
+		$item->set_regular_price( (string) $regular );
+		if ( null !== $sale ) {
+			$item->set_sale_price( (string) $sale );
+		}
+		$item->set_status( 'publish' );
+		$created['products'][] = $item->save();
+
+		return $item;
+	};
+
+	$small_one = $variation( 'Small', 420, 365 );
+	$large_one = $variation( 'Large', 590, null );
+	WC_Product_Variable::sync( $variable->get_id() );
+	wc_delete_product_transients( $variable->get_id() );
+
+	$price_of = static function () use ( $variable ) {
+		wc_delete_product_transients( $variable->get_id() );
+		$fresh = wc_get_product( $variable->get_id() );
+
+		return $fresh->get_price_html();
+	};
+
+	$options['variable_discount'] = 'no';
+	$check( 'off: WooCommerce shows a range with no earlier price', false === strpos( $price_of(), '<del' ) );
+
+	// The numbers as this store displays them, with or without tax.
+	$displayed = static function ( $product, $price ) {
+		return number_format( (float) wc_get_price_to_display( $product, array( 'price' => $price ) ), wc_get_price_decimals(), wc_get_price_decimal_separator(), wc_get_price_thousand_separator() );
+	};
+
+	$options['variable_discount'] = 'yes';
+	$shown                        = $price_of();
+	$check(
+		'on: the cheapest option is shown with its own earlier price',
+		false !== strpos( $shown, '<del' )
+			&& false !== strpos( $shown, $displayed( $small_one, 420 ) )
+			&& false !== strpos( $shown, $displayed( $small_one, 365 ) )
+			&& false === strpos( $shown, $displayed( $large_one, 590 ) ),
+		wp_strip_all_tags( $shown )
+	);
+
+	// Now the discounted option is the dearer one: the cheapest has no earlier price.
+	$small_one->set_sale_price( '' );
+	$small_one->save();
+	$large_one->set_sale_price( '500' );
+	$large_one->save();
+	WC_Product_Variable::sync( $variable->get_id() );
+	$check( 'on: when the cheapest option is not discounted, the range stays', false === strpos( $price_of(), '<del' ), wp_strip_all_tags( $price_of() ) );
+
+	$options['variable_discount'] = 'no';
+
+	/*
+	 * 6. The delivery promise.
+	 */
+	echo "\n6. The delivery promise\n";
+
+	$render = static function ( $product_id, $attributes = array() ) {
+		$blocks = parse_blocks( '<!-- wp:mizan-tools/delivery-promise ' . wp_json_encode( array_merge( array( 'title' => 'Delivered in 1–3 business days' ), $attributes ) ) . ' /-->' );
+		$block  = new WP_Block(
+			$blocks[0],
+			$product_id ? array(
+				'postId'   => $product_id,
+				'postType' => 'product',
+			) : array()
+		);
+
+		return trim( wp_strip_all_tags( $block->render() ) );
+	};
+
+	$sold_out  = $make_product( 'Mizan Tools test: sold out', 10, array( 'set_stock_status' => 'outofstock' ) );
+	$backorder = $make_product( 'Mizan Tools test: backorder', 10, array( 'set_stock_status' => 'onbackorder' ) );
+
+	$check( 'shown for a product in stock', '' !== $render( $big->get_id() ) );
+	$check( 'shown outside a product', '' !== $render( 0 ) );
+	$check( 'hidden for a product out of stock', '' === $render( $sold_out->get_id() ) );
+	$check( 'hidden for a product on backorder', '' === $render( $backorder->get_id() ) );
+	$check( 'shown for both when the store owner turns that off', '' !== $render( $sold_out->get_id(), array( 'hideWhenUnavailable' => false ) ) && '' !== $render( $backorder->get_id(), array( 'hideWhenUnavailable' => false ) ) );
+
+	/*
+	 * 7. Dark mode variables.
+	 */
+	echo "\n7. Dark mode variables\n";
+
+	$css = mizan_tools_dark_scheme_css(
+		array(
+			'slug' => 'test',
+			'data' => array(
+				'settings' => array(
+					'color'  => array(
+						'palette'   => array(
+							array(
+								'slug'  => 'inkSoft2',
+								'color' => '#101113',
+							),
+							array(
+								'slug'  => 'bad',
+								'color' => 'red;}</style>',
+							),
+						),
+						'gradients' => array(
+							array(
+								'slug'     => 'dusk',
+								'gradient' => 'linear-gradient(#000, #111)',
+							),
+						),
+					),
+					'shadow' => array(
+						'presets' => array(
+							array(
+								'slug'   => 'raised',
+								'shadow' => '0 1px 2px #000',
+							),
+						),
+					),
+					'custom' => array(
+						'radius' => array( 'smallOne' => '4px' ),
+					),
+				),
+			),
+		)
+	);
+
+	$check( 'a color, under the name WordPress gives it', false !== strpos( $css, '--wp--preset--color--ink-soft-2:#101113;' ), $css );
+	$check( 'a gradient and a shadow', false !== strpos( $css, '--wp--preset--gradient--dusk:linear-gradient(#000, #111);' ) && false !== strpos( $css, '--wp--preset--shadow--raised:0 1px 2px #000;' ) );
+	$check( 'a nested custom value', false !== strpos( $css, '--wp--custom--radius--small-one:4px;' ) );
+	$check( 'a value that could close the style element is refused', false === strpos( $css, '</style>' ) && false === strpos( $css, '--wp--preset--color--bad' ) );
+	$check( 'scoped to the dark scheme', 0 === strpos( $css, ':root[data-mizan-tools-scheme="dark"]{color-scheme:dark;' ) );
+} finally {
+	/*
+	 * Clean up, whatever happened.
+	 */
+	if ( function_exists( 'WC' ) && WC()->cart ) {
+		WC()->cart->empty_cart();
+	}
+
+	foreach ( array_reverse( $created['products'] ) as $product_id ) {
+		$product = wc_get_product( $product_id );
+		if ( $product ) {
+			$product->delete( true );
+		}
+	}
+
+	foreach ( $created['coupons'] as $coupon_id ) {
+		$coupon = new WC_Coupon( $coupon_id );
+		$coupon->delete( true );
+	}
+
+	if ( $created['zone'] ) {
+		$test_zone = new WC_Shipping_Zone( $created['zone'] );
+		foreach ( $test_zone->get_shipping_methods() as $shipping_method ) {
+			delete_option( $shipping_method->get_instance_option_key() );
+		}
+		$test_zone->delete();
+	}
+
+	if ( function_exists( 'WC' ) && WC()->customer ) {
+		WC()->customer->set_shipping_country( WC()->countries->get_base_country() );
+		WC()->customer->set_billing_country( WC()->countries->get_base_country() );
+	}
+
+	WC_Cache_Helper::get_transient_version( 'shipping', true );
+}
+
+echo "\n" . $results['pass'] . ' passed, ' . $results['fail'] . " failed.\n";
+
+exit( $results['fail'] ? 1 : 0 );

@@ -147,7 +147,7 @@ function mizan_tools_riyal_replaces( $symbol = '' ) {
 	 * Lets code that renders prices elsewhere (PDF invoices, exports, an
 	 * email that is not built on WC_Email) keep the WooCommerce symbol.
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 *
 	 * @param bool   $replace Whether to use the new symbol.
 	 * @param string $symbol  The WooCommerce symbol, or an empty string when

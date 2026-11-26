@@ -21,12 +21,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Finds the free-shipping rule that applies to the current customer.
  *
+ * @param bool $refresh Whether to read the shipping settings again instead of
+ *                      using what this request already found. The tests in
+ *                      tools/run-tests.php change the settings between cases.
  * @return array|null { min_amount: float, requires: string, ignore_discounts: bool, zone: string } or null when no rule applies.
  */
-function mizan_tools_free_shipping_rule() {
+function mizan_tools_free_shipping_rule( $refresh = false ) {
 	static $rule = false;
 
-	if ( false !== $rule ) {
+	if ( false !== $rule && ! $refresh ) {
 		return $rule;
 	}
 

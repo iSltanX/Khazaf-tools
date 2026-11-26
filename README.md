@@ -1,176 +1,308 @@
+<div dir="rtl">
+
 <p align="center">
-  <img src=".github/banner.png" width="772" alt="بانر Mizan Tools: كتل صادقة لمتاجر WooCommerce">
+  <img src=".github/banner.png" width="772" alt="Mizan Tools: كتل صادقة لمتاجر WooCommerce">
 </p>
 
-<h1 align="center">Mizan Tools · أدوات ميزان</h1>
+<h1 align="center">Mizan Tools</h1>
 
 <p align="center">
-  إضافة مجانية لمتاجر WooCommerce، رفيقة قالب ميزان، وتعمل مع أي قالب كتل:<br>
-  ستّ كتل صغيرة يطلبها كل متجر، بلا عدّادات مزيفة ولا أرقام تُكتب مرتين.
+  إضافة مجانية لمتاجر WooCommerce: ست كتل صغيرة يكثر طلبها، وثلاثة خيارات.<br>
+  تقول الصحيح وحده: حدّ الشحن من إعداداتك، والخصم بسعره السابق، وبلا عدّاد ولا تتبّع.
 </p>
 
 <p align="center">
   <a href="https://bysltan.com/themes/mizan-tools">صفحة الإضافة</a> ·
+  <a href="#english">English</a> ·
   <a href="LICENSE">الرخصة: GPLv2 أو أحدث</a> ·
-  الإصدار 0.1.0
+  الإصدار 1.0.0
 </p>
 
-> [!NOTE]
-> هذا مستودع خاص. وهذا الملف ومجلدا `.github/` و`tools/` لا تدخل حزمة الإضافة، فهي مستبعدة بـ`export-ignore` في `.gitattributes`.
+رفيقة قالب [ميزان](https://bysltan.com/themes/mizan)، وتعمل مع أي قالب كتلي: كتلها تأخذ ألوانها ومقاساتها من رموز القالب النشط (`--wp--preset--*`).
 
-## المزايا
+## ما تفعله
 
-**الكتل الست**
+**ست كتل**
 
 | الكتلة | ما تفعله |
 |---|---|
-| التقدّم نحو الشحن المجاني | تقرأ حدّ الشحن المجاني من إعدادات الشحن الفعلية، وتتحدّث وحدها حين تتغيّر السلة |
-| وعد التوصيل | سطرٌ يكتبه صاحب المتجر عن مواعيد التوصيل أو الاستلام، بلا عدّاد تنازلي |
-| زر واتساب | رابط إلى محادثة على wa.me، ولا يحمّل شيئًا من واتساب في الموقع |
-| سطر الثقة | السجل التجاري والرقم الضريبي، ورابط التحقّق إن أضافه صاحب المتجر |
-| شريط «أضف إلى السلة» الثابت | في الجوال يُبقي السعر والزر أسفل الشاشة، بنموذج الصفحة نفسه |
-| زر الوضع الداكن | ينقل الموقع إلى نسخة الأسلوب الداكنة في القالب، ويحفظ الاختيار في متصفح الزائر |
+| شريط الشحن المجاني | يقرأ الحدّ من طريقة «شحن مجاني» في منطقة الشحن التي تطابق عنوان المشتري، ويتحدّث حين تتغيّر السلة. والمتبقي يُقرَّب إلى أعلى، فلا يظهر «أضف 0.00» |
+| وعد التوصيل | سطر تكتبه أنت عن مدة التوصيل أو الاستلام. يُخفى في صفحة المنتج النافد أو المطلوب مسبقًا، لأن المدة لا تصدق فيه |
+| زر واتساب | رابط إلى محادثة على wa.me. يقرأ الرقم كما يكتبه الناس: بأرقام عربية، وبالصيغة المحلية (05…)، وبصفر بعد رمز الدولة. لا يُحمَّل من واتساب شيء في موقعك |
+| سطر الثقة | رقم السجل التجاري والرقم الضريبي، ورابط التحقق إن كتبته |
+| شريط الإضافة إلى السلة الثابت | في الجوال يُبقي السعر والزر أسفل الشاشة، بنموذج الصفحة نفسه، ويعرض سعر الخيار الذي اختاره المشتري |
+| زر الوضع الداكن | ينقل الموقع إلى نسخة الأسلوب الداكنة في قالبك، ويحفظ الاختيار في متصفح الزائر وحده |
 
-- **رمز الريال الجديد:** خيار في WooCommerce ← الإعدادات ← عام، مطفأ حتى تفعّله. يعرض المحرف U+20C1 بخط جهاز الزائر، ولا يحمل ملفًا من ملفات ساما.
-- **نمطان جاهزان:** «الشحن والتوصيل والمساعدة» و«بيانات المنشأة والوضع الداكن».
-- **مع أي قالب كتل:** الكتل تأخذ ألوانها ومقاساتها من رموز القالب النشط (`--wp--preset--*`).
-- **بلا تتبّع:** لا اتصال بمواقع أخرى، ولا جمع لبيانات الزوار.
-- **تعطيلها آمن:** الكتل تُرسم في الخادم، فإن عطّلتَ الإضافة اختفت من واجهة المتجر بلا أخطاء.
+**ثلاثة خيارات، كلٌّ منها مطفأ حتى تفعّله**
 
-## المتطلبات
+- **رمز الريال الجديد** (WooCommerce ← الإعدادات ← عام). يطبع المحرف U+20C1 بخط جهاز الزائر، يسار الرقم وبينهما مسافة، في واجهة المتجر وحدها. لوحة التحكم والبريد وواجهة REST تبقى برمز WooCommerce.
+- **البحث العربي** (WooCommerce ← الإعدادات ← المنتجات). من يكتب «دلة» يجد «دلّة»: يتجاهل التشكيل والتطويل، ويوحّد صور الألف، والياء والألف المقصورة، والتاء المربوطة والهاء.
+- **خصم المنتجات ذات الخيارات** (المكان نفسه). بدل نطاق سعر بلا سعر سابق، يعرض «من» وسعر أرخص خيار، وبجانبه السعر الأصلي لذلك الخيار نفسه مشطوبًا.
+
+**ثلاثة أنماط:** «الشحن والتوصيل والمساعدة»، و«بيانات المنشأة»، و«بيانات المنشأة والوضع الداكن».
+
+## ما لا تفعله
+
+- **لا تضع أرقامًا من عندها.** لا عدّاد تنازلي، ولا «بقي 3 قطع»، ولا حدّ شحن يُكتب في الكتلة. كل رقم يأتي من إعداداتك أو مما كتبته.
+- **لا تتتبّع ولا تتصل بموقع آخر، ولا تضع ملف ارتباط.** اختيار الوضع الداكن في `localStorage` متصفح الزائر. وWooCommerce نفسه يضع ملفات ارتباط للسلة والجلسة ولميزة «إسناد الطلبات».
+- **لا تحمل ملفًا من ملفات رمز الريال.** الجهاز الذي لا تعرف خطوطه المحرف يعرض مربعًا. وفي السلة وإتمام الطلب لا ينطق قارئ الشاشة «ريال» إلا إن عرف المحرف.
+- **بحثها لا يشمل Store API**، ولا يبني فهرسًا: كل منتج يُقارَن في كل بحث، وهذا يناسب بضعة آلاف من المنتجات.
+- **لا تغطي بعد:** وعد التوصيل بحسب المنطقة، وتاريخ نهاية العرض، ورقم ترخيص التخفيضات، والعنوان الوطني، و«أبلغني عند التوفر».
+- **لا صفحة إعدادات ولا إشعارات.**
+
+## المتطلبات والتثبيت
 
 | المتطلب | الإصدار |
 |---|---|
 | ووردبريس | 7.1 أو أحدث |
 | WooCommerce | 11.3 أو أحدث، والإضافة تتطلّبه (`Requires Plugins`) |
 | PHP | 7.4 أو أحدث |
-| القالب | أي قالب كتل، وميزان أقربها إليها |
+| القالب | أي قالب كتلي |
 
-## بنية المجلدات
+1. نزّل الحزمة من صفحة الإصدارات في هذا المستودع، أو ابنِها كما في «التغليف» أدناه.
+2. في لوحة ووردبريس: الإضافات ← «إضافة إضافة» ← «رفع إضافة»، ثم فعّلها.
+3. في محرر الموقع أدرج الكتل حيث تريد. وأماكنها المقترحة في قسم Installation من `readme.txt`.
+
+## للمطوّرين
+
+### بنية المجلدات
 
 | المسار | ما فيه |
 |---|---|
 | `mizan-tools.php` | ترويسة الإضافة، والثابت `MIZAN_TOOLS_VERSION`، وتحميل ملفات `includes/` |
-| `includes/blocks.php` | تسجيل الكتل من مجلداتها |
+| `includes/blocks.php` | تسجيل الكتل من مجلداتها، وبيانات المحرر |
 | `includes/free-shipping.php` | حدّ الشحن المجاني من مناطق الشحن، والمسار `mizan-tools/v1/free-shipping` |
-| `includes/color-scheme.php` | الوضع الداكن لزر التبديل |
-| `includes/currency.php` | رمز الريال الجديد، مطفأ افتراضيًا |
-| `includes/settings.php` | الإعداد الوحيد `mizan_tools_settings` وخانته في إعدادات WooCommerce |
-| `includes/patterns.php` | النمطان الجاهزان |
+| `includes/currency.php` | رمز الريال: أين يظهر، وموضعه، ونطقه |
+| `includes/whatsapp.php` | قراءة رقم واتساب. ودالتها لها مرآة في `blocks/whatsapp-button/index.js` |
+| `includes/search.php` | البحث العربي |
+| `includes/variable-discount.php` | خصم المنتجات ذات الخيارات |
+| `includes/color-scheme.php` | متغيرات الوضع الداكن من نسخة أسلوب القالب |
+| `includes/settings.php` | الخيارات الثلاثة، وكلها في خيار واحد `mizan_tools_settings` |
+| `includes/patterns.php` | الأنماط الثلاثة |
 | `includes/i18n.php` | الترجمة المضمّنة حين لا توجد حزمة لغة |
-| `blocks/<الكتلة>/` | `block.json`، و`index.js` للمحرر، و`render.php` للرسم في الخادم، و`style.css`، و`view.js` في الواجهة حيث يلزم، وملفات `*.asset.php` |
-| `assets/css/common.css` | ما تشترك فيه الكتل كلها |
-| `languages/` | `mizan-tools.pot`، والترجمة العربية `.po` و`.mo`، وملفات JSON لنصوص السكربتات |
-| `uninstall.php` | يحذف الإعداد عند حذف الإضافة، في كل مواقع الشبكة |
-| `readme.txt` | ملف الإضافة في دليل WordPress.org |
-| `tools/` | أدوات التطوير، خارج الحزمة |
-| `.github/` | صورة هذا الملف، خارج الحزمة |
+| `blocks/<name>/` | لكل كتلة: `block.json` وسكربت المحرر و`render.php` وتنسيقها، وسكربت الواجهة إن احتاجت |
+| `languages/` | `mizan-tools.pot` والعربية: `po` و`mo` وستة ملفات JSON لسكربتات المحرر |
+| `uninstall.php` | يحذف خيار الإضافة عند حذفها |
+| `tools/` | أدوات التطوير. لا تدخل الحزمة |
 
-لا خطوة بناء: سكربتات الكتل مكتوبة بـJavaScript مباشرة على `wp.blocks` و`wp.element`، وتحديث ملفات `*.asset.php` يدوي.
+لا خطوة بناء: سكربتات الكتل تُكتب مباشرة بلا JSX ولا حزم.
 
-## التغليف
+### الترجمة
 
-الحزمة تُبنى من آخر إيداع وحده، فأودِع كل تعديل قبلها.
+نصوص الشيفرة بالإنجليزية، ونطاقها `mizan-tools`. بعد أي نص جديد، من جذر موقع ووردبريس فيه [WP-CLI](https://wp-cli.org/):
 
 ```bash
-mkdir -p /Volumes/iSltanXx/Projects/WordPress/almajlis/dist
+wp i18n make-pot wp-content/plugins/mizan-tools wp-content/plugins/mizan-tools/languages/mizan-tools.pot --domain=mizan-tools --exclude=tools
 ```
 
 ```bash
-git -C /Volumes/iSltanXx/Projects/WordPress/almajlis/wp-content/plugins/mizan-tools archive --format=zip --prefix=mizan-tools/ -o /Volumes/iSltanXx/Projects/WordPress/almajlis/dist/mizan-tools.zip HEAD
+msgmerge --update --no-wrap --no-fuzzy-matching wp-content/plugins/mizan-tools/languages/mizan-tools-ar.po wp-content/plugins/mizan-tools/languages/mizan-tools.pot
 ```
 
-ثم تحقّق، وهذا الأمر يجب ألا يُخرج شيئًا:
+ترجم الجديد في `mizan-tools-ar.po`، ثم:
 
 ```bash
-unzip -l /Volumes/iSltanXx/Projects/WordPress/almajlis/dist/mizan-tools.zip | grep -E '/\.|README.md|\.DS_Store|\.po~|\.l10n\.php|/tools/'
+wp i18n make-mo wp-content/plugins/mizan-tools/languages
 ```
 
-- البادئة `mizan-tools/` تساوي اسم الإضافة في الدليل حرفيًا.
-- ما يُستبعد من الحزمة محدّد في `.gitattributes` بـ`export-ignore`، ومنه `.github/` و`tools/` وهذا الملف.
-- أصول صفحة الدليل (البانر والأيقونة واللقطات) تُرفع إلى `assets/` في SVN، ولا تدخل الحزمة. ونسخة البانر في `.github/` لهذا الملف وحده.
+```bash
+wp i18n make-json wp-content/plugins/mizan-tools/languages --no-purge
+```
 
-## الإصدار
+`--no-purge` لازم: بدونه تُحذف نصوص السكربتات من ملف `po`.
 
-ارفع الرقم في هذه الأماكن كلها:
-
-1. `Version` في ترويسة `mizan-tools.php`.
-2. الثابت `MIZAN_TOOLS_VERSION` في الملف نفسه.
-3. `Stable tag` في `readme.txt`، وسطر جديد في `== Changelog ==`.
-4. `version` في كل `blocks/*/block.json`.
-5. `version` في كل ملف `*.asset.php`.
-6. `Tested up to` و`WC tested up to` مع كل إصدار رئيسي من ووردبريس وWooCommerce.
-
-ثم تحقّق من تطابقها، فالأداة تطبع كل قيمة وتخرج بخطأ إن اختلفت واحدة:
+### الفحوص
 
 ```bash
 php tools/check-versions.php
 ```
 
-ثم أودِع الإصدار، وضع عليه وسمًا مشروحًا، وادفعهما معًا:
+يطابق رقم الإصدار في كل مواضعه، ومنها `block.json` وملفات `*.asset.php`.
 
 ```bash
-git commit -am "Release 1.0.0"
+wp eval-file wp-content/plugins/mizan-tools/tools/run-tests.php
+```
+
+يشغّل اختبارات المنطق على متجر يعمل: قرار الشحن المجاني مقابل قرار WooCommerce نفسه، ورمز الريال في سياقاته، وقراءة رقم واتساب، والبحث العربي، وخصم المنتجات ذات الخيارات. رأس الملف يشرح ما يحتاجه.
+
+ثم [Plugin Check](https://wordpress.org/plugins/plugin-check/) على الحزمة، والمطلوب صفر أخطاء.
+
+### التغليف
+
+الحزمة تُبنى من آخر التزام وحده. من جذر المستودع:
+
+```bash
+git archive --format=zip --prefix=mizan-tools/ -o ../mizan-tools.zip HEAD
+```
+
+ثم تحقّق، وهذا الأمر يجب ألا يُخرج شيئًا:
+
+```bash
+unzip -l ../mizan-tools.zip | grep -E '/\.|README\.md|AGENTS\.md|CLAUDE\.md|\.DS_Store|\.po~|/tools/'
+```
+
+### الإصدار
+
+الرقم يُرفع في: ترويسة `mizan-tools.php` والثابت `MIZAN_TOOLS_VERSION`، و`Stable tag` وسجل التغييرات في `readme.txt`، وكل `block.json` و`*.asset.php`، و`Project-Id-Version` في ملفَي الترجمة، وسطر الإصدار في رأس هذا الملف. و`php tools/check-versions.php` يفحصها كلها.
+
+## الرخصة والاعتمادات
+
+Mizan Tools WordPress Plugin, Copyright 2026 Sultan. تُوزَّع بشروط رخصة GNU العمومية، الإصدار الثاني أو أي إصدار لاحق ([LICENSE](LICENSE)).
+
+- الأيقونات من عمل سلطان، بترخيص GPLv2 أو أحدث.
+- رمز الريال السعودي من تصميم البنك المركزي السعودي. الإضافة لا تحمل أيًّا من ملفاته، وتطبع محرف يونيكود U+20C1 بخط جهاز الزائر.
+
+صمّمها وطوّرها [سلطان](https://bysltan.com/themes).
+
+</div>
+
+---
+
+<h1 align="center" id="english">Mizan Tools</h1>
+
+<p align="center">
+  A free plugin for WooCommerce stores: six small blocks that stores often ask for, and three options.<br>
+  It states only what is true: the shipping threshold from your settings, a discount beside its earlier price, no countdown, no tracking.
+</p>
+
+<p align="center">
+  <a href="https://bysltan.com/themes/mizan-tools?lang=en">Plugin page</a> ·
+  <a href="LICENSE">License: GPLv2 or later</a> ·
+  Version 1.0.0
+</p>
+
+The companion of the [Mizan Store](https://bysltan.com/themes/mizan?lang=en) theme, and it works with any block theme: its blocks take their colors and sizes from the active theme's presets (`--wp--preset--*`).
+
+## What it does
+
+**Six blocks**
+
+| Block | What it does |
+|---|---|
+| Free Shipping Progress | Reads the threshold from the “Free shipping” method of the shipping zone that matches the shopper's address, and updates when the cart changes. What is left is rounded up, so it never says “Add 0.00” |
+| Delivery Promise | A line you write about delivery times or pickup. Hidden on the page of a product that is out of stock or on backorder, where the time would not hold |
+| WhatsApp Button | A link to a chat on wa.me. Reads the number the way people type it: Arabic digits, the local form (05…), a zero left in after the country code. Nothing from WhatsApp loads on your site |
+| Business Trust Line | Your commercial registration and VAT numbers, and a verification link if you type one |
+| Sticky Add to Cart | On phones, keeps the price and the button at the bottom of the screen, through the page's own form, and shows the price of the option the shopper selected |
+| Dark Mode Toggle | Switches the site to your theme's dark style variation, and keeps the choice in the visitor's browser only |
+
+**Three options, each off until you turn it on**
+
+- **The new Saudi riyal symbol** (WooCommerce → Settings → General). Prints the character U+20C1 in the visitor's own font, to the left of the number with a space, on the storefront only. The dashboard, emails and the REST API keep the WooCommerce symbol.
+- **Arabic search** (WooCommerce → Settings → Products). A shopper who types «دلة» finds «دلّة»: it ignores diacritics and the tatweel, and treats the alef forms as one, yeh and alef maqsura as one, teh marbuta and heh as one.
+- **Discounts on products with options** (same place). Instead of a price range with no earlier price, the product shows “From” and its cheapest option's price, with that same option's regular price struck through.
+
+**Three patterns:** “Shipping, delivery and help”, “Business details”, and “Business details and dark mode”.
+
+## What it does not do
+
+- **It invents no numbers.** No countdown, no “3 left”, no threshold typed into a block. Every number comes from your settings or from what you wrote.
+- **It does not track, contact another site, or set a cookie.** The dark mode choice lives in the visitor's `localStorage`. WooCommerce itself sets cookies for the cart, the session and its Order Attribution feature.
+- **It bundles no file of the riyal symbol.** A device whose fonts lack the character shows a box. In the cart and checkout, a screen reader says “Riyal” only if it already knows the character.
+- **Its search does not cover the Store API**, and builds no index: every product is compared on every search, which suits a few thousand products.
+- **Not covered yet:** a delivery promise per zone, the end date of a sale, the sale license number, the national address, and “notify me when available”.
+- **No settings page and no notices.**
+
+## Requirements and installation
+
+| Requirement | Version |
+|---|---|
+| WordPress | 7.1 or later |
+| WooCommerce | 11.3 or later; the plugin requires it (`Requires Plugins`) |
+| PHP | 7.4 or later |
+| Theme | Any block theme |
+
+1. Download the package from this repository's releases, or build it as described under Packaging.
+2. In WordPress: Plugins > Add Plugin > Upload Plugin, then activate it.
+3. In the Site Editor, insert the blocks where you want them. Suggested places are in the Installation section of `readme.txt`.
+
+## For developers
+
+### Folders
+
+| Path | What is in it |
+|---|---|
+| `mizan-tools.php` | The plugin header, the `MIZAN_TOOLS_VERSION` constant, and the `includes/` loader |
+| `includes/blocks.php` | Registers the blocks from their folders; data for the editor |
+| `includes/free-shipping.php` | The free-shipping threshold from the shipping zones, and the `mizan-tools/v1/free-shipping` route |
+| `includes/currency.php` | The riyal symbol: where it shows, its position, how it is spoken |
+| `includes/whatsapp.php` | Reads the WhatsApp number. Mirrored in `blocks/whatsapp-button/index.js` |
+| `includes/search.php` | Arabic search |
+| `includes/variable-discount.php` | Discounts on products with options |
+| `includes/color-scheme.php` | Dark mode variables from the theme's style variation |
+| `includes/settings.php` | The three options, all in one option, `mizan_tools_settings` |
+| `includes/patterns.php` | The three patterns |
+| `includes/i18n.php` | The bundled translation, used when no language pack exists |
+| `blocks/<name>/` | Per block: `block.json`, the editor script, `render.php`, its styles, and a view script where needed |
+| `languages/` | `mizan-tools.pot` and the Arabic `po`, `mo` and six JSON files for the editor scripts |
+| `uninstall.php` | Deletes the plugin's option when the plugin is deleted |
+| `tools/` | Development tools. Not in the package |
+
+There is no build step: block scripts are written directly, without JSX or bundling.
+
+### Translation
+
+Source strings are in English, in the `mizan-tools` text domain. After any new string, from the root of a WordPress site with [WP-CLI](https://wp-cli.org/):
+
+```bash
+wp i18n make-pot wp-content/plugins/mizan-tools wp-content/plugins/mizan-tools/languages/mizan-tools.pot --domain=mizan-tools --exclude=tools
 ```
 
 ```bash
-git tag -a v1.0.0 -m "Release 1.0.0"
+msgmerge --update --no-wrap --no-fuzzy-matching wp-content/plugins/mizan-tools/languages/mizan-tools-ar.po wp-content/plugins/mizan-tools/languages/mizan-tools.pot
+```
+
+Translate what is new in `mizan-tools-ar.po`, then:
+
+```bash
+wp i18n make-mo wp-content/plugins/mizan-tools/languages
 ```
 
 ```bash
-git push --follow-tags
+wp i18n make-json wp-content/plugins/mizan-tools/languages --no-purge
 ```
 
-- **الوسم مشروح (`-a`)** لأنه يحمل كاتبه وتاريخه ورسالته، و`--follow-tags` لا يدفع إلا الوسوم المشروحة.
-- لا `git push --force` أبدًا.
-- بعد قبول الإضافة، يكون الإصدار في SVN بهذا الترتيب وفي التزام واحد:
-  1. تحديث `trunk`.
-  2. `svn cp trunk tags/X.Y.Z`.
-  3. تغيير `Stable tag`.
+`--no-purge` matters: without it the script strings are removed from the `po` file.
 
-## الترجمة
-
-- نصوص الإضافة بالإنجليزية، ونطاقها `mizan-tools`.
-- الترجمة المضمّنة في `languages/` تُستعمل حين لا توجد حزمة لغة، وحزمة translate.wordpress.org تتقدّم عليها دائمًا (`includes/i18n.php`).
-- شغّل الأوامر من جذر موقع «مجلس» في WordPress Studio:
+### Checks
 
 ```bash
-cd /Volumes/iSltanXx/Projects/WordPress/almajlis
+php tools/check-versions.php
 ```
 
-1. حدّث قالب النصوص بعد أي نص جديد، في PHP أو JavaScript أو `block.json`:
+It compares the version number in every place it is written, including each `block.json` and `*.asset.php`.
 
 ```bash
-studio wp i18n make-pot wp-content/plugins/mizan-tools wp-content/plugins/mizan-tools/languages/mizan-tools.pot --domain=mizan-tools --exclude=tools
+wp eval-file wp-content/plugins/mizan-tools/tools/run-tests.php
 ```
 
-2. ترجم الجديد في `languages/mizan-tools-ar.po`.
-3. ولِّد `.mo`:
+It runs the logic tests on a running store: the free-shipping decision against WooCommerce's own, the riyal symbol in its contexts, the reading of WhatsApp numbers, Arabic search, and discounts on products with options. The top of the file says what it needs.
+
+Then [Plugin Check](https://wordpress.org/plugins/plugin-check/) on the package: zero errors.
+
+### Packaging
+
+The package is built from the last commit only. From the repository root:
 
 ```bash
-studio wp i18n make-mo wp-content/plugins/mizan-tools/languages
+git archive --format=zip --prefix=mizan-tools/ -o ../mizan-tools.zip HEAD
 ```
 
-4. ولِّد ملفات JSON لنصوص سكربتات الكتل، مع إبقائها في `.po`:
+Then check it; this command must print nothing:
 
 ```bash
-studio wp i18n make-json wp-content/plugins/mizan-tools/languages --no-purge
+unzip -l ../mizan-tools.zip | grep -E '/\.|README\.md|AGENTS\.md|CLAUDE\.md|\.DS_Store|\.po~|/tools/'
 ```
 
-## الفحوص
+### Releasing
 
-**Plugin Check**، أداة فريق مراجعة الإضافات في WordPress.org:
+The number is raised in: the header of `mizan-tools.php` and the `MIZAN_TOOLS_VERSION` constant, `Stable tag` and the changelog in `readme.txt`, every `block.json` and `*.asset.php`, `Project-Id-Version` in the two translation files, and the version line at the top of this file. `php tools/check-versions.php` checks them all.
 
-```bash
-studio wp plugin check mizan-tools
-```
+## License and credits
 
-وقبل كل إصدار أيضًا:
+Mizan Tools WordPress Plugin, Copyright 2026 Sultan. Distributed under the GNU General Public License, version 2 or any later version ([LICENSE](LICENSE)).
 
-- `php tools/check-versions.php` كما في «الإصدار».
-- أمر التحقق من الحزمة كما في «التغليف».
-- تجربة الكتل الست في السلة الجانبية والسلة والدفع وصفحة المنتج، مع قالب ميزان ومع Twenty Twenty-Five، بلوحة المفاتيح وبالفاتح والداكن.
+- The icons are Sultan's work, under GPLv2 or later.
+- The Saudi riyal symbol was designed by the Saudi Central Bank. The plugin bundles none of its files and prints the Unicode character U+20C1 in the visitor's own font.
 
-## الرخصة
-
-Mizan Tools, Copyright 2026 Sultan. تُوزَّع بشروط رخصة GNU العمومية، الإصدار الثاني أو أي إصدار لاحق (`LICENSE`). وأيقونات الكتل من عمل سلطان بالرخصة نفسها. ورمز الريال من تصميم البنك المركزي السعودي (ساما)، والإضافة لا تحمل ملفاته، وتعرضه بالمحرف U+20C1 من معيار يونيكود 17.0.
+Designed and developed by [Sultan](https://bysltan.com/themes?lang=en).
