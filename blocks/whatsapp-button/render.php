@@ -19,16 +19,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $mizan_tools_phone  = sanitize_text_field( (string) ( $attributes['phone'] ?? '' ) );
-$mizan_tools_digits = preg_replace( '/\D+/', '', $mizan_tools_phone );
-$mizan_tools_digits = preg_replace( '/^00/', '', $mizan_tools_digits );
+$mizan_tools_digits = mizan_tools_whatsapp_number( $mizan_tools_phone );
 
-// wa.me needs the international form: country code first, no leading zero.
-if ( strlen( $mizan_tools_digits ) < 8 || '0' === $mizan_tools_digits[0] ) {
+// No button for text that is not a phone number wa.me can open.
+if ( '' === $mizan_tools_digits ) {
 	return;
 }
 
 $mizan_tools_url     = 'https://wa.me/' . $mizan_tools_digits;
 $mizan_tools_message = trim( sanitize_textarea_field( (string) ( $attributes['message'] ?? '' ) ) );
+$mizan_tools_message = function_exists( 'mb_substr' ) ? mb_substr( $mizan_tools_message, 0, MIZAN_TOOLS_WHATSAPP_MESSAGE_LENGTH ) : substr( $mizan_tools_message, 0, MIZAN_TOOLS_WHATSAPP_MESSAGE_LENGTH );
 if ( '' !== $mizan_tools_message ) {
 	$mizan_tools_url .= '?text=' . rawurlencode( $mizan_tools_message );
 }

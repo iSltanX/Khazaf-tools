@@ -89,7 +89,16 @@
 					apply( view );
 				}
 			} )
-			.catch( function () {} );
+			.catch( function ( error ) {
+				// The bar keeps what the page was rendered with. On a site in
+				// debug mode, say why it was not refreshed.
+				var debugging = blocks().some( function ( block ) {
+					return !! options( block ).debug;
+				} );
+				if ( debugging && window.console && window.console.warn ) {
+					window.console.warn( 'Mizan Tools: the free-shipping bar could not be refreshed.', error );
+				}
+			} );
 	}
 
 	function cookie( name ) {

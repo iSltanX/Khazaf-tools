@@ -42,6 +42,15 @@
 							__next40pxDefaultSize: true,
 							__nextHasNoMarginBottom: true,
 						} ),
+						el( components.ToggleControl, {
+							label: __( 'Hide on products that cannot be sent now', 'mizan-tools' ),
+							help: __( 'On the page of a product that is out of stock or on backorder, the promise is not shown: the time you wrote would not hold there.', 'mizan-tools' ),
+							checked: false !== props.attributes.hideWhenUnavailable,
+							onChange: function ( value ) {
+								props.setAttributes( { hideWhenUnavailable: value } );
+							},
+							__nextHasNoMarginBottom: true,
+						} ),
 						el(
 							'p',
 							{ className: 'components-base-control__help' },

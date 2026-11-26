@@ -77,6 +77,7 @@ function mizan_tools_editor_data() {
 			'zone'      => $rule['zone'],
 		) : null,
 		'shippingUrl'       => admin_url( 'admin.php?page=wc-settings&tab=shipping' ),
+		'callingCode'       => mizan_tools_calling_code(),
 		'variations'        => $variations,
 		'defaultDark'       => $dark ? $dark['slug'] : '',
 		'siteIsDark'        => mizan_tools_site_is_dark(),
@@ -92,10 +93,10 @@ add_action( 'enqueue_block_editor_assets', 'mizan_tools_editor_data' );
  * Inline icons, drawn with a 1.5px line like the rest of the interface.
  *
  * @param string $name Icon name.
- * @param string $class Extra class.
+ * @param string $extra_class Extra class.
  * @return string SVG markup, hidden from assistive technology.
  */
-function mizan_tools_icon( $name, $class = '' ) {
+function mizan_tools_icon( $name, $extra_class = '' ) {
 	$paths = array(
 		'truck'    => 'M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3.2v2.8h-7M6.5 18.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM17 18.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6Z',
 		'clock'    => 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3.5 2',
@@ -113,7 +114,7 @@ function mizan_tools_icon( $name, $class = '' ) {
 
 	return sprintf(
 		'<svg class="mizan-tools-icon%1$s" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="%2$s"></path></svg>',
-		$class ? ' ' . esc_attr( $class ) : '',
+		$extra_class ? ' ' . esc_attr( $extra_class ) : '',
 		esc_attr( $paths[ $name ] )
 	);
 }

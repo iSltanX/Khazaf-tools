@@ -9,6 +9,7 @@
 	"description": "A short line you write about delivery times or pickup. It shows exactly what you type: no countdowns or invented deadlines.",
 	"keywords": [ "delivery", "shipping", "pickup", "eta" ],
 	"textdomain": "mizan-tools",
+	"usesContext": [ "postId", "postType" ],
 	"attributes": {
 		"title": {
 			"type": "string",
@@ -22,6 +23,10 @@
 			"type": "string",
 			"enum": [ "truck", "clock", "store", "none" ],
 			"default": "truck"
+		},
+		"hideWhenUnavailable": {
+			"type": "boolean",
+			"default": true
 		}
 	},
 	"supports": {
