@@ -4,117 +4,131 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Mizan Tools 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mizan-tools\n"
+"POT-Creation-Date: 2026-11-26T16:12:44+00:00\n"
+"PO-Revision-Date: 2026-11-26 06:52+0000\n"
 "Last-Translator: Sultan\n"
 "Language-Team: Arabic\n"
+"Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-26T06:51:30+00:00\n"
-"PO-Revision-Date: 2026-11-26 06:52+0000\n"
-"Language: ar\n"
 "Plural-Forms: nplurals=6; plural=(n == 0) ? 0 : ((n == 1) ? 1 : ((n == 2) ? 2 : ((n % 100 >= 3 && n % 100 <= 10) ? 3 : ((n % 100 >= 11 && n % 100 <= 99) ? 4 : 5))));\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: mizan-tools\n"
 
 #. Plugin Name of the plugin
-#: mizan-tools.php
-#: includes/patterns.php:25
+#: mizan-tools.php includes/patterns.php:25 includes/settings.php:86
 msgid "Mizan Tools"
 msgstr "Mizan Tools"
+
+#. Plugin URI of the plugin
+#: mizan-tools.php
+msgid "https://bysltan.com/themes/mizan-tools"
+msgstr "https://bysltan.com/themes/mizan-tools"
+
+#. Description of the plugin
+#: mizan-tools.php
+msgid "Honest store blocks for WooCommerce: free-shipping bar, delivery promise, WhatsApp, trust line, sticky add to cart, dark mode, riyal sign."
+msgstr "مكوّنات متجر صادقة لـWooCommerce: شريط الشحن المجاني، ووعد التوصيل، وزر واتساب، وسطر الثقة، وشريط الإضافة إلى السلة الثابت، والوضع الداكن، ورمز الريال."
 
 #. Author of the plugin
 #: mizan-tools.php
 msgid "Sultan"
 msgstr "سلطان"
 
+#. Author URI of the plugin
+#: mizan-tools.php
+msgid "https://bysltan.com/themes"
+msgstr "https://bysltan.com/themes"
+
 #: blocks/color-scheme-toggle/render.php:52
 #: blocks/color-scheme-toggle/index.js:96
 msgid "Dark mode"
 msgstr "الوضع الداكن"
 
-#: blocks/free-shipping-bar/render.php:55
+#: blocks/free-shipping-bar/render.php:66
 msgid "Progress toward free shipping"
 msgstr "التقدّم نحو الشحن المجاني"
 
-#: blocks/sticky-add-to-cart/render.php:53
+#: blocks/sticky-add-to-cart/render.php:59
 msgid "Added to your cart."
 msgstr "أُضيف المنتج إلى سلتك."
 
-#: blocks/trust-line/render.php:23
-#: blocks/trust-line/index.js:14
+#: blocks/trust-line/render.php:23 blocks/trust-line/index.js:19
 msgid "Commercial registration"
 msgstr "السجل التجاري"
 
-#: blocks/trust-line/render.php:24
-#: blocks/trust-line/index.js:15
-#: blocks/trust-line/index.js:47
+#: blocks/trust-line/render.php:24 blocks/trust-line/index.js:20
+#: blocks/trust-line/index.js:53
 msgid "VAT number"
 msgstr "الرقم الضريبي"
 
-#: blocks/trust-line/render.php:47
-#: blocks/trust-line/index.js:16
+#: blocks/trust-line/render.php:47 blocks/trust-line/index.js:21
 msgid "Verify this business"
 msgstr "تحقّق من المنشأة"
 
-#: blocks/trust-line/render.php:59
-#: blocks/whatsapp-button/render.php:48
+#: blocks/trust-line/render.php:59 blocks/whatsapp-button/render.php:48
 msgid "(opens in a new tab)"
-msgstr "(يفتح في لسان جديد)"
+msgstr "(يُفتح في علامة تبويب جديدة)"
 
-#: blocks/whatsapp-button/render.php:37
-#: blocks/whatsapp-button/index.js:98
+#: blocks/whatsapp-button/render.php:37 blocks/whatsapp-button/index.js:137
 msgid "Chat on WhatsApp"
 msgstr "راسلنا في واتساب"
 
-#: includes/currency.php:86
-#: includes/free-shipping.php:166
+#: includes/currency.php:201 includes/currency.php:247
 msgid "Riyal"
 msgstr "ريال"
 
-#: includes/free-shipping.php:200
+#: includes/free-shipping.php:209
 msgid "Your order qualifies for <strong>free shipping</strong>."
 msgstr "طلبك يستحق <strong>الشحن المجاني</strong>."
 
 #. translators: %s: amount left to reach free shipping, with currency.
-#: includes/free-shipping.php:204
-#: blocks/free-shipping-bar/index.js:94
-#, php-format,js-format
+#: includes/free-shipping.php:213 blocks/free-shipping-bar/index.js:94
+#, php-format
 msgid "Add %s to get <strong>free shipping</strong>."
 msgstr "أضف %s لتحصل على <strong>شحن مجاني</strong>."
 
 #. translators: %s: minimum order amount for free shipping, with currency.
-#: includes/free-shipping.php:208
+#: includes/free-shipping.php:217
 #, php-format
 msgid "Free shipping on orders over %s."
 msgstr "شحن مجاني للطلبات فوق %s."
 
 #. translators: 1: cart total counted toward free shipping. 2: minimum order amount for free shipping. Both include the currency.
-#: includes/free-shipping.php:223
+#: includes/free-shipping.php:232
 #, php-format
 msgid "%1$s of %2$s"
 msgstr "%1$s من %2$s"
 
 #: includes/patterns.php:26
 msgid "Store blocks from the Mizan Tools plugin."
-msgstr "كتل المتجر من إضافة Mizan Tools."
+msgstr "مكوّنات المتجر من إضافة Mizan Tools."
 
-#: includes/patterns.php:33
-#: includes/patterns.php:37
+#: includes/patterns.php:33 includes/patterns.php:37
 msgid "Shipping, delivery and help"
 msgstr "الشحن والتوصيل والمساعدة"
 
 #: includes/patterns.php:34
 msgid "Free-shipping progress, your delivery promise and a WhatsApp button, stacked. Fits under the Add to cart button or in the cart."
-msgstr "التقدّم نحو الشحن المجاني، ووعد التوصيل، وزر واتساب، بعضها فوق بعض. يناسب ما تحت زر «أضف إلى السلة» أو السلة."
+msgstr "شريط الشحن المجاني، ووعد التوصيل، وزر واتساب، بعضها فوق بعض. يوضع تحت زر الإضافة إلى السلة، أو في صفحة السلة."
 
-#: includes/patterns.php:50
-#: includes/patterns.php:54
+#: includes/patterns.php:50 includes/patterns.php:54
+#: blocks/trust-line/index.js:50
+msgid "Business details"
+msgstr "بيانات المنشأة"
+
+#: includes/patterns.php:51
+msgid "Your commercial registration and VAT numbers on one quiet line, with an optional link to the page where shoppers can check them. Fits at the bottom of the footer and of the checkout footer. It shows nothing until you add a number."
+msgstr "رقم السجل التجاري والرقم الضريبي في سطر هادئ واحد، مع رابط اختياري إلى الصفحة التي يتحقق فيها المشتري منهما. يوضع أسفل التذييل وأسفل تذييل صفحة إتمام الطلب. ولا يعرض شيئًا حتى تضيف رقمًا."
+
+#: includes/patterns.php:63 includes/patterns.php:67
 msgid "Business details and dark mode"
 msgstr "بيانات المنشأة والوضع الداكن"
 
-#: includes/patterns.php:51
+#: includes/patterns.php:64
 msgid "Your registration and VAT numbers beside a dark mode toggle. Fits at the bottom of the footer."
-msgstr "رقما السجل التجاري والضريبة بجانب زر الوضع الداكن. يناسب أسفل التذييل."
+msgstr "رقم السجل التجاري والرقم الضريبي بجانب زر الوضع الداكن. يوضع أسفل التذييل."
 
 #: includes/settings.php:44
 msgid "Saudi riyal symbol"
@@ -126,9 +140,46 @@ msgstr "رمز الريال السعودي"
 msgid "Show the new Saudi riyal symbol instead of %s on the storefront"
 msgstr "اعرض رمز الريال السعودي الجديد بدل %s في واجهة المتجر"
 
+#: includes/settings.php:47
+msgid "Applies only when the store currency is Saudi riyal (SAR). The symbol is the Unicode character U+20C1, drawn by the visitor’s own fonts: a device whose fonts lack it shows a box. It sits to the left of the number with a space, whatever the currency position. On product cards and pages, screen readers hear “Riyal”; in the cart, checkout and mini-cart they get the character itself. The dashboard, emails and the REST API keep the WooCommerce symbol."
+msgstr "يعمل حين تكون عملة المتجر الريال السعودي (SAR) وحدها. الرمز هو محرف يونيكود U+20C1، ترسمه خطوط جهاز الزائر: الجهاز الذي لا تعرف خطوطه المحرف يعرض مربعًا. يقع الرمز يسار الرقم وبينهما مسافة، أيًّا كان موضع العملة. في بطاقات المنتجات وصفحاتها ينطق قارئ الشاشة «ريال»، وفي السلة وإتمام الطلب والسلة الجانبية يصله المحرف نفسه. وتبقى لوحة التحكم والبريد وواجهة REST برمز WooCommerce."
+
+#: includes/settings.php:88
+msgid "Both options are off until you turn them on."
+msgstr "الخياران مطفآن حتى تفعّلهما."
+
+#: includes/settings.php:93
+msgid "Arabic search"
+msgstr "البحث العربي"
+
+#: includes/settings.php:94
+msgid "Find products whatever the diacritics and letter forms"
+msgstr "البحث يجد المنتج مهما اختلف التشكيل وصور الحروف"
+
+#: includes/settings.php:95
+msgid "A shopper who types «دلة» finds «دلّة». The storefront search ignores diacritics and the tatweel, and reads أ إ آ as ا, ى as ي, and ة as ه. Every product is compared on every search, which suits a catalog of a few thousand products."
+msgstr "من يكتب «دلة» يجد «دلّة». بحث واجهة المتجر يتجاهل التشكيل والتطويل، ويقرأ أ وإ وآ ألفًا واحدة، وى ياءً، وة هاءً. كل منتج يُقارَن في كل بحث، وهذا يناسب متجرًا فيه بضعة آلاف من المنتجات."
+
+#: includes/settings.php:103
+msgid "Discounts on products with options"
+msgstr "خصم المنتجات ذات الخيارات"
+
+#: includes/settings.php:104
+msgid "Show the cheapest option with its price before the discount"
+msgstr "اعرض أرخص خيار مع سعره قبل الخصم"
+
+#: includes/settings.php:105
+msgid "WooCommerce shows a price range for a product with options, without the price before the discount. With this on, the product shows “From” and the price of its cheapest option, with that option’s regular price struck through. When the cheapest option is not discounted, the range stays."
+msgstr "يعرض WooCommerce للمنتج ذي الخيارات نطاق سعر بلا السعر قبل الخصم. مع هذا الخيار يعرض المنتج «من» وسعر أرخص خياراته، وبجانبه السعر الأصلي لذلك الخيار نفسه مشطوبًا. وإن لم يكن أرخص الخيارات مخفّضًا بقي النطاق."
+
+#. translators: %s: the price of a product's cheapest option, with that option's regular price struck through before it.
+#: includes/variable-discount.php:80
+#, php-format
+msgid "From %s"
+msgstr "من %s"
+
 #. translators: %s: name of the style variation picked automatically.
 #: blocks/color-scheme-toggle/index.js:31
-#, js-format
 msgid "Automatic (%s)"
 msgstr "تلقائي (%s)"
 
@@ -138,21 +189,20 @@ msgstr "تلقائي"
 
 #: blocks/color-scheme-toggle/index.js:42
 msgid "Your site already uses a dark style, so the toggle does not show on the storefront."
-msgstr "موقعك يستعمل أسلوبًا داكنًا أصلًا، فلا يظهر الزر في واجهة المتجر."
+msgstr "موقعك يستعمل نسخة أسلوب داكنة أصلًا، فلا يظهر الزر في واجهة المتجر."
 
 #: blocks/color-scheme-toggle/index.js:44
 msgid "Your theme has no dark style variation, so the toggle does not show on the storefront."
 msgstr "قالبك ليس فيه نسخة أسلوب داكنة، فلا يظهر الزر في واجهة المتجر."
 
-#: blocks/color-scheme-toggle/index.js:55
-#: blocks/delivery-promise/index.js:29
+#: blocks/color-scheme-toggle/index.js:55 blocks/delivery-promise/index.js:29
 #: blocks/sticky-add-to-cart/index.js:21
 msgid "Settings"
 msgstr "الإعدادات"
 
 #: blocks/color-scheme-toggle/index.js:57
 msgid "Dark style"
-msgstr "الأسلوب الداكن"
+msgstr "نسخة الأسلوب الداكنة"
 
 #: blocks/color-scheme-toggle/index.js:58
 msgid "The style variation of your theme that the toggle switches to."
@@ -164,7 +214,7 @@ msgstr "اتبع إعداد الجهاز"
 
 #: blocks/color-scheme-toggle/index.js:69
 msgid "Until visitors choose, use dark mode when their device is set to dark."
-msgstr "إلى أن يختار الزائر، استعمل الوضع الداكن إن كان جهازه على الوضع الداكن."
+msgstr "يظهر الموقع داكنًا لمن ضبط جهازه على الوضع الداكن، إلى أن يختار بنفسه."
 
 #: blocks/color-scheme-toggle/index.js:77
 msgid "Show the label"
@@ -194,23 +244,31 @@ msgstr "استلام من المتجر"
 msgid "No icon"
 msgstr "بلا أيقونة"
 
-#: blocks/delivery-promise/index.js:48
-msgid "Write only what you can keep. This block never adds countdowns or deadlines of its own, and shows nothing when both lines are empty."
-msgstr "اكتب ما تستطيع الوفاء به فقط. هذه الكتلة لا تضيف عدّادًا ولا موعدًا من عندها، ولا تظهر إن كان السطران فارغين."
+#: blocks/delivery-promise/index.js:46
+msgid "Hide on products that cannot be sent now"
+msgstr "أخفِه في المنتجات التي لا تُرسَل الآن"
 
-#: blocks/delivery-promise/index.js:66
+#: blocks/delivery-promise/index.js:47
+msgid "On the page of a product that is out of stock or on backorder, the promise is not shown: the time you wrote would not hold there."
+msgstr "في صفحة المنتج النافد أو المطلوب مسبقًا لا يظهر الوعد، لأن المدة التي كتبتها لا تصدق فيه."
+
+#: blocks/delivery-promise/index.js:57
+msgid "Write only what you can keep. This block never adds countdowns or deadlines of its own, and shows nothing when both lines are empty."
+msgstr "اكتب ما تستطيع الوفاء به فقط. هذا المكوّن لا يضيف عدّادًا ولا موعدًا من عنده، ولا يظهر إن كان السطران فارغين."
+
+#: blocks/delivery-promise/index.js:75
 msgid "Your promise, e.g. Delivered in 1–3 business days"
 msgstr "وعدك، مثل: يصلك خلال 1–3 أيام عمل"
 
-#: blocks/delivery-promise/index.js:67
+#: blocks/delivery-promise/index.js:76
 msgid "Delivery promise"
 msgstr "وعد التوصيل"
 
-#: blocks/delivery-promise/index.js:77
+#: blocks/delivery-promise/index.js:86
 msgid "Details, e.g. Same-day delivery in the city for orders placed before 2 pm"
 msgstr "التفاصيل، مثل: التوصيل في اليوم نفسه داخل المدينة للطلبات قبل الثانية ظهرًا"
 
-#: blocks/delivery-promise/index.js:78
+#: blocks/delivery-promise/index.js:87
 msgid "Delivery details"
 msgstr "تفاصيل التوصيل"
 
@@ -220,7 +278,6 @@ msgstr "العرض"
 
 #. translators: 1: minimum order amount for free shipping. 2: shipping zone name.
 #: blocks/free-shipping-bar/index.js:41
-#, js-format
 msgid "Free shipping starts at %1$s in the “%2$s” shipping zone. The preview uses a sample cart."
 msgstr "يبدأ الشحن المجاني من %1$s في منطقة الشحن «%2$s». المعاينة تستعمل سلة تجريبية."
 
@@ -230,7 +287,7 @@ msgstr "أظهره حين تكون السلة فارغة"
 
 #: blocks/free-shipping-bar/index.js:48
 msgid "Tells shoppers the free-shipping amount before they add anything."
-msgstr "يعرّف المتسوّق بحدّ الشحن المجاني قبل أن يضيف شيئًا."
+msgstr "يعرّف المشتري بحدّ الشحن المجاني قبل أن يضيف شيئًا."
 
 #: blocks/free-shipping-bar/index.js:56
 msgid "Show once free shipping is reached"
@@ -238,7 +295,7 @@ msgstr "أظهره بعد بلوغ الشحن المجاني"
 
 #: blocks/free-shipping-bar/index.js:74
 msgid "No free shipping method with a minimum order amount was found for your store’s address, so this block shows nothing on the storefront. Add one in WooCommerce → Settings → Shipping."
-msgstr "لم نجد طريقة «شحن مجاني» بحد أدنى للطلب في منطقة عنوان متجرك، فلن تظهر هذه الكتلة في واجهة المتجر. أضفها من WooCommerce ← الإعدادات ← الشحن."
+msgstr "لم نجد طريقة «شحن مجاني» بحد أدنى للطلب في منطقة عنوان متجرك، فلن يظهر هذا المكوّن في واجهة المتجر. أضفها من WooCommerce ← الإعدادات ← الشحن."
 
 #: blocks/sticky-add-to-cart/index.js:23
 msgid "Show on large screens too"
@@ -250,107 +307,111 @@ msgstr "يظهر الشريط افتراضيًا في الشاشات الأضي�
 
 #: blocks/sticky-add-to-cart/index.js:35
 msgid "Sticky Add to Cart"
-msgstr "شريط «أضف إلى السلة» الثابت"
+msgstr "شريط الإضافة إلى السلة الثابت"
 
 #: blocks/sticky-add-to-cart/index.js:36
-msgid "On product pages, phones show the price and an Add to cart button at the bottom of the screen while the main button is scrolled out of view. It does not appear for products that are out of stock."
-msgstr "في صفحة المنتج، يعرض الجوال السعر وزر «أضف إلى السلة» أسفل الشاشة ما دام الزر الأصلي خارجها. ولا يظهر للمنتجات النافدة."
+msgid "On product pages, phones show the price and an Add to cart button at the bottom of the screen while the main button is scrolled out of view. It does not appear for grouped or external products, nor for products that are out of stock."
+msgstr "في صفحات المنتجات، يعرض الجوال السعر وزر الإضافة إلى السلة أسفل الشاشة ما دام الزر الأصلي خارجها. ولا يظهر للمنتج المجمّع ولا الخارجي، ولا للمنتج النافد."
 
-#: blocks/trust-line/index.js:44
-msgid "Business details"
-msgstr "بيانات المنشأة"
-
-#: blocks/trust-line/index.js:45
+#: blocks/trust-line/index.js:51
 msgid "Commercial registration number"
 msgstr "رقم السجل التجاري"
 
-#: blocks/trust-line/index.js:46
-#: blocks/trust-line/index.js:48
+#: blocks/trust-line/index.js:52 blocks/trust-line/index.js:54
 msgid "Label"
 msgstr "التسمية"
 
-#: blocks/trust-line/index.js:46
-msgid "Leave empty for “Commercial registration”."
-msgstr "اتركه فارغًا لتظهر «السجل التجاري»."
-
-#: blocks/trust-line/index.js:48
-msgid "Leave empty for “VAT number”."
-msgstr "اتركه فارغًا لتظهر «الرقم الضريبي»."
-
 #: blocks/trust-line/index.js:52
+msgid "Leave empty for “Commercial registration”."
+msgstr "اتركه فارغًا لتظهر عبارة «السجل التجاري»."
+
+#: blocks/trust-line/index.js:54
+msgid "Leave empty for “VAT number”."
+msgstr "اتركه فارغًا لتظهر عبارة «الرقم الضريبي»."
+
+#: blocks/trust-line/index.js:58
 msgid "Verification link"
 msgstr "رابط التحقق"
 
-#: blocks/trust-line/index.js:55
+#: blocks/trust-line/index.js:61
 msgid "Verification page URL (optional)"
 msgstr "رابط صفحة التحقق (اختياري)"
 
-#: blocks/trust-line/index.js:56
-msgid "A public page where shoppers can check your registration. The link shows only when you add one."
-msgstr "صفحة عامة يتحقق منها المتسوّق من تسجيلك. لا يظهر الرابط إلا إن أضفته."
+#. translators: %s: the address of the Saudi Ministry of Commerce's inquiry page.
+#: blocks/trust-line/index.js:64
+msgid "A public page where shoppers can check your registration. The link shows only when you add one. For a Saudi commercial registration, the Ministry of Commerce’s inquiry page is %s"
+msgstr "صفحة عامة يتحقق فيها المشتري من تسجيل متجرك. لا يظهر الرابط إلا إذا أضفته. وللسجل التجاري السعودي، صفحة الاستعلام في وزارة التجارة هي %s"
 
-#: blocks/trust-line/index.js:59
+#: blocks/trust-line/index.js:70
 msgid "Link text"
 msgstr "نص الرابط"
 
-#: blocks/trust-line/index.js:59
+#: blocks/trust-line/index.js:70
 msgid "Leave empty for “Verify this business”."
-msgstr "اتركه فارغًا لتظهر «تحقّق من المنشأة»."
+msgstr "اتركه فارغًا لتظهر عبارة «تحقّق من المنشأة»."
 
-#: blocks/trust-line/index.js:61
-#: blocks/whatsapp-button/index.js:70
+#: blocks/trust-line/index.js:72 blocks/whatsapp-button/index.js:111
 msgid "Open in a new tab"
-msgstr "افتحه في لسان جديد"
+msgstr "افتحه في علامة تبويب جديدة"
 
-#: blocks/trust-line/index.js:62
+#: blocks/trust-line/index.js:73
 msgid "Screen reader users hear that the link opens a new tab."
-msgstr "يسمع مستخدم قارئ الشاشة أن الرابط يفتح لسانًا جديدًا."
+msgstr "ينطق قارئ الشاشة أن الرابط يُفتح في علامة تبويب جديدة."
 
-#: blocks/trust-line/index.js:77
+#: blocks/trust-line/index.js:88
 msgid "Business Trust Line"
 msgstr "سطر الثقة"
 
-#: blocks/trust-line/index.js:78
+#: blocks/trust-line/index.js:89
 msgid "Add your commercial registration and VAT numbers in the block settings."
-msgstr "أضف رقمي السجل التجاري والضريبة من إعدادات الكتلة."
+msgstr "أضف رقم السجل التجاري والرقم الضريبي من إعدادات المكوّن."
 
-#: blocks/whatsapp-button/index.js:46
-msgid "WhatsApp"
-msgstr "واتساب"
+#: blocks/whatsapp-button/index.js:56
+msgid "Add your WhatsApp number in the block settings. Until then the button does not show on the storefront."
+msgstr "أضف رقم واتساب من إعدادات المكوّن. ولن يظهر الزر في واجهة المتجر قبل ذلك."
 
-#: blocks/whatsapp-button/index.js:48
-msgid "WhatsApp number"
-msgstr "رقم واتساب"
+#: blocks/whatsapp-button/index.js:59
+msgid "A phone number has at most 15 digits, country code included. Until it is corrected the button does not show on the storefront."
+msgstr "رقم الهاتف لا يزيد على 15 خانة مع رمز الدولة. ولن يظهر الزر في واجهة المتجر حتى يُصحَّح."
 
-#: blocks/whatsapp-button/index.js:49
-msgid "The full number with the country code, e.g. +966 50 000 0000."
-msgstr "الرقم كاملًا مع رمز الدولة، مثل ‎+966 50 000 0000."
-
-#: blocks/whatsapp-button/index.js:57
-msgid "Prefilled message (optional)"
-msgstr "رسالة جاهزة (اختياري)"
-
-#: blocks/whatsapp-button/index.js:58
-msgid "Shoppers can edit it before sending."
-msgstr "يستطيع المتسوّق تعديلها قبل الإرسال."
-
-#: blocks/whatsapp-button/index.js:64
-msgid "Show the number on the button"
-msgstr "أظهر الرقم على الزر"
-
-#: blocks/whatsapp-button/index.js:71
-msgid "Screen reader users hear that the link opens a new tab, and an icon shows it."
-msgstr "يسمع مستخدم قارئ الشاشة أن الرابط يفتح لسانًا جديدًا، وتدل عليه أيقونة."
-
-#: blocks/whatsapp-button/index.js:83
+#: blocks/whatsapp-button/index.js:61
 msgid "Write the number in international form, starting with the country code (such as +966), not with 0. Until then the button does not show on the storefront."
 msgstr "اكتب الرقم بالصيغة الدولية مبتدئًا برمز الدولة (مثل ‎+966) لا بالصفر. ولن يظهر الزر في واجهة المتجر قبل ذلك."
 
-#: blocks/whatsapp-button/index.js:84
-msgid "Add your WhatsApp number in the block settings. Until then the button does not show on the storefront."
-msgstr "أضف رقم واتساب من إعدادات الكتلة. ولن يظهر الزر في واجهة المتجر قبل ذلك."
+#: blocks/whatsapp-button/index.js:80
+msgid "WhatsApp"
+msgstr "واتساب"
 
-#: blocks/whatsapp-button/index.js:99
+#: blocks/whatsapp-button/index.js:82
+msgid "WhatsApp number"
+msgstr "رقم واتساب"
+
+#. translators: %s: the WhatsApp link the button opens, such as wa.me/966500000000.
+#: blocks/whatsapp-button/index.js:86
+msgid "The button opens %s."
+msgstr "الزر يفتح %s."
+
+#: blocks/whatsapp-button/index.js:89
+msgid "The full number with the country code, e.g. +966 50 000 0000."
+msgstr "الرقم كاملًا مع رمز الدولة، مثل ‎+966 50 000 0000."
+
+#: blocks/whatsapp-button/index.js:97
+msgid "Prefilled message (optional)"
+msgstr "رسالة جاهزة (اختيارية)"
+
+#: blocks/whatsapp-button/index.js:98
+msgid "Shoppers can edit it before sending. Up to 500 characters."
+msgstr "يستطيع المشتري تعديلها قبل الإرسال. حتى 500 حرف."
+
+#: blocks/whatsapp-button/index.js:105
+msgid "Show the number on the button"
+msgstr "أظهر الرقم على الزر"
+
+#: blocks/whatsapp-button/index.js:112
+msgid "Screen reader users hear that the link opens a new tab, and an icon shows it."
+msgstr "ينطق قارئ الشاشة أن الرابط يُفتح في علامة تبويب جديدة، وتدل على ذلك أيقونة."
+
+#: blocks/whatsapp-button/index.js:138
 msgid "Button text"
 msgstr "نص الزر"
 
@@ -399,8 +460,7 @@ msgctxt "block keyword"
 msgid "delivery"
 msgstr "توصيل"
 
-#: blocks/delivery-promise/block.json
-#: blocks/free-shipping-bar/block.json
+#: blocks/delivery-promise/block.json blocks/free-shipping-bar/block.json
 msgctxt "block keyword"
 msgid "shipping"
 msgstr "شحن"
@@ -418,7 +478,7 @@ msgstr "موعد الوصول"
 #: blocks/free-shipping-bar/block.json
 msgctxt "block title"
 msgid "Free Shipping Progress"
-msgstr "التقدّم نحو الشحن المجاني"
+msgstr "شريط الشحن المجاني"
 
 #: blocks/free-shipping-bar/block.json
 msgctxt "block description"
@@ -443,17 +503,17 @@ msgstr "حد"
 #: blocks/sticky-add-to-cart/block.json
 msgctxt "block title"
 msgid "Sticky Add to Cart"
-msgstr "شريط «أضف إلى السلة» الثابت"
+msgstr "شريط الإضافة إلى السلة الثابت"
 
 #: blocks/sticky-add-to-cart/block.json
 msgctxt "block description"
 msgid "On phones, keeps the product price and the Add to cart button at the bottom of the screen while the main button is scrolled away. Add it once to the single product template."
-msgstr "في الجوال، يُبقي سعر المنتج وزر «أضف إلى السلة» أسفل الشاشة ما دام الزر الأصلي خارجها. أضفه مرة واحدة إلى قالب صفحة المنتج."
+msgstr "في الجوال، يُبقي سعر المنتج وزر الإضافة إلى السلة أسفل الشاشة ما دام الزر الأصلي خارجها. أضفه مرة واحدة إلى قالب صفحة المنتج."
 
 #: blocks/sticky-add-to-cart/block.json
 msgctxt "block keyword"
 msgid "add to cart"
-msgstr "أضف إلى السلة"
+msgstr "إضافة إلى السلة"
 
 #: blocks/sticky-add-to-cart/block.json
 msgctxt "block keyword"
@@ -478,7 +538,7 @@ msgstr "سطر الثقة"
 #: blocks/trust-line/block.json
 msgctxt "block description"
 msgid "Your commercial registration and VAT numbers on one line, with an optional link where shoppers can check them."
-msgstr "رقما السجل التجاري والضريبة في سطر واحد، مع رابط اختياري يتحقق منه المتسوّق."
+msgstr "رقم السجل التجاري والرقم الضريبي في سطر واحد، مع رابط اختياري يتحقق به المشتري منهما."
 
 #: blocks/trust-line/block.json
 msgctxt "block keyword"
@@ -535,21 +595,3 @@ msgctxt "block keyword"
 msgid "support"
 msgstr "دعم"
 
-#. Plugin URI of the plugin
-#: mizan-tools.php
-msgid "https://bysltan.com/themes/mizan-tools"
-msgstr "https://bysltan.com/themes/mizan-tools"
-
-#. Description of the plugin
-#: mizan-tools.php
-msgid "Honest store blocks for WooCommerce: free-shipping bar, delivery promise, WhatsApp, trust line, sticky add to cart, dark mode, riyal sign."
-msgstr "كتل صادقة لمتاجر WooCommerce: شريط الشحن المجاني، ووعد التوصيل، وزر واتساب، وسطر الثقة، وشريط «أضف إلى السلة» الثابت، والوضع الداكن، ورمز الريال."
-
-#. Author URI of the plugin
-#: mizan-tools.php
-msgid "https://bysltan.com/themes"
-msgstr "https://bysltan.com/themes"
-
-#: includes/settings.php:47
-msgid "Applies only when the store currency is Saudi riyal (SAR). The storefront shows the Unicode character U+20C1 in the visitor’s own fonts, so devices whose fonts lack it show a box instead. In prices, screen readers announce it as “Riyal”. Emails and the dashboard keep the WooCommerce symbol."
-msgstr "يعمل فقط حين تكون عملة المتجر الريال السعودي (SAR). تعرض واجهة المتجر محرف يونيكود U+20C1 بخطوط جهاز الزائر، فالجهاز الذي تخلو خطوطه منه يعرض مربعًا مكانه. ويقرأ قارئ الشاشة الرمز في الأسعار «ريال». ويبقى رمز WooCommerce في رسائل البريد ولوحة التحكم."
