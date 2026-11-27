@@ -1,39 +1,39 @@
 /**
  * Delivery Promise: an icon beside a bold line and a quieter detail line.
  */
-.wp-block-mizan-tools-delivery-promise {
+.wp-block-khazaf-tools-delivery-promise {
 	display: flex;
 	align-items: flex-start;
 	gap: 14px;
 	line-height: 1.6;
 }
 
-.wp-block-mizan-tools-delivery-promise > .mizan-tools-icon {
+.wp-block-khazaf-tools-delivery-promise > .khazaf-tools-icon {
 	margin-block-start: 0.1em;
 }
 
-.wp-block-mizan-tools-delivery-promise__text {
+.wp-block-khazaf-tools-delivery-promise__text {
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
 	min-inline-size: 0;
 }
 
-.wp-block-mizan-tools-delivery-promise__title,
-.wp-block-mizan-tools-delivery-promise__details {
+.wp-block-khazaf-tools-delivery-promise__title,
+.wp-block-khazaf-tools-delivery-promise__details {
 	margin: 0;
 }
 
-.wp-block-mizan-tools-delivery-promise__title {
+.wp-block-khazaf-tools-delivery-promise__title {
 	font-weight: 700;
 }
 
-.wp-block-mizan-tools-delivery-promise__details {
-	font-size: var(--mizan-tools-small);
-	color: var(--mizan-tools-muted);
+.wp-block-khazaf-tools-delivery-promise__details {
+	font-size: var(--khazaf-tools-small);
+	color: var(--khazaf-tools-muted);
 }
 
 /* A text color chosen for the block applies to both lines. */
-.wp-block-mizan-tools-delivery-promise.has-text-color .wp-block-mizan-tools-delivery-promise__details {
+.wp-block-khazaf-tools-delivery-promise.has-text-color .wp-block-khazaf-tools-delivery-promise__details {
 	color: inherit;
 }

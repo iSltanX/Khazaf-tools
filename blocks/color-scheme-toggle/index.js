@@ -7,7 +7,7 @@
 	var el = element.createElement;
 	var __ = i18n.__;
 	var sprintf = i18n.sprintf;
-	var data = window.mizanToolsEditor || {};
+	var data = window.khazafToolsEditor || {};
 	var variations = data.variations || [];
 
 	function titleOf( slug ) {
@@ -19,7 +19,7 @@
 		return '';
 	}
 
-	blocks.registerBlockType( 'mizan-tools/color-scheme-toggle', {
+	blocks.registerBlockType( 'khazaf-tools/color-scheme-toggle', {
 		edit: function ( props ) {
 			var attributes = props.attributes;
 			var chosen = attributes.variation || data.defaultDark || '';
@@ -28,8 +28,8 @@
 					value: '',
 					label: data.defaultDark
 						? /* translators: %s: name of the style variation picked automatically. */
-						  sprintf( __( 'Automatic (%s)', 'mizan-tools' ), titleOf( data.defaultDark ) )
-						: __( 'Automatic', 'mizan-tools' ),
+						  sprintf( __( 'Automatic (%s)', 'khazaf-tools' ), titleOf( data.defaultDark ) )
+						: __( 'Automatic', 'khazaf-tools' ),
 				},
 			].concat(
 				variations.map( function ( variation ) {
@@ -39,9 +39,9 @@
 
 			var notice = null;
 			if ( data.siteIsDark ) {
-				notice = __( 'Your site already uses a dark style, so the toggle does not show on the storefront.', 'mizan-tools' );
+				notice = __( 'Your site already uses a dark style, so the toggle does not show on the storefront.', 'khazaf-tools' );
 			} else if ( ! chosen ) {
-				notice = __( 'Your theme has no dark style variation, so the toggle does not show on the storefront.', 'mizan-tools' );
+				notice = __( 'Your theme has no dark style variation, so the toggle does not show on the storefront.', 'khazaf-tools' );
 			}
 
 			return el(
@@ -52,10 +52,10 @@
 					{},
 					el(
 						components.PanelBody,
-						{ title: __( 'Settings', 'mizan-tools' ) },
+						{ title: __( 'Settings', 'khazaf-tools' ) },
 						el( components.SelectControl, {
-							label: __( 'Dark style', 'mizan-tools' ),
-							help: __( 'The style variation of your theme that the toggle switches to.', 'mizan-tools' ),
+							label: __( 'Dark style', 'khazaf-tools' ),
+							help: __( 'The style variation of your theme that the toggle switches to.', 'khazaf-tools' ),
 							value: attributes.variation,
 							options: options,
 							onChange: function ( value ) {
@@ -65,8 +65,8 @@
 							__nextHasNoMarginBottom: true,
 						} ),
 						el( components.ToggleControl, {
-							label: __( 'Follow the device setting', 'mizan-tools' ),
-							help: __( 'Until visitors choose, use dark mode when their device is set to dark.', 'mizan-tools' ),
+							label: __( 'Follow the device setting', 'khazaf-tools' ),
+							help: __( 'Until visitors choose, use dark mode when their device is set to dark.', 'khazaf-tools' ),
 							checked: !! attributes.followSystem,
 							onChange: function ( value ) {
 								props.setAttributes( { followSystem: value } );
@@ -74,8 +74,8 @@
 							__nextHasNoMarginBottom: true,
 						} ),
 						el( components.ToggleControl, {
-							label: __( 'Show the label', 'mizan-tools' ),
-							help: __( 'Without it, the label is still read by screen readers.', 'mizan-tools' ),
+							label: __( 'Show the label', 'khazaf-tools' ),
+							help: __( 'Without it, the label is still read by screen readers.', 'khazaf-tools' ),
 							checked: !! attributes.showLabel,
 							onChange: function ( value ) {
 								props.setAttributes( { showLabel: value } );
@@ -87,13 +87,13 @@
 				notice && el( components.Notice, { status: 'warning', isDismissible: false }, notice ),
 				el(
 					'span',
-					{ className: 'wp-block-mizan-tools-color-scheme-toggle__button', 'aria-hidden': true },
+					{ className: 'wp-block-khazaf-tools-color-scheme-toggle__button', 'aria-hidden': true },
 					el(
 						'svg',
-						{ className: 'mizan-tools-icon', viewBox: '0 0 24 24', width: 24, height: 24, focusable: false },
+						{ className: 'khazaf-tools-icon', viewBox: '0 0 24 24', width: 24, height: 24, focusable: false },
 						el( 'path', { d: 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z' } )
 					),
-					attributes.showLabel && el( 'span', {}, __( 'Dark mode', 'mizan-tools' ) )
+					attributes.showLabel && el( 'span', {}, __( 'Dark mode', 'khazaf-tools' ) )
 				)
 			);
 		},

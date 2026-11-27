@@ -2,9 +2,9 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Mizan Tools 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mizan-tools\n"
-"POT-Creation-Date: 2026-11-26T19:26:22+00:00\n"
+"Project-Id-Version: Khazaf Tools 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/khazaf-tools\n"
+"POT-Creation-Date: 2026-11-27T19:18:55+00:00\n"
 "PO-Revision-Date: 2026-11-26 06:52+0000\n"
 "Last-Translator: Sultan\n"
 "Language-Team: Arabic\n"
@@ -14,34 +14,34 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=(n == 0) ? 0 : ((n == 1) ? 1 : ((n == 2) ? 2 : ((n % 100 >= 3 && n % 100 <= 10) ? 3 : ((n % 100 >= 11 && n % 100 <= 99) ? 4 : 5))));\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: mizan-tools\n"
+"X-Domain: khazaf-tools\n"
 
 #. Plugin Name of the plugin
-#: mizan-tools.php includes/patterns.php:25 includes/settings.php:86
-msgid "Mizan Tools"
-msgstr "Mizan Tools"
+#: khazaf-tools.php includes/patterns.php:25 includes/settings.php:86
+msgid "Khazaf Tools"
+msgstr "Khazaf Tools"
 
 #. Plugin URI of the plugin
-#: mizan-tools.php
-msgid "https://bysltan.com/themes/mizan-tools"
-msgstr "https://bysltan.com/themes/mizan-tools"
+#: khazaf-tools.php
+msgid "https://bysltan.com/themes/khazaf-tools"
+msgstr "https://bysltan.com/themes/khazaf-tools"
 
 #. Description of the plugin
-#: mizan-tools.php
+#: khazaf-tools.php
 msgid "Honest store blocks for WooCommerce: free-shipping bar, delivery promise, WhatsApp, trust line, sticky add to cart, dark mode, riyal sign."
 msgstr "مكوّنات متجر صادقة لـWooCommerce: شريط الشحن المجاني، ووعد التوصيل، وزر واتساب، وسطر الثقة، وشريط الإضافة إلى السلة الثابت، والوضع الداكن، ورمز الريال."
 
 #. Author of the plugin
-#: mizan-tools.php
+#: khazaf-tools.php
 msgid "Sultan"
 msgstr "سلطان"
 
 #. Author URI of the plugin
-#: mizan-tools.php
+#: khazaf-tools.php
 msgid "https://bysltan.com/themes"
 msgstr "https://bysltan.com/themes"
 
-#: blocks/color-scheme-toggle/render.php:52
+#: blocks/color-scheme-toggle/render.php:48
 #: blocks/color-scheme-toggle/index.js:96
 msgid "Dark mode"
 msgstr "الوضع الداكن"
@@ -102,8 +102,8 @@ msgid "%1$s of %2$s"
 msgstr "%1$s من %2$s"
 
 #: includes/patterns.php:26
-msgid "Store blocks from the Mizan Tools plugin."
-msgstr "مكوّنات المتجر من إضافة Mizan Tools."
+msgid "Store blocks from the Khazaf Tools plugin."
+msgstr "مكوّنات المتجر من إضافة Khazaf Tools."
 
 #: includes/patterns.php:33 includes/patterns.php:37
 msgid "Shipping, delivery and help"

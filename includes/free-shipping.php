@@ -9,7 +9,7 @@
  * order amount. The cart total is measured the way WooCommerce measures it
  * when it decides whether free shipping is available.
  *
- * @package mizan-tools
+ * @package khazaf-tools
  * @author Sultan <https://bysltan.com/themes>
  * @license GPL-2.0-or-later
  */
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *                      tools/run-tests.php change the settings between cases.
  * @return array|null { min_amount: float, requires: string, ignore_discounts: bool, zone: string } or null when no rule applies.
  */
-function mizan_tools_free_shipping_rule( $refresh = false ) {
+function khazaf_tools_free_shipping_rule( $refresh = false ) {
 	static $rule = false;
 
 	if ( false !== $rule && ! $refresh ) {
@@ -98,8 +98,8 @@ function mizan_tools_free_shipping_rule( $refresh = false ) {
  *
  * @return array|null Progress state, or null when no rule applies.
  */
-function mizan_tools_free_shipping_state() {
-	$rule = mizan_tools_free_shipping_rule();
+function khazaf_tools_free_shipping_state() {
+	$rule = khazaf_tools_free_shipping_rule();
 	if ( ! $rule ) {
 		return null;
 	}
@@ -174,10 +174,10 @@ function mizan_tools_free_shipping_state() {
  * @param float $amount Amount.
  * @return string
  */
-function mizan_tools_plain_price( $amount ) {
+function khazaf_tools_plain_price( $amount ) {
 	$text = html_entity_decode( wp_strip_all_tags( wc_price( $amount ) ), ENT_QUOTES, 'UTF-8' );
 
-	return trim( mizan_tools_riyal_say( $text ) );
+	return trim( khazaf_tools_riyal_say( $text ) );
 }
 
 /**
@@ -185,7 +185,7 @@ function mizan_tools_plain_price( $amount ) {
  *
  * @return array
  */
-function mizan_tools_free_shipping_allowed_html() {
+function khazaf_tools_free_shipping_allowed_html() {
 	return array(
 		'strong' => array(),
 		'span'   => array(
@@ -203,21 +203,21 @@ function mizan_tools_free_shipping_allowed_html() {
 /**
  * Builds what the block shows for a progress state.
  *
- * @param array $state Result of mizan_tools_free_shipping_state().
+ * @param array $state Result of khazaf_tools_free_shipping_state().
  * @return array { message: string, now: float, max: float, valuetext: string, percent: float }
  */
-function mizan_tools_free_shipping_view( $state ) {
+function khazaf_tools_free_shipping_view( $state ) {
 	switch ( $state['status'] ) {
 		case 'reached':
-			$message = __( 'Your order qualifies for <strong>free shipping</strong>.', 'mizan-tools' );
+			$message = __( 'Your order qualifies for <strong>free shipping</strong>.', 'khazaf-tools' );
 			break;
 		case 'progress':
 			/* translators: %s: amount left to reach free shipping, with currency. */
-			$message = sprintf( __( 'Add %s to get <strong>free shipping</strong>.', 'mizan-tools' ), wc_price( $state['remaining'] ) );
+			$message = sprintf( __( 'Add %s to get <strong>free shipping</strong>.', 'khazaf-tools' ), wc_price( $state['remaining'] ) );
 			break;
 		case 'empty':
 			/* translators: %s: minimum order amount for free shipping, with currency. */
-			$message = sprintf( __( 'Free shipping on orders over %s.', 'mizan-tools' ), wc_price( $state['threshold'] ) );
+			$message = sprintf( __( 'Free shipping on orders over %s.', 'khazaf-tools' ), wc_price( $state['threshold'] ) );
 			break;
 		default:
 			$message = '';
@@ -227,12 +227,12 @@ function mizan_tools_free_shipping_view( $state ) {
 
 	return array(
 		'status'    => $state['status'],
-		'message'   => wp_kses( $message, mizan_tools_free_shipping_allowed_html() ),
+		'message'   => wp_kses( $message, khazaf_tools_free_shipping_allowed_html() ),
 		'now'       => $now,
 		'max'       => $state['threshold'],
 		'percent'   => $state['percent'],
 		/* translators: 1: cart total counted toward free shipping. 2: minimum order amount for free shipping. Both include the currency. */
-		'valuetext' => sprintf( __( '%1$s of %2$s', 'mizan-tools' ), mizan_tools_plain_price( $now ), mizan_tools_plain_price( $state['threshold'] ) ),
+		'valuetext' => sprintf( __( '%1$s of %2$s', 'khazaf-tools' ), khazaf_tools_plain_price( $now ), khazaf_tools_plain_price( $state['threshold'] ) ),
 	);
 }
 
@@ -244,25 +244,25 @@ function mizan_tools_free_shipping_view( $state ) {
  *
  * @return void
  */
-function mizan_tools_register_free_shipping_route() {
+function khazaf_tools_register_free_shipping_route() {
 	register_rest_route(
-		'mizan-tools/v1',
+		'khazaf-tools/v1',
 		'/free-shipping',
 		array(
 			'methods'             => WP_REST_Server::READABLE,
-			'callback'            => 'mizan_tools_free_shipping_route',
+			'callback'            => 'khazaf_tools_free_shipping_route',
 			'permission_callback' => '__return_true',
 		)
 	);
 }
-add_action( 'rest_api_init', 'mizan_tools_register_free_shipping_route' );
+add_action( 'rest_api_init', 'khazaf_tools_register_free_shipping_route' );
 
 /**
  * Responds with the visitor's free-shipping progress.
  *
  * @return WP_REST_Response
  */
-function mizan_tools_free_shipping_route() {
+function khazaf_tools_free_shipping_route() {
 	if ( function_exists( 'wc_load_cart' ) && function_exists( 'WC' ) && null === WC()->cart ) {
 		wc_load_cart();
 	}
@@ -271,8 +271,8 @@ function mizan_tools_free_shipping_route() {
 		WC()->cart->get_cart();
 	}
 
-	$state    = mizan_tools_free_shipping_state();
-	$response = new WP_REST_Response( $state ? mizan_tools_free_shipping_view( $state ) : array( 'status' => 'none' ) );
+	$state    = khazaf_tools_free_shipping_state();
+	$response = new WP_REST_Response( $state ? khazaf_tools_free_shipping_view( $state ) : array( 'status' => 'none' ) );
 	$response->header( 'Cache-Control', 'no-store, private' );
 
 	return $response;

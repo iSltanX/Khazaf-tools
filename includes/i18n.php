@@ -7,7 +7,7 @@
  * used instead, so the plugin is translated out of the box. A language pack
  * from translate.wordpress.org, once installed, always takes precedence.
  *
- * @package mizan-tools
+ * @package khazaf-tools
  * @author Sultan <https://bysltan.com/themes>
  * @license GPL-2.0-or-later
  */
@@ -24,16 +24,16 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param string       $locale Locale being loaded.
  * @return string|false
  */
-function mizan_tools_lang_dir( $path, $domain, $locale ) {
-	if ( 'mizan-tools' !== $domain || $path ) {
+function khazaf_tools_lang_dir( $path, $domain, $locale ) {
+	if ( 'khazaf-tools' !== $domain || $path ) {
 		return $path;
 	}
 
-	$bundled = MIZAN_TOOLS_DIR . 'languages/';
+	$bundled = KHAZAF_TOOLS_DIR . 'languages/';
 
-	return is_readable( $bundled . 'mizan-tools-' . $locale . '.mo' ) ? $bundled : $path;
+	return is_readable( $bundled . 'khazaf-tools-' . $locale . '.mo' ) ? $bundled : $path;
 }
-add_filter( 'lang_dir_for_domain', 'mizan_tools_lang_dir', 10, 3 );
+add_filter( 'lang_dir_for_domain', 'khazaf_tools_lang_dir', 10, 3 );
 
 /**
  * Loads the bundled JavaScript translations for a script handle.
@@ -41,6 +41,6 @@ add_filter( 'lang_dir_for_domain', 'mizan_tools_lang_dir', 10, 3 );
  * @param string $handle Registered script handle.
  * @return void
  */
-function mizan_tools_set_script_translations( $handle ) {
-	wp_set_script_translations( $handle, 'mizan-tools', MIZAN_TOOLS_DIR . 'languages' );
+function khazaf_tools_set_script_translations( $handle ) {
+	wp_set_script_translations( $handle, 'khazaf-tools', KHAZAF_TOOLS_DIR . 'languages' );
 }

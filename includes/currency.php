@@ -29,7 +29,7 @@
  * character, which a screen reader names only when its speech data knows
  * Unicode 17.0.
  *
- * @package mizan-tools
+ * @package khazaf-tools
  * @author Sultan <https://bysltan.com/themes>
  * @license GPL-2.0-or-later
  */
@@ -43,8 +43,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return bool
  */
-function mizan_tools_riyal_is_enabled() {
-	return 'yes' === mizan_tools_get_setting( 'riyal_symbol', 'no' );
+function khazaf_tools_riyal_is_enabled() {
+	return 'yes' === khazaf_tools_get_setting( 'riyal_symbol', 'no' );
 }
 
 /**
@@ -54,7 +54,7 @@ function mizan_tools_riyal_is_enabled() {
  * @param bool $reset Whether to forget any email left open, as after one that failed.
  * @return int Depth; 0 when no email is being built.
  */
-function mizan_tools_riyal_email_depth( $change = 0, $reset = false ) {
+function khazaf_tools_riyal_email_depth( $change = 0, $reset = false ) {
 	static $depth = 0;
 
 	if ( $reset ) {
@@ -72,7 +72,7 @@ function mizan_tools_riyal_email_depth( $change = 0, $reset = false ) {
  * @param string|null $route Route to remember, or null to read.
  * @return string
  */
-function mizan_tools_riyal_rest_route( $route = null ) {
+function khazaf_tools_riyal_rest_route( $route = null ) {
 	static $current = '';
 
 	if ( null !== $route ) {
@@ -90,12 +90,12 @@ function mizan_tools_riyal_rest_route( $route = null ) {
  * @param WP_REST_Request $request Request.
  * @return mixed
  */
-function mizan_tools_riyal_note_rest_route( $result, $server, $request ) {
-	mizan_tools_riyal_rest_route( $request->get_route() );
+function khazaf_tools_riyal_note_rest_route( $result, $server, $request ) {
+	khazaf_tools_riyal_rest_route( $request->get_route() );
 
 	return $result;
 }
-add_filter( 'rest_pre_dispatch', 'mizan_tools_riyal_note_rest_route', 10, 3 );
+add_filter( 'rest_pre_dispatch', 'khazaf_tools_riyal_note_rest_route', 10, 3 );
 
 /**
  * Whether this request is one where the new symbol belongs: a storefront
@@ -107,8 +107,8 @@ add_filter( 'rest_pre_dispatch', 'mizan_tools_riyal_note_rest_route', 10, 3 );
  *
  * @return bool
  */
-function mizan_tools_riyal_on_storefront() {
-	if ( mizan_tools_riyal_email_depth() || wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+function khazaf_tools_riyal_on_storefront() {
+	if ( khazaf_tools_riyal_email_depth() || wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 		return false;
 	}
 
@@ -118,9 +118,9 @@ function mizan_tools_riyal_on_storefront() {
 	if ( $is_rest ) {
 		// The Store API, and this plugin's own route for the free-shipping bar.
 		// The editor previews the cart and checkout blocks through the Store API too.
-		$route = mizan_tools_riyal_rest_route();
+		$route = khazaf_tools_riyal_rest_route();
 
-		return ! $from_dashboard && ( str_starts_with( $route, '/wc/store/' ) || str_starts_with( $route, '/mizan-tools/' ) );
+		return ! $from_dashboard && ( str_starts_with( $route, '/wc/store/' ) || str_starts_with( $route, '/khazaf-tools/' ) );
 	}
 
 	if ( wp_doing_ajax() ) {
@@ -136,8 +136,8 @@ function mizan_tools_riyal_on_storefront() {
  * @param string $symbol The WooCommerce symbol, when it is the symbol being asked for.
  * @return bool
  */
-function mizan_tools_riyal_replaces( $symbol = '' ) {
-	if ( ! mizan_tools_riyal_is_enabled() ) {
+function khazaf_tools_riyal_replaces( $symbol = '' ) {
+	if ( ! khazaf_tools_riyal_is_enabled() ) {
 		return false;
 	}
 
@@ -153,7 +153,7 @@ function mizan_tools_riyal_replaces( $symbol = '' ) {
 	 * @param string $symbol  The WooCommerce symbol, or an empty string when
 	 *                        the question is about the symbol's position.
 	 */
-	return (bool) apply_filters( 'mizan_tools_replace_riyal_symbol', mizan_tools_riyal_on_storefront(), $symbol );
+	return (bool) apply_filters( 'khazaf_tools_replace_riyal_symbol', khazaf_tools_riyal_on_storefront(), $symbol );
 }
 
 /**
@@ -163,14 +163,14 @@ function mizan_tools_riyal_replaces( $symbol = '' ) {
  * @param string $currency Currency code.
  * @return string
  */
-function mizan_tools_currency_symbol( $symbol, $currency ) {
-	if ( 'SAR' !== $currency || ! mizan_tools_riyal_replaces( $symbol ) ) {
+function khazaf_tools_currency_symbol( $symbol, $currency ) {
+	if ( 'SAR' !== $currency || ! khazaf_tools_riyal_replaces( $symbol ) ) {
 		return $symbol;
 	}
 
 	return "\u{20C1}";
 }
-add_filter( 'woocommerce_currency_symbol', 'mizan_tools_currency_symbol', 10, 2 );
+add_filter( 'woocommerce_currency_symbol', 'khazaf_tools_currency_symbol', 10, 2 );
 
 /**
  * Writes the symbol before the number, with a space, whatever the store's
@@ -179,15 +179,15 @@ add_filter( 'woocommerce_currency_symbol', 'mizan_tools_currency_symbol', 10, 2 
  * @param mixed $position The store's "Currency position" setting.
  * @return mixed
  */
-function mizan_tools_riyal_position( $position ) {
-	if ( 'SAR' !== get_option( 'woocommerce_currency' ) || ! mizan_tools_riyal_replaces() ) {
+function khazaf_tools_riyal_position( $position ) {
+	if ( 'SAR' !== get_option( 'woocommerce_currency' ) || ! khazaf_tools_riyal_replaces() ) {
 		return $position;
 	}
 
 	return 'left_space';
 }
-add_filter( 'option_woocommerce_currency_pos', 'mizan_tools_riyal_position' );
-add_filter( 'default_option_woocommerce_currency_pos', 'mizan_tools_riyal_position' );
+add_filter( 'option_woocommerce_currency_pos', 'khazaf_tools_riyal_position' );
+add_filter( 'default_option_woocommerce_currency_pos', 'khazaf_tools_riyal_position' );
 
 /**
  * Markup for the symbol inside a price: the character, named “Riyal” for
@@ -197,8 +197,8 @@ add_filter( 'default_option_woocommerce_currency_pos', 'mizan_tools_riyal_positi
  *
  * @return string
  */
-function mizan_tools_riyal_markup() {
-	return '<span class="mizan-tools-riyal" role="img" aria-label="' . esc_attr__( 'Riyal', 'mizan-tools' ) . '">' . "\u{20C1}" . '</span>';
+function khazaf_tools_riyal_markup() {
+	return '<span class="khazaf-tools-riyal" role="img" aria-label="' . esc_attr__( 'Riyal', 'khazaf-tools' ) . '">' . "\u{20C1}" . '</span>';
 }
 
 /**
@@ -215,7 +215,7 @@ function mizan_tools_riyal_markup() {
  * @param array  $args  wc_price() arguments.
  * @return string
  */
-function mizan_tools_riyal_price_markup( $html, $price = '', $args = array() ) {
+function khazaf_tools_riyal_price_markup( $html, $price = '', $args = array() ) {
 	if ( false === strpos( $html, "\u{20C1}" ) ) {
 		return $html;
 	}
@@ -230,11 +230,11 @@ function mizan_tools_riyal_price_markup( $html, $price = '', $args = array() ) {
 		return null === $plain ? $html : $plain;
 	}
 
-	$html = str_replace( "\u{20C1}", mizan_tools_riyal_markup(), $html );
+	$html = str_replace( "\u{20C1}", khazaf_tools_riyal_markup(), $html );
 
 	return str_replace( '<span class="woocommerce-Price-amount amount"', '<span class="woocommerce-Price-amount amount" dir="ltr"', $html );
 }
-add_filter( 'wc_price', 'mizan_tools_riyal_price_markup', 0, 3 );
+add_filter( 'wc_price', 'khazaf_tools_riyal_price_markup', 0, 3 );
 
 /**
  * Says a price the way it is spoken: the number, then the word. Takes plain
@@ -243,8 +243,8 @@ add_filter( 'wc_price', 'mizan_tools_riyal_price_markup', 0, 3 );
  * @param string $text Plain text.
  * @return string
  */
-function mizan_tools_riyal_say( $text ) {
-	$word = __( 'Riyal', 'mizan-tools' );
+function khazaf_tools_riyal_say( $text ) {
+	$word = __( 'Riyal', 'khazaf-tools' );
 	$said = preg_replace(
 		array(
 			'/\x{200F}?\x{20C1}(?:&nbsp;|&\#160;|\s)*([0-9](?:[0-9.,\x{066B}\x{066C}]*[0-9])?)/u',
@@ -269,7 +269,7 @@ function mizan_tools_riyal_say( $text ) {
  * @param string $html Price markup.
  * @return string
  */
-function mizan_tools_riyal_spoken( $html ) {
+function khazaf_tools_riyal_spoken( $html ) {
 	if ( ! is_string( $html ) || false === strpos( $html, "\u{20C1}" ) || false === strpos( $html, 'screen-reader-text' ) ) {
 		return $html;
 	}
@@ -277,16 +277,16 @@ function mizan_tools_riyal_spoken( $html ) {
 	$spoken = preg_replace_callback(
 		'#(<span class="screen-reader-text">)(.*?)(</span>)#su',
 		static function ( $parts ) {
-			return $parts[1] . esc_html( mizan_tools_riyal_say( $parts[2] ) ) . $parts[3];
+			return $parts[1] . esc_html( khazaf_tools_riyal_say( $parts[2] ) ) . $parts[3];
 		},
 		$html
 	);
 
 	return null === $spoken ? $html : $spoken;
 }
-add_filter( 'woocommerce_format_sale_price', 'mizan_tools_riyal_spoken', 20 );
-add_filter( 'woocommerce_format_price_range', 'mizan_tools_riyal_spoken', 20 );
-add_filter( 'woocommerce_get_price_html', 'mizan_tools_riyal_spoken', 20 );
+add_filter( 'woocommerce_format_sale_price', 'khazaf_tools_riyal_spoken', 20 );
+add_filter( 'woocommerce_format_price_range', 'khazaf_tools_riyal_spoken', 20 );
+add_filter( 'woocommerce_get_price_html', 'khazaf_tools_riyal_spoken', 20 );
 
 /**
  * Keeps the prices that WooCommerce prints as bare text reading left to
@@ -297,21 +297,21 @@ add_filter( 'woocommerce_get_price_html', 'mizan_tools_riyal_spoken', 20 );
  *
  * @return void
  */
-function mizan_tools_riyal_styles() {
+function khazaf_tools_riyal_styles() {
 	// The plugin stays loaded when WooCommerce stops (a failed update, recovery
 	// mode, a command that deactivates it): nothing here may assume it is there.
-	if ( ! function_exists( 'get_woocommerce_currency' ) || 'SAR' !== get_woocommerce_currency() || ! mizan_tools_riyal_replaces() ) {
+	if ( ! function_exists( 'get_woocommerce_currency' ) || 'SAR' !== get_woocommerce_currency() || ! khazaf_tools_riyal_replaces() ) {
 		return;
 	}
 
-	wp_register_style( 'mizan-tools-riyal', false, array(), MIZAN_TOOLS_VERSION );
-	wp_enqueue_style( 'mizan-tools-riyal' );
+	wp_register_style( 'khazaf-tools-riyal', false, array(), KHAZAF_TOOLS_VERSION );
+	wp_enqueue_style( 'khazaf-tools-riyal' );
 	wp_add_inline_style(
-		'mizan-tools-riyal',
+		'khazaf-tools-riyal',
 		'.wc-block-components-formatted-money-amount,.wc-block-components-product-price__regular,.wc-block-components-product-price__value{direction:ltr;unicode-bidi:isolate}'
 	);
 }
-add_action( 'wp_enqueue_scripts', 'mizan_tools_riyal_styles' );
+add_action( 'wp_enqueue_scripts', 'khazaf_tools_riyal_styles' );
 
 /**
  * Marks the start of an email. WooCommerce asks this filter before it builds
@@ -320,12 +320,12 @@ add_action( 'wp_enqueue_scripts', 'mizan_tools_riyal_styles' );
  * @param bool $allow Whether to switch the locale.
  * @return bool
  */
-function mizan_tools_riyal_email_start( $allow ) {
-	mizan_tools_riyal_email_depth( 1 );
+function khazaf_tools_riyal_email_start( $allow ) {
+	khazaf_tools_riyal_email_depth( 1 );
 
 	return $allow;
 }
-add_filter( 'woocommerce_allow_switching_email_locale', 'mizan_tools_riyal_email_start', PHP_INT_MAX );
+add_filter( 'woocommerce_allow_switching_email_locale', 'khazaf_tools_riyal_email_start', PHP_INT_MAX );
 
 /**
  * Marks the end of an email.
@@ -333,12 +333,12 @@ add_filter( 'woocommerce_allow_switching_email_locale', 'mizan_tools_riyal_email
  * @param bool $allow Whether to restore the locale.
  * @return bool
  */
-function mizan_tools_riyal_email_end( $allow ) {
-	mizan_tools_riyal_email_depth( -1 );
+function khazaf_tools_riyal_email_end( $allow ) {
+	khazaf_tools_riyal_email_depth( -1 );
 
 	return $allow;
 }
-add_filter( 'woocommerce_allow_restoring_email_locale', 'mizan_tools_riyal_email_end', PHP_INT_MAX );
+add_filter( 'woocommerce_allow_restoring_email_locale', 'khazaf_tools_riyal_email_end', PHP_INT_MAX );
 
 /**
  * Forgets an email that never reached its end. An email whose template
@@ -347,8 +347,8 @@ add_filter( 'woocommerce_allow_restoring_email_locale', 'mizan_tools_riyal_email
  *
  * @return void
  */
-function mizan_tools_riyal_email_reset() {
-	mizan_tools_riyal_email_depth( 0, true );
+function khazaf_tools_riyal_email_reset() {
+	khazaf_tools_riyal_email_depth( 0, true );
 }
-add_action( 'wp_mail_failed', 'mizan_tools_riyal_email_reset' );
-add_action( 'template_redirect', 'mizan_tools_riyal_email_reset', 0 );
+add_action( 'wp_mail_failed', 'khazaf_tools_riyal_email_reset' );
+add_action( 'template_redirect', 'khazaf_tools_riyal_email_reset', 0 );

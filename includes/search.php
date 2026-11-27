@@ -16,7 +16,7 @@
  * folded on every search. That suits a catalog of a few thousand products;
  * a larger one is better served by a search plugin with its own index.
  *
- * @package mizan-tools
+ * @package khazaf-tools
  * @author Sultan <https://bysltan.com/themes>
  * @license GPL-2.0-or-later
  */
@@ -30,8 +30,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return bool
  */
-function mizan_tools_arabic_search_is_enabled() {
-	return 'yes' === mizan_tools_get_setting( 'arabic_search', 'no' );
+function khazaf_tools_arabic_search_is_enabled() {
+	return 'yes' === khazaf_tools_get_setting( 'arabic_search', 'no' );
 }
 
 /**
@@ -39,7 +39,7 @@ function mizan_tools_arabic_search_is_enabled() {
  *
  * @return array
  */
-function mizan_tools_arabic_fold_map() {
+function khazaf_tools_arabic_fold_map() {
 	return array(
 		// Diacritics: fathatan to sukun, and the superscript alef.
 		"\u{064B}" => '',
@@ -71,8 +71,8 @@ function mizan_tools_arabic_fold_map() {
  * @param string $text Text.
  * @return string
  */
-function mizan_tools_arabic_fold( $text ) {
-	return strtr( (string) $text, mizan_tools_arabic_fold_map() );
+function khazaf_tools_arabic_fold( $text ) {
+	return strtr( (string) $text, khazaf_tools_arabic_fold_map() );
 }
 
 /**
@@ -81,10 +81,10 @@ function mizan_tools_arabic_fold( $text ) {
  * @param string $column Column name, written by this plugin, never from a request.
  * @return string
  */
-function mizan_tools_arabic_fold_sql( $column ) {
+function khazaf_tools_arabic_fold_sql( $column ) {
 	$sql = $column;
 
-	foreach ( mizan_tools_arabic_fold_map() as $from => $to ) {
+	foreach ( khazaf_tools_arabic_fold_map() as $from => $to ) {
 		$sql = "REPLACE({$sql}, '" . esc_sql( $from ) . "', '" . esc_sql( $to ) . "')";
 	}
 
@@ -100,8 +100,8 @@ function mizan_tools_arabic_fold_sql( $column ) {
  *                  or when it excludes words (WordPress's own meaning of
  *                  "-word" stays untouched).
  */
-function mizan_tools_arabic_search_terms( $query ) {
-	if ( is_admin() || ! $query instanceof WP_Query || ! $query->is_search() || ! mizan_tools_arabic_search_is_enabled() ) {
+function khazaf_tools_arabic_search_terms( $query ) {
+	if ( is_admin() || ! $query instanceof WP_Query || ! $query->is_search() || ! khazaf_tools_arabic_search_is_enabled() ) {
 		return array();
 	}
 
@@ -129,10 +129,10 @@ function mizan_tools_arabic_search_terms( $query ) {
  * @param WP_Query $query  Query.
  * @return string
  */
-function mizan_tools_arabic_search( $search, $query ) {
+function khazaf_tools_arabic_search( $search, $query ) {
 	global $wpdb;
 
-	$terms = '' === trim( (string) $search ) ? array() : mizan_tools_arabic_search_terms( $query );
+	$terms = '' === trim( (string) $search ) ? array() : khazaf_tools_arabic_search_terms( $query );
 	if ( ! $terms ) {
 		return $search;
 	}
@@ -140,13 +140,13 @@ function mizan_tools_arabic_search( $search, $query ) {
 	$clauses = array();
 
 	foreach ( $terms as $term ) {
-		$like  = '%' . $wpdb->esc_like( mizan_tools_arabic_fold( $term ) ) . '%';
+		$like  = '%' . $wpdb->esc_like( khazaf_tools_arabic_fold( $term ) ) . '%';
 		$parts = array();
 
 		foreach ( array( 'post_title', 'post_excerpt', 'post_content' ) as $column ) {
-			$folded_column = mizan_tools_arabic_fold_sql( $wpdb->posts . '.' . $column );
+			$folded_column = khazaf_tools_arabic_fold_sql( $wpdb->posts . '.' . $column );
 
-			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- The folding SQL is built from the posts table's own column names and the fixed characters of mizan_tools_arabic_fold_map(); the search term goes through prepare().
+			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- The folding SQL is built from the posts table's own column names and the fixed characters of khazaf_tools_arabic_fold_map(); the search term goes through prepare().
 			$parts[] = $wpdb->prepare( $folded_column . ' LIKE %s', $like );
 		}
 
@@ -161,7 +161,7 @@ function mizan_tools_arabic_search( $search, $query ) {
 	// WordPress's search, or the folded one.
 	return " AND ( ( 1=1 {$search} ) OR ( {$folded} ) ) ";
 }
-add_filter( 'posts_search', 'mizan_tools_arabic_search', 20, 2 );
+add_filter( 'posts_search', 'khazaf_tools_arabic_search', 20, 2 );
 
 /**
  * Lists products whose title has every word, once folded, before those that
@@ -172,24 +172,24 @@ add_filter( 'posts_search', 'mizan_tools_arabic_search', 20, 2 );
  * @param WP_Query $query   Query.
  * @return string
  */
-function mizan_tools_arabic_search_orderby( $orderby, $query ) {
+function khazaf_tools_arabic_search_orderby( $orderby, $query ) {
 	global $wpdb;
 
-	$terms = mizan_tools_arabic_search_terms( $query );
+	$terms = khazaf_tools_arabic_search_terms( $query );
 	if ( ! $terms ) {
 		return $orderby;
 	}
 
-	$title = mizan_tools_arabic_fold_sql( $wpdb->posts . '.post_title' );
+	$title = khazaf_tools_arabic_fold_sql( $wpdb->posts . '.post_title' );
 	$parts = array();
 
 	foreach ( $terms as $term ) {
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- See mizan_tools_arabic_search().
-		$parts[] = $wpdb->prepare( $title . ' LIKE %s', '%' . $wpdb->esc_like( mizan_tools_arabic_fold( $term ) ) . '%' );
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- See khazaf_tools_arabic_search().
+		$parts[] = $wpdb->prepare( $title . ' LIKE %s', '%' . $wpdb->esc_like( khazaf_tools_arabic_fold( $term ) ) . '%' );
 	}
 
 	$first = '(CASE WHEN ' . implode( ' AND ', $parts ) . ' THEN 1 ELSE 2 END)';
 
 	return '' === trim( (string) $orderby ) ? $first : $first . ', ' . $orderby;
 }
-add_filter( 'posts_search_orderby', 'mizan_tools_arabic_search_orderby', 20, 2 );
+add_filter( 'posts_search_orderby', 'khazaf_tools_arabic_search_orderby', 20, 2 );

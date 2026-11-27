@@ -1,4 +1,4 @@
-=== Mizan Tools ===
+=== Khazaf Tools ===
 Contributors: bysltanx
 Tags: woocommerce, free shipping, whatsapp, dark mode, saudi riyal
 Requires at least: 7.1
@@ -12,9 +12,9 @@ Honest store blocks for WooCommerce: free-shipping progress, delivery promise, W
 
 == Description ==
 
-Mizan Tools adds a few small blocks that WooCommerce stores often ask for, built to tell shoppers the truth: no fake countdowns, no invented stock levels, no numbers typed twice.
+Khazaf Tools adds a few small blocks that WooCommerce stores often ask for, built to tell shoppers the truth: no fake countdowns, no invented stock levels, no numbers typed twice.
 
-It is the companion plugin of the Mizan Store theme, and works with any block theme. Its blocks take their colors and sizes from the theme's own presets. Everything it adds is off, or absent, until you turn it on or insert it.
+It is the companion plugin of the Khazaf Store theme, and works with any block theme. Its blocks take their colors and sizes from the theme's own presets. Everything it adds is off, or absent, until you turn it on or insert it.
 
 **Six blocks**
 
@@ -53,10 +53,10 @@ The plugin prints the symbol as the Unicode character U+20C1 (SAUDI RIYAL SIGN, 
 
 **Privacy**
 
-Mizan Tools does not track visitors, does not collect personal data and makes no requests to other sites.
+Khazaf Tools does not track visitors, does not collect personal data and makes no requests to other sites.
 
-* The free-shipping bar asks your own site (the `mizan-tools/v1/free-shipping` REST route) for the visitor's cart progress after the cart changes. The answer is built from the visitor's own cart session.
-* The dark mode choice is saved in the visitor's browser (localStorage, key `mizan-tools-color-scheme`) and never leaves it. The plugin sets no cookie.
+* The free-shipping bar asks your own site (the `khazaf-tools/v1/free-shipping` REST route) for the visitor's cart progress after the cart changes. The answer is built from the visitor's own cart session.
+* The dark mode choice is saved in the visitor's browser (localStorage, key `khazaf-tools-color-scheme`) and never leaves it. The plugin sets no cookie.
 * The WhatsApp button is a link. WhatsApp receives nothing unless the shopper follows it.
 * WooCommerce itself sets cookies for the cart and the session, and, from the first visit, cookies named sbjs_* for its Order Attribution feature. You can turn that feature off in WooCommerce → Settings → Advanced → Features.
 
@@ -72,8 +72,8 @@ Designed and developed by Sultan (https://bysltan.com/themes).
 == Installation ==
 
 1. Install and activate WooCommerce.
-2. Upload the `mizan-tools` folder to `/wp-content/plugins/`, or install the plugin from Plugins → Add Plugin.
-3. Activate Mizan Tools.
+2. Upload the `khazaf-tools` folder to `/wp-content/plugins/`, or install the plugin from Plugins → Add Plugin.
+3. Activate Khazaf Tools.
 4. In the Site Editor, add the blocks where you want them. Places that work well:
    * Free Shipping Progress: at the top of the Mini-Cart footer (in the Mini-Cart template part), under the Add to cart button in the single product template, or below the cart.
    * Sticky Add to Cart: once, anywhere in the single product template.
@@ -107,11 +107,11 @@ The Saudi riyal sign is a new Unicode character, U+20C1, added in Unicode 17.0 (
 
 = Can I keep the old symbol in PDF invoices, exports or my own emails? =
 
-The dashboard, WooCommerce's emails and the REST API keep it already. For anything else that builds prices during a storefront request, such as an email that is not built on WooCommerce's email class, return false from the `mizan_tools_replace_riyal_symbol` filter in the code that builds it, and WooCommerce's symbol and currency position are used there. Some invoice plugins replace the symbol themselves: PDF Invoices & Packing Slips for WooCommerce, for example, prints the currency code (SAR) by default, and its `wpo_wcpdf_pdf_filters` hook is the place to add the filter.
+The dashboard, WooCommerce's emails and the REST API keep it already. For anything else that builds prices during a storefront request, such as an email that is not built on WooCommerce's email class, return false from the `khazaf_tools_replace_riyal_symbol` filter in the code that builds it, and WooCommerce's symbol and currency position are used there. Some invoice plugins replace the symbol themselves: PDF Invoices & Packing Slips for WooCommerce, for example, prints the currency code (SAR) by default, and its `wpo_wcpdf_pdf_filters` hook is the place to add the filter.
 
 = My theme has its own bar at the bottom of phone screens. Will the sticky bar cover it? =
 
-Not if the theme says how tall its bar is. The sticky bar sits above the height given in the CSS custom property `--site-bottom-bar-height`, which Mizan Store sets for its mobile tab bar and any theme can set, or in the block's own `--mizan-tools-sticky-offset`, which wins when both are set.
+Not if the theme says how tall its bar is. The sticky bar sits above the height given in the CSS custom property `--site-bottom-bar-height`, which Khazaf Store sets for its mobile tab bar and any theme can set, or in the block's own `--khazaf-tools-sticky-offset`, which wins when both are set.
 
 = Will my site break if I deactivate the plugin? =
 
@@ -119,7 +119,25 @@ No. Its blocks are rendered on the server, so without the plugin they disappear 
 
 = Does the plugin add a settings page or notices? =
 
-No. Its settings are three checkboxes inside WooCommerce's own settings: the riyal symbol under General, and Arabic search and discounts on products with options under Products. They are stored in one option, `mizan_tools_settings`, which is removed when you delete the plugin (from every site, on a multisite network).
+No. Its settings are three checkboxes inside WooCommerce's own settings: the riyal symbol under General, and Arabic search and discounts on products with options under Products. They are stored in one option, `khazaf_tools_settings`, which is removed when you delete the plugin (from every site, on a multisite network).
+
+== External services ==
+
+The plugin makes no requests of its own: no page loads anything from another site because of it, and it sends no data anywhere. Two blocks can show links to outside services, and a link is followed only when someone clicks it.
+
+**WhatsApp (wa.me)**
+
+The WhatsApp Button links to wa.me, the click-to-chat service of WhatsApp LLC, so shoppers can message the store. When a shopper clicks the button, their browser opens wa.me with the store's phone number and, if the store owner wrote one, a prefilled message. Nothing reaches WhatsApp before that click.
+
+* Terms of service: https://www.whatsapp.com/legal/terms-of-service
+* Privacy policy: https://www.whatsapp.com/legal/privacy-policy
+
+**Saudi Ministry of Commerce (mc.gov.sa)**
+
+In the editor, the Business Trust Line block shows the address of the Ministry of Commerce's public commercial registration inquiry (https://mc.gov.sa/ar/eservices/Pages/Commercial-data.aspx) as a hint, for store owners who want to add a verification link. The editor only displays the address: nothing is sent to the Ministry. If the store owner adds a verification link, the storefront shows it as a plain link, followed only when a visitor clicks it.
+
+* Terms and conditions: https://mc.gov.sa/en/About/Pages/Terms-Conditions.aspx
+* Privacy and personal data protection: https://mc.gov.sa/en/About/Pages/Privacyandconfidentialityof-theinformation.aspx
 
 == Screenshots ==
 
@@ -144,8 +162,8 @@ First release.
 
 == Copyright ==
 
-Mizan Tools WordPress Plugin, Copyright 2026 Sultan (https://bysltan.com/themes)
-Mizan Tools is distributed under the terms of the GNU GPL v2 or later.
+Khazaf Tools WordPress Plugin, Copyright 2026 Sultan (https://bysltan.com/themes)
+Khazaf Tools is distributed under the terms of the GNU GPL v2 or later.
 
 This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.
 

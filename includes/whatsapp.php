@@ -10,10 +10,10 @@
  * those becomes the international form; what cannot be read as a phone
  * number gives no button.
  *
- * blocks/whatsapp-button/index.js mirrors mizan_tools_whatsapp_number() so
+ * blocks/whatsapp-button/index.js mirrors khazaf_tools_whatsapp_number() so
  * the editor warns exactly when the storefront would show nothing.
  *
- * @package mizan-tools
+ * @package khazaf-tools
  * @author Sultan <https://bysltan.com/themes>
  * @license GPL-2.0-or-later
  */
@@ -27,14 +27,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * opener is a line or two; a link much longer than this is cut by some
  * browsers and apps.
  */
-const MIZAN_TOOLS_WHATSAPP_MESSAGE_LENGTH = 500;
+const KHAZAF_TOOLS_WHATSAPP_MESSAGE_LENGTH = 500;
 
 /**
  * The calling code of the store's country, digits only ("966").
  *
  * @return string Empty when WooCommerce is not running or has no code for the country.
  */
-function mizan_tools_calling_code() {
+function khazaf_tools_calling_code() {
 	if ( ! function_exists( 'WC' ) || ! WC()->countries ) {
 		return '';
 	}
@@ -54,7 +54,7 @@ function mizan_tools_calling_code() {
  * @return string Digits in international form, or an empty string when the
  *                text is not a phone number wa.me can open.
  */
-function mizan_tools_whatsapp_number( $phone ) {
+function khazaf_tools_whatsapp_number( $phone ) {
 	$arabic  = array( '٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩' );
 	$persian = array( '۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹' );
 	$latin   = array( '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' );
@@ -62,7 +62,7 @@ function mizan_tools_whatsapp_number( $phone ) {
 	$digits = str_replace( $persian, $latin, str_replace( $arabic, $latin, (string) $phone ) );
 	$digits = preg_replace( '/\D+/', '', $digits );
 	$digits = preg_replace( '/^00/', '', $digits );
-	$code   = mizan_tools_calling_code();
+	$code   = khazaf_tools_calling_code();
 
 	if ( '' !== $code && '' !== $digits ) {
 		if ( '0' === $digits[0] ) {

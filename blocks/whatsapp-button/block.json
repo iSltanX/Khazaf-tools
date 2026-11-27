@@ -1,14 +1,14 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "mizan-tools/whatsapp-button",
+	"name": "khazaf-tools/whatsapp-button",
 	"version": "1.0.0",
 	"title": "WhatsApp Button",
 	"category": "widgets",
 	"icon": "whatsapp",
 	"description": "A plain link that opens a WhatsApp chat with your store number. No script or tracking from WhatsApp is loaded on your site.",
 	"keywords": [ "whatsapp", "chat", "contact", "support" ],
-	"textdomain": "mizan-tools",
+	"textdomain": "khazaf-tools",
 	"attributes": {
 		"phone": {
 			"type": "string",
@@ -41,6 +41,6 @@
 		}
 	},
 	"editorScript": "file:./index.js",
-	"style": [ "mizan-tools-common", "file:./style.css" ],
+	"style": [ "khazaf-tools-common", "file:./style.css" ],
 	"render": "file:./render.php"
 }

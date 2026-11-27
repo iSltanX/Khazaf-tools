@@ -1,14 +1,14 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "mizan-tools/delivery-promise",
+	"name": "khazaf-tools/delivery-promise",
 	"version": "1.0.0",
 	"title": "Delivery Promise",
 	"category": "widgets",
 	"icon": "clock",
 	"description": "A short line you write about delivery times or pickup. It shows exactly what you type: no countdowns or invented deadlines.",
 	"keywords": [ "delivery", "shipping", "pickup", "eta" ],
-	"textdomain": "mizan-tools",
+	"textdomain": "khazaf-tools",
 	"usesContext": [ "postId", "postType" ],
 	"attributes": {
 		"title": {
@@ -44,6 +44,6 @@
 		}
 	},
 	"editorScript": "file:./index.js",
-	"style": [ "mizan-tools-common", "file:./style.css" ],
+	"style": [ "khazaf-tools-common", "file:./style.css" ],
 	"render": "file:./render.php"
 }

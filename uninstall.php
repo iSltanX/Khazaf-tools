@@ -8,7 +8,7 @@
  * Blocks already placed in posts and templates stay in the content; without
  * the plugin they simply render nothing.
  *
- * @package mizan-tools
+ * @package khazaf-tools
  * @author Sultan <https://bysltan.com/themes>
  * @license GPL-2.0-or-later
  */
@@ -22,31 +22,31 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
  *
  * Besides the plugin's one option, versions before 1.0.0 let WooCommerce's
  * installer save each setting's default under the id of its field, as stray
- * options named "mizan_tools_settings[…]". They are removed here too.
+ * options named "khazaf_tools_settings[…]". They are removed here too.
  *
  * @return void
  */
-function mizan_tools_uninstall_site() {
-	delete_option( 'mizan_tools_settings' );
+function khazaf_tools_uninstall_site() {
+	delete_option( 'khazaf_tools_settings' );
 
-	foreach ( array( 'riyal_symbol', 'arabic_search', 'variable_discount' ) as $mizan_tools_key ) {
-		delete_option( 'mizan_tools_settings[' . $mizan_tools_key . ']' );
+	foreach ( array( 'riyal_symbol', 'arabic_search', 'variable_discount' ) as $khazaf_tools_key ) {
+		delete_option( 'khazaf_tools_settings[' . $khazaf_tools_key . ']' );
 	}
 }
 
 if ( is_multisite() ) {
-	$mizan_tools_site_ids = get_sites(
+	$khazaf_tools_site_ids = get_sites(
 		array(
 			'fields' => 'ids',
 			'number' => 0,
 		)
 	);
 
-	foreach ( $mizan_tools_site_ids as $mizan_tools_site_id ) {
-		switch_to_blog( $mizan_tools_site_id );
-		mizan_tools_uninstall_site();
+	foreach ( $khazaf_tools_site_ids as $khazaf_tools_site_id ) {
+		switch_to_blog( $khazaf_tools_site_id );
+		khazaf_tools_uninstall_site();
 		restore_current_blog();
 	}
 } else {
-	mizan_tools_uninstall_site();
+	khazaf_tools_uninstall_site();
 }

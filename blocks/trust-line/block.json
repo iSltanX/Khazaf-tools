@@ -1,14 +1,14 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "mizan-tools/trust-line",
+	"name": "khazaf-tools/trust-line",
 	"version": "1.0.0",
 	"title": "Business Trust Line",
 	"category": "widgets",
 	"icon": "shield",
 	"description": "Your commercial registration and VAT numbers on one line, with an optional link where shoppers can check them.",
 	"keywords": [ "commercial registration", "vat", "tax", "verified", "business" ],
-	"textdomain": "mizan-tools",
+	"textdomain": "khazaf-tools",
 	"attributes": {
 		"crLabel": {
 			"type": "string",
@@ -55,6 +55,6 @@
 		}
 	},
 	"editorScript": "file:./index.js",
-	"style": [ "mizan-tools-common", "file:./style.css" ],
+	"style": [ "khazaf-tools-common", "file:./style.css" ],
 	"render": "file:./render.php"
 }

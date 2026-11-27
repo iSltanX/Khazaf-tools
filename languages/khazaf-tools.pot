@@ -2,46 +2,46 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Mizan Tools 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mizan-tools\n"
+"Project-Id-Version: Khazaf Tools 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/khazaf-tools\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-26T19:26:22+00:00\n"
+"POT-Creation-Date: 2026-11-27T19:18:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: mizan-tools\n"
+"X-Domain: khazaf-tools\n"
 
 #. Plugin Name of the plugin
-#: mizan-tools.php
+#: khazaf-tools.php
 #: includes/patterns.php:25
 #: includes/settings.php:86
-msgid "Mizan Tools"
+msgid "Khazaf Tools"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: mizan-tools.php
-msgid "https://bysltan.com/themes/mizan-tools"
+#: khazaf-tools.php
+msgid "https://bysltan.com/themes/khazaf-tools"
 msgstr ""
 
 #. Description of the plugin
-#: mizan-tools.php
+#: khazaf-tools.php
 msgid "Honest store blocks for WooCommerce: free-shipping bar, delivery promise, WhatsApp, trust line, sticky add to cart, dark mode, riyal sign."
 msgstr ""
 
 #. Author of the plugin
-#: mizan-tools.php
+#: khazaf-tools.php
 msgid "Sultan"
 msgstr ""
 
 #. Author URI of the plugin
-#: mizan-tools.php
+#: khazaf-tools.php
 msgid "https://bysltan.com/themes"
 msgstr ""
 
-#: blocks/color-scheme-toggle/render.php:52
+#: blocks/color-scheme-toggle/render.php:48
 #: blocks/color-scheme-toggle/index.js:96
 msgid "Dark mode"
 msgstr ""
@@ -109,7 +109,7 @@ msgid "%1$s of %2$s"
 msgstr ""
 
 #: includes/patterns.php:26
-msgid "Store blocks from the Mizan Tools plugin."
+msgid "Store blocks from the Khazaf Tools plugin."
 msgstr ""
 
 #: includes/patterns.php:33

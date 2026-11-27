@@ -10,8 +10,8 @@
 ( function () {
 	'use strict';
 
-	var SELECTOR = '[data-mizan-tools-free-shipping]';
-	var PREFIX = 'wp-block-mizan-tools-free-shipping-bar__';
+	var SELECTOR = '[data-khazaf-tools-free-shipping]';
+	var PREFIX = 'wp-block-khazaf-tools-free-shipping-bar__';
 	var STATUSES = /\bis-(empty|progress|reached|not-needed|none)\b/g;
 	var timer = 0;
 	var request = 0;
@@ -23,7 +23,7 @@
 
 	function options( block ) {
 		try {
-			return JSON.parse( block.getAttribute( 'data-mizan-tools-free-shipping' ) ) || {};
+			return JSON.parse( block.getAttribute( 'data-khazaf-tools-free-shipping' ) ) || {};
 		} catch ( error ) {
 			return {};
 		}
@@ -82,7 +82,7 @@
 		}
 
 		window.wp
-			.apiFetch( { path: '/mizan-tools/v1/free-shipping' } )
+			.apiFetch( { path: '/khazaf-tools/v1/free-shipping' } )
 			.then( function ( view ) {
 				// A slower answer to an older request must not overwrite a newer one.
 				if ( current === request ) {
@@ -96,7 +96,7 @@
 					return !! options( block ).debug;
 				} );
 				if ( debugging && window.console && window.console.warn ) {
-					window.console.warn( 'Mizan Tools: the free-shipping bar could not be refreshed.', error );
+					window.console.warn( 'Khazaf Tools: the free-shipping bar could not be refreshed.', error );
 				}
 			} );
 	}

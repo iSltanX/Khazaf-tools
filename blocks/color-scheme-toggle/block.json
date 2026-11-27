@@ -1,14 +1,14 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "mizan-tools/color-scheme-toggle",
+	"name": "khazaf-tools/color-scheme-toggle",
 	"version": "1.0.0",
 	"title": "Dark Mode Toggle",
 	"category": "design",
 	"icon": "lightbulb",
 	"description": "A button that lets visitors switch to your theme’s dark style variation. Their choice stays in their own browser.",
 	"keywords": [ "dark", "night", "theme", "color scheme" ],
-	"textdomain": "mizan-tools",
+	"textdomain": "khazaf-tools",
 	"attributes": {
 		"variation": {
 			"type": "string",
@@ -36,7 +36,7 @@
 		}
 	},
 	"editorScript": "file:./index.js",
-	"style": [ "mizan-tools-common", "file:./style.css" ],
+	"style": [ "khazaf-tools-common", "file:./style.css" ],
 	"viewScript": "file:./view.js",
 	"render": "file:./render.php"
 }

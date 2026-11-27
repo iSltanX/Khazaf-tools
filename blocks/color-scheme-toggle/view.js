@@ -1,16 +1,16 @@
 /**
- * Dark Mode Toggle — switches data-mizan-tools-scheme on <html> and keeps
+ * Dark Mode Toggle — switches data-khazaf-tools-scheme on <html> and keeps
  * every toggle on the page in step.
  *
  * The choice is stored in this browser's localStorage under
- * "mizan-tools-color-scheme". It is never sent to the site. Until the visitor
+ * "khazaf-tools-color-scheme". It is never sent to the site. Until the visitor
  * chooses, the toggle may follow the device's dark setting.
  */
 ( function () {
 	'use strict';
 
-	var KEY = 'mizan-tools-color-scheme';
-	var ATTRIBUTE = 'data-mizan-tools-scheme';
+	var KEY = 'khazaf-tools-color-scheme';
+	var ATTRIBUTE = 'data-khazaf-tools-scheme';
 	var root = document.documentElement;
 
 	function stored() {
@@ -33,7 +33,7 @@
 	}
 
 	function buttons() {
-		return Array.prototype.slice.call( document.querySelectorAll( '.wp-block-mizan-tools-color-scheme-toggle__button' ) );
+		return Array.prototype.slice.call( document.querySelectorAll( '.wp-block-khazaf-tools-color-scheme-toggle__button' ) );
 	}
 
 	function sync() {
@@ -49,12 +49,12 @@
 	}
 
 	function init() {
-		var toggles = document.querySelectorAll( '[data-mizan-tools-scheme-toggle]' );
+		var toggles = document.querySelectorAll( '[data-khazaf-tools-scheme-toggle]' );
 		if ( ! toggles.length ) {
 			return;
 		}
 
-		var follow = 'follow' === toggles[ 0 ].getAttribute( 'data-mizan-tools-scheme-toggle' );
+		var follow = 'follow' === toggles[ 0 ].getAttribute( 'data-khazaf-tools-scheme-toggle' );
 		var media = window.matchMedia ? window.matchMedia( '(prefers-color-scheme: dark)' ) : null;
 
 		// The head script already did this on block themes; repeat it for the rest.

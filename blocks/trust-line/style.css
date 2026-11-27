@@ -1,40 +1,40 @@
 /**
  * Business Trust Line: small quiet text; the numbers stay left-to-right.
  */
-.wp-block-mizan-tools-trust-line {
+.wp-block-khazaf-tools-trust-line {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 8px 22px;
 	margin-block: 0;
-	font-size: var(--mizan-tools-x-small);
+	font-size: var(--khazaf-tools-x-small);
 	line-height: 1.6;
-	color: var(--mizan-tools-muted);
+	color: var(--khazaf-tools-muted);
 }
 
-.wp-block-mizan-tools-trust-line.has-text-color {
+.wp-block-khazaf-tools-trust-line.has-text-color {
 	color: inherit;
 }
 
-.wp-block-mizan-tools-trust-line__number {
+.wp-block-khazaf-tools-trust-line__number {
 	font-variant-numeric: lining-nums tabular-nums;
 }
 
 /* The verification link reads as a small tag, and stays underlined as a link. */
-.wp-block-mizan-tools-trust-line__verify {
+.wp-block-khazaf-tools-trust-line__verify {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
 	min-block-size: 26px;
 	padding-inline: 9px;
 	border-radius: 3px;
-	background: var(--mizan-tools-soft);
+	background: var(--khazaf-tools-soft);
 	color: inherit;
 	font-weight: 700;
 	text-underline-offset: 3px;
 }
 
-.wp-block-mizan-tools-trust-line__verify .mizan-tools-icon {
+.wp-block-khazaf-tools-trust-line__verify .khazaf-tools-icon {
 	inline-size: 1.25em;
 	block-size: 1.25em;
 }

@@ -8,7 +8,7 @@
 	var el = element.createElement;
 	var __ = i18n.__;
 
-	blocks.registerBlockType( 'mizan-tools/sticky-add-to-cart', {
+	blocks.registerBlockType( 'khazaf-tools/sticky-add-to-cart', {
 		edit: function ( props ) {
 			return el(
 				'div',
@@ -18,10 +18,10 @@
 					{},
 					el(
 						components.PanelBody,
-						{ title: __( 'Settings', 'mizan-tools' ) },
+						{ title: __( 'Settings', 'khazaf-tools' ) },
 						el( components.ToggleControl, {
-							label: __( 'Show on large screens too', 'mizan-tools' ),
-							help: __( 'By default the bar appears only on screens narrower than 782 pixels.', 'mizan-tools' ),
+							label: __( 'Show on large screens too', 'khazaf-tools' ),
+							help: __( 'By default the bar appears only on screens narrower than 782 pixels.', 'khazaf-tools' ),
 							checked: !! props.attributes.showOnLargeScreens,
 							onChange: function ( value ) {
 								props.setAttributes( { showOnLargeScreens: value } );
@@ -32,8 +32,8 @@
 				),
 				el(
 					components.Placeholder,
-					{ icon: 'cart', label: __( 'Sticky Add to Cart', 'mizan-tools' ) },
-					__( 'On product pages, phones show the price and an Add to cart button at the bottom of the screen while the main button is scrolled out of view. It does not appear for grouped or external products, nor for products that are out of stock.', 'mizan-tools' )
+					{ icon: 'cart', label: __( 'Sticky Add to Cart', 'khazaf-tools' ) },
+					__( 'On product pages, phones show the price and an Add to cart button at the bottom of the screen while the main button is scrolled out of view. It does not appear for grouped or external products, nor for products that are out of stock.', 'khazaf-tools' )
 				)
 			);
 		},

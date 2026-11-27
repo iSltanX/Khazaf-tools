@@ -7,12 +7,12 @@
 	var el = element.createElement;
 	var interpolate = element.createInterpolateElement;
 	var __ = i18n.__;
-	var PREFIX = 'wp-block-mizan-tools-whatsapp-button__';
+	var PREFIX = 'wp-block-khazaf-tools-whatsapp-button__';
 
 	var MESSAGE_LENGTH = 500;
 
 	// The country code the examples start with: the store's own, or Saudi Arabia's.
-	var countryCode = '+' + ( ( window.mizanToolsEditor && window.mizanToolsEditor.callingCode ) || '966' );
+	var countryCode = '+' + ( ( window.khazafToolsEditor && window.khazafToolsEditor.callingCode ) || '966' );
 
 	/**
 	 * A phone number reads left to right inside an Arabic sentence, so it goes
@@ -24,11 +24,11 @@
 
 	/**
 	 * Reads a phone number as wa.me needs it. Mirrors
-	 * mizan_tools_whatsapp_number() in includes/whatsapp.php: keep the two
+	 * khazaf_tools_whatsapp_number() in includes/whatsapp.php: keep the two
 	 * the same, so the editor warns exactly when the storefront shows nothing.
 	 */
 	function digits( phone ) {
-		var code = ( window.mizanToolsEditor && window.mizanToolsEditor.callingCode ) || '';
+		var code = ( window.khazafToolsEditor && window.khazafToolsEditor.callingCode ) || '';
 		var number = String( phone || '' )
 			.replace( /[\u0660-\u0669]/g, function ( digit ) {
 				return String( digit.charCodeAt( 0 ) - 0x0660 );
@@ -53,26 +53,26 @@
 	function icon( d, className ) {
 		return el(
 			'svg',
-			{ className: 'mizan-tools-icon' + ( className ? ' ' + className : '' ), viewBox: '0 0 24 24', width: 24, height: 24, 'aria-hidden': true, focusable: false },
+			{ className: 'khazaf-tools-icon' + ( className ? ' ' + className : '' ), viewBox: '0 0 24 24', width: 24, height: 24, 'aria-hidden': true, focusable: false },
 			el( 'path', { d: d } )
 		);
 	}
 
-	blocks.registerBlockType( 'mizan-tools/whatsapp-button', {
+	blocks.registerBlockType( 'khazaf-tools/whatsapp-button', {
 		edit: function ( props ) {
 			var attributes = props.attributes;
 			var number = digits( attributes.phone );
 			var local = number.length >= 8 && '0' === number.charAt( 0 );
 			var tooLong = number.length > 15;
 			var valid = number.length >= 8 && ! local && ! tooLong;
-			var warning = __( 'Add your WhatsApp number in the block settings. Until then the button does not show on the storefront.', 'mizan-tools' );
+			var warning = __( 'Add your WhatsApp number in the block settings. Until then the button does not show on the storefront.', 'khazaf-tools' );
 
 			if ( tooLong ) {
-				warning = __( 'A phone number has at most 15 digits, country code included. Until it is corrected the button does not show on the storefront.', 'mizan-tools' );
+				warning = __( 'A phone number has at most 15 digits, country code included. Until it is corrected the button does not show on the storefront.', 'khazaf-tools' );
 			} else if ( local ) {
 				warning = interpolate(
 					/* translators: <code /> is replaced by the store's country code, such as +966. */
-					__( 'Write the number in international form, starting with the country code (such as <code />), not with 0. Until then the button does not show on the storefront.', 'mizan-tools' ),
+					__( 'Write the number in international form, starting with the country code (such as <code />), not with 0. Until then the button does not show on the storefront.', 'khazaf-tools' ),
 					{ code: ltr( countryCode ) }
 				);
 			}
@@ -93,18 +93,18 @@
 					{},
 					el(
 						components.PanelBody,
-						{ title: __( 'WhatsApp', 'mizan-tools' ) },
+						{ title: __( 'WhatsApp', 'khazaf-tools' ) },
 						el( components.TextControl, {
-							label: __( 'WhatsApp number', 'mizan-tools' ),
+							label: __( 'WhatsApp number', 'khazaf-tools' ),
 							help: valid
 								? i18n.sprintf(
 										/* translators: %s: the WhatsApp link the button opens, such as wa.me/966500000000. */
-										__( 'The button opens %s.', 'mizan-tools' ),
+										__( 'The button opens %s.', 'khazaf-tools' ),
 										'wa.me/' + number
 								  )
 								: interpolate(
 										/* translators: <number /> is replaced by an example phone number that starts with the store's country code. */
-										__( 'The full number with the country code, such as <number />.', 'mizan-tools' ),
+										__( 'The full number with the country code, such as <number />.', 'khazaf-tools' ),
 										{ number: ltr( countryCode + ' 50 000 0000' ) }
 								  ),
 							type: 'tel',
@@ -114,22 +114,22 @@
 							__nextHasNoMarginBottom: true,
 						} ),
 						el( components.TextareaControl, {
-							label: __( 'Prefilled message (optional)', 'mizan-tools' ),
-							help: __( 'Shoppers can edit it before sending. Up to 500 characters.', 'mizan-tools' ),
+							label: __( 'Prefilled message (optional)', 'khazaf-tools' ),
+							help: __( 'Shoppers can edit it before sending. Up to 500 characters.', 'khazaf-tools' ),
 							maxLength: MESSAGE_LENGTH,
 							value: attributes.message,
 							onChange: set( 'message' ),
 							__nextHasNoMarginBottom: true,
 						} ),
 						el( components.ToggleControl, {
-							label: __( 'Show the number on the button', 'mizan-tools' ),
+							label: __( 'Show the number on the button', 'khazaf-tools' ),
 							checked: !! attributes.showNumber,
 							onChange: set( 'showNumber' ),
 							__nextHasNoMarginBottom: true,
 						} ),
 						el( components.ToggleControl, {
-							label: __( 'Open in a new tab', 'mizan-tools' ),
-							help: __( 'Screen reader users hear that the link opens a new tab, and an icon shows it.', 'mizan-tools' ),
+							label: __( 'Open in a new tab', 'khazaf-tools' ),
+							help: __( 'Screen reader users hear that the link opens a new tab, and an icon shows it.', 'khazaf-tools' ),
 							checked: !! attributes.openInNewTab,
 							onChange: set( 'openInNewTab' ),
 							__nextHasNoMarginBottom: true,
@@ -154,8 +154,8 @@
 							value: attributes.label,
 							allowedFormats: [],
 							withoutInteractiveFormatting: true,
-							placeholder: __( 'Chat on WhatsApp', 'mizan-tools' ),
-							'aria-label': __( 'Button text', 'mizan-tools' ),
+							placeholder: __( 'Chat on WhatsApp', 'khazaf-tools' ),
+							'aria-label': __( 'Button text', 'khazaf-tools' ),
 							onChange: function ( value ) {
 								props.setAttributes( { label: value.replace( /<[^>]*>/g, '' ) } );
 							},

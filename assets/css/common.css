@@ -1,27 +1,27 @@
 /**
- * Shared by every Mizan Tools block.
+ * Shared by every Khazaf Tools block.
  *
  * The blocks take their colors and sizes from the theme's own presets
  * (--wp--preset--*), so they look at home in any block theme. Each value
- * names the Mizan Store preset first, then a common alternative, then a
+ * names the Khazaf Store preset first, then a common alternative, then a
  * neutral fallback derived from the text color.
  */
-[class*="wp-block-mizan-tools-"] {
-	--mizan-tools-accent: var(--wp--preset--color--accent, var(--wp--preset--color--contrast, currentColor));
-	--mizan-tools-line: var(--wp--preset--color--line, color-mix(in srgb, currentColor 16%, transparent));
-	--mizan-tools-muted: var(--wp--preset--color--ink-2, color-mix(in srgb, currentColor 78%, transparent));
-	--mizan-tools-soft: var(--wp--preset--color--sunken, color-mix(in srgb, currentColor 6%, transparent));
-	--mizan-tools-surface: var(--wp--preset--color--surface, var(--wp--preset--color--base, Canvas));
-	--mizan-tools-small: var(--wp--preset--font-size--small, 0.875rem);
-	--mizan-tools-x-small: var(--wp--preset--font-size--x-small, 0.8125rem);
-	--mizan-tools-gap: var(--wp--preset--spacing--20, 0.75rem);
+[class*="wp-block-khazaf-tools-"] {
+	--khazaf-tools-accent: var(--wp--preset--color--accent, var(--wp--preset--color--contrast, currentColor));
+	--khazaf-tools-line: var(--wp--preset--color--line, color-mix(in srgb, currentColor 16%, transparent));
+	--khazaf-tools-muted: var(--wp--preset--color--ink-2, color-mix(in srgb, currentColor 78%, transparent));
+	--khazaf-tools-soft: var(--wp--preset--color--sunken, color-mix(in srgb, currentColor 6%, transparent));
+	--khazaf-tools-surface: var(--wp--preset--color--surface, var(--wp--preset--color--base, Canvas));
+	--khazaf-tools-small: var(--wp--preset--font-size--small, 0.875rem);
+	--khazaf-tools-x-small: var(--wp--preset--font-size--x-small, 0.8125rem);
+	--khazaf-tools-gap: var(--wp--preset--spacing--20, 0.75rem);
 
 	/* Whatever the store owner types, a long unbroken run of characters (a
 	   number, an address) wraps instead of pushing the page wider. */
 	overflow-wrap: anywhere;
 }
 
-.mizan-tools-icon {
+.khazaf-tools-icon {
 	display: inline-block;
 	flex: none;
 	inline-size: 1.5em;
@@ -34,7 +34,7 @@
 	vertical-align: middle;
 }
 
-.mizan-tools-visually-hidden {
+.khazaf-tools-visually-hidden {
 	position: absolute !important;
 	inline-size: 1px;
 	block-size: 1px;
@@ -44,7 +44,7 @@
 }
 
 /* Arrows and other directional icons follow the reading direction. */
-[dir="rtl"] .mizan-tools-icon.is-directional,
-.rtl .mizan-tools-icon.is-directional {
+[dir="rtl"] .khazaf-tools-icon.is-directional,
+.rtl .khazaf-tools-icon.is-directional {
 	transform: scaleX(-1);
 }

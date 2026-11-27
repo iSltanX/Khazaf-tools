@@ -1,10 +1,10 @@
 <div dir="rtl">
 
 <p align="center">
-  <img src=".github/banner.png" width="772" alt="Mizan Tools: كتل صادقة لمتاجر WooCommerce">
+  <img src=".github/banner.png" width="772" alt="Khazaf Tools: كتل صادقة لمتاجر WooCommerce">
 </p>
 
-<h1 align="center">Mizan Tools</h1>
+<h1 align="center">Khazaf Tools</h1>
 
 <p align="center">
   إضافة مجانية لمتاجر WooCommerce: ست كتل صغيرة يكثر طلبها، وثلاثة خيارات.<br>
@@ -12,13 +12,13 @@
 </p>
 
 <p align="center">
-  <a href="https://bysltan.com/themes/mizan-tools">صفحة الإضافة</a> ·
+  <a href="https://bysltan.com/themes/khazaf-tools">صفحة الإضافة</a> ·
   <a href="#english">English</a> ·
   <a href="LICENSE">الرخصة: GPLv2 أو أحدث</a> ·
   الإصدار 1.0.0
 </p>
 
-رفيقة قالب [ميزان](https://bysltan.com/themes/mizan)، وتعمل مع أي قالب كتلي: كتلها تأخذ ألوانها ومقاساتها من رموز القالب النشط (`--wp--preset--*`).
+رفيقة قالب [«خزف»](https://bysltan.com/themes/khazaf)، وتعمل مع أي قالب كتلي: كتلها تأخذ ألوانها ومقاساتها من رموز القالب النشط (`--wp--preset--*`).
 
 ## ما تفعله
 
@@ -69,19 +69,19 @@
 
 | المسار | ما فيه |
 |---|---|
-| `mizan-tools.php` | ترويسة الإضافة، والثابت `MIZAN_TOOLS_VERSION`، وتحميل ملفات `includes/` |
+| `khazaf-tools.php` | ترويسة الإضافة، والثابت `KHAZAF_TOOLS_VERSION`، وتحميل ملفات `includes/` |
 | `includes/blocks.php` | تسجيل الكتل من مجلداتها، وبيانات المحرر |
-| `includes/free-shipping.php` | حدّ الشحن المجاني من مناطق الشحن، والمسار `mizan-tools/v1/free-shipping` |
+| `includes/free-shipping.php` | حدّ الشحن المجاني من مناطق الشحن، والمسار `khazaf-tools/v1/free-shipping` |
 | `includes/currency.php` | رمز الريال: أين يظهر، وموضعه، ونطقه |
 | `includes/whatsapp.php` | قراءة رقم واتساب. ودالتها لها مرآة في `blocks/whatsapp-button/index.js` |
 | `includes/search.php` | البحث العربي |
 | `includes/variable-discount.php` | خصم المنتجات ذات الخيارات |
 | `includes/color-scheme.php` | متغيرات الوضع الداكن من نسخة أسلوب القالب |
-| `includes/settings.php` | الخيارات الثلاثة، وكلها في خيار واحد `mizan_tools_settings` |
+| `includes/settings.php` | الخيارات الثلاثة، وكلها في خيار واحد `khazaf_tools_settings` |
 | `includes/patterns.php` | الأنماط الثلاثة |
 | `includes/i18n.php` | الترجمة المضمّنة حين لا توجد حزمة لغة |
 | `blocks/<name>/` | لكل كتلة: `block.json` وسكربت المحرر و`render.php` وتنسيقها، وسكربت الواجهة إن احتاجت |
-| `languages/` | `mizan-tools.pot` والعربية: `po` و`mo` وستة ملفات JSON لسكربتات المحرر |
+| `languages/` | `khazaf-tools.pot` والعربية: `po` و`mo` وستة ملفات JSON لسكربتات المحرر |
 | `uninstall.php` | يحذف خيار الإضافة عند حذفها |
 | `tools/` | أدوات التطوير. لا تدخل الحزمة |
 
@@ -89,24 +89,24 @@
 
 ### الترجمة
 
-نصوص الشيفرة بالإنجليزية، ونطاقها `mizan-tools`. بعد أي نص جديد، من جذر موقع ووردبريس فيه [WP-CLI](https://wp-cli.org/):
+نصوص الشيفرة بالإنجليزية، ونطاقها `khazaf-tools`. بعد أي نص جديد، من جذر موقع ووردبريس فيه [WP-CLI](https://wp-cli.org/):
 
 ```bash
-wp i18n make-pot wp-content/plugins/mizan-tools wp-content/plugins/mizan-tools/languages/mizan-tools.pot --domain=mizan-tools --exclude=tools
+wp i18n make-pot wp-content/plugins/khazaf-tools wp-content/plugins/khazaf-tools/languages/khazaf-tools.pot --domain=khazaf-tools --exclude=tools
 ```
 
 ```bash
-msgmerge --update --no-wrap --no-fuzzy-matching wp-content/plugins/mizan-tools/languages/mizan-tools-ar.po wp-content/plugins/mizan-tools/languages/mizan-tools.pot
+msgmerge --update --no-wrap --no-fuzzy-matching wp-content/plugins/khazaf-tools/languages/khazaf-tools-ar.po wp-content/plugins/khazaf-tools/languages/khazaf-tools.pot
 ```
 
-ترجم الجديد في `mizan-tools-ar.po`، ثم:
+ترجم الجديد في `khazaf-tools-ar.po`، ثم:
 
 ```bash
-wp i18n make-mo wp-content/plugins/mizan-tools/languages
+wp i18n make-mo wp-content/plugins/khazaf-tools/languages
 ```
 
 ```bash
-wp i18n make-json wp-content/plugins/mizan-tools/languages --no-purge
+wp i18n make-json wp-content/plugins/khazaf-tools/languages --no-purge
 ```
 
 `--no-purge` لازم: بدونه تُحذف نصوص السكربتات من ملف `po`.
@@ -120,7 +120,7 @@ php tools/check-versions.php
 يطابق رقم الإصدار في كل مواضعه، ومنها `block.json` وملفات `*.asset.php`.
 
 ```bash
-wp eval-file wp-content/plugins/mizan-tools/tools/run-tests.php
+wp eval-file wp-content/plugins/khazaf-tools/tools/run-tests.php
 ```
 
 يشغّل اختبارات المنطق على متجر يعمل: قرار الشحن المجاني مقابل قرار WooCommerce نفسه، ورمز الريال في سياقاته، وقراءة رقم واتساب، والبحث العربي، وخصم المنتجات ذات الخيارات. رأس الملف يشرح ما يحتاجه.
@@ -134,22 +134,22 @@ wp eval-file wp-content/plugins/mizan-tools/tools/run-tests.php
 الحزمة تُبنى من آخر التزام وحده. من جذر المستودع:
 
 ```bash
-git archive --format=zip --prefix=mizan-tools/ -o ../mizan-tools.zip HEAD
+git archive --format=zip --prefix=khazaf-tools/ -o ../khazaf-tools.zip HEAD
 ```
 
 ثم تحقّق، وهذا الأمر يجب ألا يُخرج شيئًا:
 
 ```bash
-unzip -l ../mizan-tools.zip | grep -E '/\.|README\.md|AGENTS\.md|CLAUDE\.md|\.DS_Store|\.po~|/tools/'
+unzip -l ../khazaf-tools.zip | grep -E '/\.|README\.md|AGENTS\.md|CLAUDE\.md|\.DS_Store|\.po~|/tools/'
 ```
 
 ### الإصدار
 
-الرقم يُرفع في: ترويسة `mizan-tools.php` والثابت `MIZAN_TOOLS_VERSION`، و`Stable tag` وسجل التغييرات في `readme.txt`، وكل `block.json` و`*.asset.php`، و`Project-Id-Version` في ملفَي الترجمة، وسطر الإصدار في رأس هذا الملف. و`php tools/check-versions.php` يفحصها كلها.
+الرقم يُرفع في: ترويسة `khazaf-tools.php` والثابت `KHAZAF_TOOLS_VERSION`، و`Stable tag` وسجل التغييرات في `readme.txt`، وكل `block.json` و`*.asset.php`، و`Project-Id-Version` في ملفَي الترجمة، وسطر الإصدار في رأس هذا الملف. و`php tools/check-versions.php` يفحصها كلها.
 
 ## الرخصة والاعتمادات
 
-Mizan Tools WordPress Plugin, Copyright 2026 Sultan. تُوزَّع بشروط رخصة GNU العمومية، الإصدار الثاني أو أي إصدار لاحق ([LICENSE](LICENSE)).
+Khazaf Tools WordPress Plugin, Copyright 2026 Sultan. تُوزَّع بشروط رخصة GNU العمومية، الإصدار الثاني أو أي إصدار لاحق ([LICENSE](LICENSE)).
 
 - الأيقونات من عمل سلطان، بترخيص GPLv2 أو أحدث.
 - رمز الريال السعودي من تصميم البنك المركزي السعودي. الإضافة لا تحمل أيًّا من ملفاته، وتطبع محرف يونيكود U+20C1 بخط جهاز الزائر.
@@ -160,7 +160,7 @@ Mizan Tools WordPress Plugin, Copyright 2026 Sultan. تُوزَّع بشروط �
 
 ---
 
-<h1 align="center" id="english">Mizan Tools</h1>
+<h1 align="center" id="english">Khazaf Tools</h1>
 
 <p align="center">
   A free plugin for WooCommerce stores: six small blocks that stores often ask for, and three options.<br>
@@ -168,12 +168,12 @@ Mizan Tools WordPress Plugin, Copyright 2026 Sultan. تُوزَّع بشروط �
 </p>
 
 <p align="center">
-  <a href="https://bysltan.com/themes/mizan-tools?lang=en">Plugin page</a> ·
+  <a href="https://bysltan.com/themes/khazaf-tools?lang=en">Plugin page</a> ·
   <a href="LICENSE">License: GPLv2 or later</a> ·
   Version 1.0.0
 </p>
 
-The companion of the [Mizan Store](https://bysltan.com/themes/mizan?lang=en) theme, and it works with any block theme: its blocks take their colors and sizes from the active theme's presets (`--wp--preset--*`).
+The companion of the [Khazaf Store](https://bysltan.com/themes/khazaf?lang=en) theme, and it works with any block theme: its blocks take their colors and sizes from the active theme's presets (`--wp--preset--*`).
 
 ## What it does
 
@@ -224,19 +224,19 @@ The companion of the [Mizan Store](https://bysltan.com/themes/mizan?lang=en) the
 
 | Path | What is in it |
 |---|---|
-| `mizan-tools.php` | The plugin header, the `MIZAN_TOOLS_VERSION` constant, and the `includes/` loader |
+| `khazaf-tools.php` | The plugin header, the `KHAZAF_TOOLS_VERSION` constant, and the `includes/` loader |
 | `includes/blocks.php` | Registers the blocks from their folders; data for the editor |
-| `includes/free-shipping.php` | The free-shipping threshold from the shipping zones, and the `mizan-tools/v1/free-shipping` route |
+| `includes/free-shipping.php` | The free-shipping threshold from the shipping zones, and the `khazaf-tools/v1/free-shipping` route |
 | `includes/currency.php` | The riyal symbol: where it shows, its position, how it is spoken |
 | `includes/whatsapp.php` | Reads the WhatsApp number. Mirrored in `blocks/whatsapp-button/index.js` |
 | `includes/search.php` | Arabic search |
 | `includes/variable-discount.php` | Discounts on products with options |
 | `includes/color-scheme.php` | Dark mode variables from the theme's style variation |
-| `includes/settings.php` | The three options, all in one option, `mizan_tools_settings` |
+| `includes/settings.php` | The three options, all in one option, `khazaf_tools_settings` |
 | `includes/patterns.php` | The three patterns |
 | `includes/i18n.php` | The bundled translation, used when no language pack exists |
 | `blocks/<name>/` | Per block: `block.json`, the editor script, `render.php`, its styles, and a view script where needed |
-| `languages/` | `mizan-tools.pot` and the Arabic `po`, `mo` and six JSON files for the editor scripts |
+| `languages/` | `khazaf-tools.pot` and the Arabic `po`, `mo` and six JSON files for the editor scripts |
 | `uninstall.php` | Deletes the plugin's option when the plugin is deleted |
 | `tools/` | Development tools. Not in the package |
 
@@ -244,24 +244,24 @@ There is no build step: block scripts are written directly, without JSX or bundl
 
 ### Translation
 
-Source strings are in English, in the `mizan-tools` text domain. After any new string, from the root of a WordPress site with [WP-CLI](https://wp-cli.org/):
+Source strings are in English, in the `khazaf-tools` text domain. After any new string, from the root of a WordPress site with [WP-CLI](https://wp-cli.org/):
 
 ```bash
-wp i18n make-pot wp-content/plugins/mizan-tools wp-content/plugins/mizan-tools/languages/mizan-tools.pot --domain=mizan-tools --exclude=tools
+wp i18n make-pot wp-content/plugins/khazaf-tools wp-content/plugins/khazaf-tools/languages/khazaf-tools.pot --domain=khazaf-tools --exclude=tools
 ```
 
 ```bash
-msgmerge --update --no-wrap --no-fuzzy-matching wp-content/plugins/mizan-tools/languages/mizan-tools-ar.po wp-content/plugins/mizan-tools/languages/mizan-tools.pot
+msgmerge --update --no-wrap --no-fuzzy-matching wp-content/plugins/khazaf-tools/languages/khazaf-tools-ar.po wp-content/plugins/khazaf-tools/languages/khazaf-tools.pot
 ```
 
-Translate what is new in `mizan-tools-ar.po`, then:
+Translate what is new in `khazaf-tools-ar.po`, then:
 
 ```bash
-wp i18n make-mo wp-content/plugins/mizan-tools/languages
+wp i18n make-mo wp-content/plugins/khazaf-tools/languages
 ```
 
 ```bash
-wp i18n make-json wp-content/plugins/mizan-tools/languages --no-purge
+wp i18n make-json wp-content/plugins/khazaf-tools/languages --no-purge
 ```
 
 `--no-purge` matters: without it the script strings are removed from the `po` file.
@@ -275,7 +275,7 @@ php tools/check-versions.php
 It compares the version number in every place it is written, including each `block.json` and `*.asset.php`.
 
 ```bash
-wp eval-file wp-content/plugins/mizan-tools/tools/run-tests.php
+wp eval-file wp-content/plugins/khazaf-tools/tools/run-tests.php
 ```
 
 It runs the logic tests on a running store: the free-shipping decision against WooCommerce's own, the riyal symbol in its contexts, the reading of WhatsApp numbers, Arabic search, and discounts on products with options. The top of the file says what it needs.
@@ -289,22 +289,22 @@ Then [Plugin Check](https://wordpress.org/plugins/plugin-check/) on the package:
 The package is built from the last commit only. From the repository root:
 
 ```bash
-git archive --format=zip --prefix=mizan-tools/ -o ../mizan-tools.zip HEAD
+git archive --format=zip --prefix=khazaf-tools/ -o ../khazaf-tools.zip HEAD
 ```
 
 Then check it; this command must print nothing:
 
 ```bash
-unzip -l ../mizan-tools.zip | grep -E '/\.|README\.md|AGENTS\.md|CLAUDE\.md|\.DS_Store|\.po~|/tools/'
+unzip -l ../khazaf-tools.zip | grep -E '/\.|README\.md|AGENTS\.md|CLAUDE\.md|\.DS_Store|\.po~|/tools/'
 ```
 
 ### Releasing
 
-The number is raised in: the header of `mizan-tools.php` and the `MIZAN_TOOLS_VERSION` constant, `Stable tag` and the changelog in `readme.txt`, every `block.json` and `*.asset.php`, `Project-Id-Version` in the two translation files, and the version line at the top of this file. `php tools/check-versions.php` checks them all.
+The number is raised in: the header of `khazaf-tools.php` and the `KHAZAF_TOOLS_VERSION` constant, `Stable tag` and the changelog in `readme.txt`, every `block.json` and `*.asset.php`, `Project-Id-Version` in the two translation files, and the version line at the top of this file. `php tools/check-versions.php` checks them all.
 
 ## License and credits
 
-Mizan Tools WordPress Plugin, Copyright 2026 Sultan. Distributed under the GNU General Public License, version 2 or any later version ([LICENSE](LICENSE)).
+Khazaf Tools WordPress Plugin, Copyright 2026 Sultan. Distributed under the GNU General Public License, version 2 or any later version ([LICENSE](LICENSE)).
 
 - The icons are Sultan's work, under GPLv2 or later.
 - The Saudi riyal symbol was designed by the Saudi Central Bank. The plugin bundles none of its files and prints the Unicode character U+20C1 in the visitor's own font.

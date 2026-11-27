@@ -13,7 +13,7 @@
  * the shopper can buy. When the cheapest option is not the discounted one,
  * the range stays as WooCommerce prints it.
  *
- * @package mizan-tools
+ * @package khazaf-tools
  * @author Sultan <https://bysltan.com/themes>
  * @license GPL-2.0-or-later
  */
@@ -27,8 +27,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return bool
  */
-function mizan_tools_variable_discount_is_enabled() {
-	return 'yes' === mizan_tools_get_setting( 'variable_discount', 'no' );
+function khazaf_tools_variable_discount_is_enabled() {
+	return 'yes' === khazaf_tools_get_setting( 'variable_discount', 'no' );
 }
 
 /**
@@ -38,8 +38,8 @@ function mizan_tools_variable_discount_is_enabled() {
  * @param WC_Product $product    Product.
  * @return string
  */
-function mizan_tools_variable_price_html( $price_html, $product ) {
-	if ( ! mizan_tools_variable_discount_is_enabled() || ! $product instanceof WC_Product_Variable || ! $product->is_on_sale() ) {
+function khazaf_tools_variable_price_html( $price_html, $product ) {
+	if ( ! khazaf_tools_variable_discount_is_enabled() || ! $product instanceof WC_Product_Variable || ! $product->is_on_sale() ) {
 		return $price_html;
 	}
 
@@ -80,7 +80,7 @@ function mizan_tools_variable_price_html( $price_html, $product ) {
 
 	if ( $from ) {
 		/* translators: %s: the price of a product's cheapest option. */
-		$label = sprintf( __( 'From %s', 'mizan-tools' ), '{price}' );
+		$label = sprintf( __( 'From %s', 'khazaf-tools' ), '{price}' );
 
 		// "From" stays on the line of its price: on a narrow card the two
 		// would otherwise part, the word ending one line and the number
@@ -90,4 +90,4 @@ function mizan_tools_variable_price_html( $price_html, $product ) {
 
 	return wc_format_sale_price( $regular, $current ) . $product->get_price_suffix();
 }
-add_filter( 'woocommerce_variable_price_html', 'mizan_tools_variable_price_html', 10, 2 );
+add_filter( 'woocommerce_variable_price_html', 'khazaf_tools_variable_price_html', 10, 2 );

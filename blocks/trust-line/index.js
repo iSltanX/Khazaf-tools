@@ -6,19 +6,19 @@
 
 	var el = element.createElement;
 	var __ = i18n.__;
-	var PREFIX = 'wp-block-mizan-tools-trust-line__';
+	var PREFIX = 'wp-block-khazaf-tools-trust-line__';
 
 	// The Saudi Ministry of Commerce's public inquiry about a commercial
 	// registration. Shown as a hint in the editor only: the block links
 	// nowhere until the store owner types an address.
 	var SAUDI_INQUIRY = 'https://mc.gov.sa/ar/eservices/Pages/Commercial-data.aspx';
 
-	blocks.registerBlockType( 'mizan-tools/trust-line', {
+	blocks.registerBlockType( 'khazaf-tools/trust-line', {
 		edit: function ( props ) {
 			var attributes = props.attributes;
-			var crLabel = attributes.crLabel || __( 'Commercial registration', 'mizan-tools' );
-			var vatLabel = attributes.vatLabel || __( 'VAT number', 'mizan-tools' );
-			var verifyLabel = attributes.verifyLabel || __( 'Verify this business', 'mizan-tools' );
+			var crLabel = attributes.crLabel || __( 'Commercial registration', 'khazaf-tools' );
+			var vatLabel = attributes.vatLabel || __( 'VAT number', 'khazaf-tools' );
+			var verifyLabel = attributes.verifyLabel || __( 'Verify this business', 'khazaf-tools' );
 			var empty = ! attributes.crNumber && ! attributes.vatNumber && ! attributes.verifyUrl;
 
 			function set( key ) {
@@ -47,30 +47,30 @@
 				{},
 				el(
 					components.PanelBody,
-					{ title: __( 'Business details', 'mizan-tools' ) },
-					text( 'crNumber', __( 'Commercial registration number', 'mizan-tools' ) ),
-					text( 'crLabel', __( 'Label', 'mizan-tools' ), __( 'Leave empty for “Commercial registration”.', 'mizan-tools' ) ),
-					text( 'vatNumber', __( 'VAT number', 'mizan-tools' ) ),
-					text( 'vatLabel', __( 'Label', 'mizan-tools' ), __( 'Leave empty for “VAT number”.', 'mizan-tools' ) )
+					{ title: __( 'Business details', 'khazaf-tools' ) },
+					text( 'crNumber', __( 'Commercial registration number', 'khazaf-tools' ) ),
+					text( 'crLabel', __( 'Label', 'khazaf-tools' ), __( 'Leave empty for “Commercial registration”.', 'khazaf-tools' ) ),
+					text( 'vatNumber', __( 'VAT number', 'khazaf-tools' ) ),
+					text( 'vatLabel', __( 'Label', 'khazaf-tools' ), __( 'Leave empty for “VAT number”.', 'khazaf-tools' ) )
 				),
 				el(
 					components.PanelBody,
-					{ title: __( 'Verification link', 'mizan-tools' ) },
+					{ title: __( 'Verification link', 'khazaf-tools' ) },
 					text(
 						'verifyUrl',
-						__( 'Verification page URL (optional)', 'mizan-tools' ),
+						__( 'Verification page URL (optional)', 'khazaf-tools' ),
 						i18n.sprintf(
 							/* translators: %s: the address of the Saudi Ministry of Commerce's inquiry page. */
-							__( 'A public page where shoppers can check your registration. The link shows only when you add one. For a Saudi commercial registration, the Ministry of Commerce’s inquiry page is %s', 'mizan-tools' ),
+							__( 'A public page where shoppers can check your registration. The link shows only when you add one. For a Saudi commercial registration, the Ministry of Commerce’s inquiry page is %s', 'khazaf-tools' ),
 							SAUDI_INQUIRY
 						),
 						'url',
 						SAUDI_INQUIRY
 					),
-					text( 'verifyLabel', __( 'Link text', 'mizan-tools' ), __( 'Leave empty for “Verify this business”.', 'mizan-tools' ) ),
+					text( 'verifyLabel', __( 'Link text', 'khazaf-tools' ), __( 'Leave empty for “Verify this business”.', 'khazaf-tools' ) ),
 					el( components.ToggleControl, {
-						label: __( 'Open in a new tab', 'mizan-tools' ),
-						help: __( 'Screen reader users hear that the link opens a new tab.', 'mizan-tools' ),
+						label: __( 'Open in a new tab', 'khazaf-tools' ),
+						help: __( 'Screen reader users hear that the link opens a new tab.', 'khazaf-tools' ),
 						checked: !! attributes.openInNewTab,
 						onChange: set( 'openInNewTab' ),
 						__nextHasNoMarginBottom: true,
@@ -85,8 +85,8 @@
 					inspector,
 					el(
 						components.Placeholder,
-						{ icon: 'shield', label: __( 'Business Trust Line', 'mizan-tools' ) },
-						__( 'Add your commercial registration and VAT numbers in the block settings.', 'mizan-tools' )
+						{ icon: 'shield', label: __( 'Business Trust Line', 'khazaf-tools' ) },
+						__( 'Add your commercial registration and VAT numbers in the block settings.', 'khazaf-tools' )
 					)
 				);
 			}
@@ -105,7 +105,7 @@
 						{ className: PREFIX + 'verify' },
 						el(
 							'svg',
-							{ className: 'mizan-tools-icon', viewBox: '0 0 24 24', width: 24, height: 24, 'aria-hidden': true, focusable: false },
+							{ className: 'khazaf-tools-icon', viewBox: '0 0 24 24', width: 24, height: 24, 'aria-hidden': true, focusable: false },
 							el( 'path', { d: 'M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6L12 3ZM8.8 12.2l2.2 2.2 4.3-4.5' } )
 						),
 						el( 'span', {}, verifyLabel )

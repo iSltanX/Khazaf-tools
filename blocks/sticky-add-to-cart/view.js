@@ -61,7 +61,7 @@
 	 * fetched here. With no such element, the price printed by the server stays.
 	 */
 	function followPrice( bar ) {
-		var price = bar.querySelector( '[data-mizan-tools-sticky-price]' );
+		var price = bar.querySelector( '[data-khazaf-tools-sticky-price]' );
 		var sources = [];
 
 		if ( ! price || ! window.MutationObserver ) {
@@ -91,7 +91,7 @@
 				}
 			}
 			copyNodes( current ? current.childNodes : original.childNodes, price );
-			bar.ownerDocument.documentElement.style.setProperty( '--mizan-tools-sticky-height', bar.offsetHeight + 'px' );
+			bar.ownerDocument.documentElement.style.setProperty( '--khazaf-tools-sticky-height', bar.offsetHeight + 'px' );
 		}
 
 		var observer = new window.MutationObserver( sync );
@@ -108,13 +108,13 @@
 	function setup( bar ) {
 		var form = findForm();
 		var target = form ? submitButton( form ) || form : null;
-		var button = bar.querySelector( '.wp-block-mizan-tools-sticky-add-to-cart__button' );
-		var status = bar.querySelector( '[data-mizan-tools-sticky-status]' );
+		var button = bar.querySelector( '.wp-block-khazaf-tools-sticky-add-to-cart__button' );
+		var status = bar.querySelector( '[data-khazaf-tools-sticky-status]' );
 		var root = document.documentElement;
 		var waitingForCart = false;
 
 		bar.hidden = false;
-		root.style.setProperty( '--mizan-tools-sticky-height', bar.offsetHeight + 'px' );
+		root.style.setProperty( '--khazaf-tools-sticky-height', bar.offsetHeight + 'px' );
 		followPrice( bar );
 
 		// Browsers differ on when they scroll to a focused control, and on the
@@ -159,7 +159,7 @@
 		}
 
 		window.addEventListener( 'resize', function () {
-			root.style.setProperty( '--mizan-tools-sticky-height', bar.offsetHeight + 'px' );
+			root.style.setProperty( '--khazaf-tools-sticky-height', bar.offsetHeight + 'px' );
 		} );
 
 		// Some browsers scroll to the control after the focus event, and to a
@@ -190,7 +190,7 @@
 
 			event.preventDefault();
 
-			if ( 'add' === bar.getAttribute( 'data-mizan-tools-sticky' ) && ready && form.checkValidity() ) {
+			if ( 'add' === bar.getAttribute( 'data-khazaf-tools-sticky' ) && ready && form.checkValidity() ) {
 				waitingForCart = true;
 				submit.click();
 				return;
@@ -216,7 +216,7 @@
 	}
 
 	function init() {
-		document.querySelectorAll( '[data-mizan-tools-sticky]' ).forEach( setup );
+		document.querySelectorAll( '[data-khazaf-tools-sticky]' ).forEach( setup );
 	}
 
 	if ( 'loading' === document.readyState ) {

@@ -5,7 +5,7 @@
  * the server, so turning the plugin off simply removes the blocks from the
  * storefront.
  *
- * @package mizan-tools
+ * @package khazaf-tools
  * @author Sultan <https://bysltan.com/themes>
  * @license GPL-2.0-or-later
  */
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return string[]
  */
-function mizan_tools_block_names() {
+function khazaf_tools_block_names() {
 	return array(
 		'free-shipping-bar',
 		'delivery-promise',
@@ -35,21 +35,21 @@ function mizan_tools_block_names() {
  *
  * @return void
  */
-function mizan_tools_register_blocks() {
-	wp_register_style( 'mizan-tools-common', MIZAN_TOOLS_URL . 'assets/css/common.css', array(), MIZAN_TOOLS_VERSION );
-	wp_register_script( 'mizan-tools-editor-data', false, array(), MIZAN_TOOLS_VERSION, true );
+function khazaf_tools_register_blocks() {
+	wp_register_style( 'khazaf-tools-common', KHAZAF_TOOLS_URL . 'assets/css/common.css', array(), KHAZAF_TOOLS_VERSION );
+	wp_register_script( 'khazaf-tools-editor-data', false, array(), KHAZAF_TOOLS_VERSION, true );
 
-	foreach ( mizan_tools_block_names() as $name ) {
-		$block_type = register_block_type( MIZAN_TOOLS_DIR . 'blocks/' . $name );
+	foreach ( khazaf_tools_block_names() as $name ) {
+		$block_type = register_block_type( KHAZAF_TOOLS_DIR . 'blocks/' . $name );
 
 		if ( $block_type ) {
 			foreach ( $block_type->editor_script_handles as $handle ) {
-				mizan_tools_set_script_translations( $handle );
+				khazaf_tools_set_script_translations( $handle );
 			}
 		}
 	}
 }
-add_action( 'init', 'mizan_tools_register_blocks' );
+add_action( 'init', 'khazaf_tools_register_blocks' );
 
 /**
  * Shares store facts with the editor scripts, so the blocks can explain what
@@ -57,11 +57,11 @@ add_action( 'init', 'mizan_tools_register_blocks' );
  *
  * @return void
  */
-function mizan_tools_editor_data() {
-	$rule       = mizan_tools_free_shipping_rule();
+function khazaf_tools_editor_data() {
+	$rule       = khazaf_tools_free_shipping_rule();
 	$variations = array();
 
-	foreach ( mizan_tools_style_variations() as $variation ) {
+	foreach ( khazaf_tools_style_variations() as $variation ) {
 		$variations[] = array(
 			'slug'  => $variation['slug'],
 			'title' => $variation['title'],
@@ -69,25 +69,25 @@ function mizan_tools_editor_data() {
 		);
 	}
 
-	$dark = mizan_tools_dark_variation();
+	$dark = khazaf_tools_dark_variation();
 
 	$data = array(
 		'freeShipping'      => $rule ? array(
-			'threshold' => mizan_tools_plain_price( $rule['min_amount'] ),
+			'threshold' => khazaf_tools_plain_price( $rule['min_amount'] ),
 			'zone'      => $rule['zone'],
 		) : null,
 		'shippingUrl'       => admin_url( 'admin.php?page=wc-settings&tab=shipping' ),
-		'callingCode'       => mizan_tools_calling_code(),
+		'callingCode'       => khazaf_tools_calling_code(),
 		'variations'        => $variations,
 		'defaultDark'       => $dark ? $dark['slug'] : '',
-		'siteIsDark'        => mizan_tools_site_is_dark(),
-		'sampleRemaining'   => $rule ? mizan_tools_plain_price( min( $rule['min_amount'], max( 1, round( $rule['min_amount'] * 0.1 ) ) ) ) : '',
+		'siteIsDark'        => khazaf_tools_site_is_dark(),
+		'sampleRemaining'   => $rule ? khazaf_tools_plain_price( min( $rule['min_amount'], max( 1, round( $rule['min_amount'] * 0.1 ) ) ) ) : '',
 		'samplePercentDone' => 90,
 	);
 
-	wp_add_inline_script( 'mizan-tools-editor-data', 'window.mizanToolsEditor = ' . wp_json_encode( $data ) . ';', 'before' );
+	wp_add_inline_script( 'khazaf-tools-editor-data', 'window.khazafToolsEditor = ' . wp_json_encode( $data ) . ';', 'before' );
 }
-add_action( 'enqueue_block_editor_assets', 'mizan_tools_editor_data' );
+add_action( 'enqueue_block_editor_assets', 'khazaf_tools_editor_data' );
 
 /**
  * Inline icons, drawn with a 1.5px line like the rest of the interface.
@@ -96,7 +96,7 @@ add_action( 'enqueue_block_editor_assets', 'mizan_tools_editor_data' );
  * @param string $extra_class Extra class.
  * @return string SVG markup, hidden from assistive technology.
  */
-function mizan_tools_icon( $name, $extra_class = '' ) {
+function khazaf_tools_icon( $name, $extra_class = '' ) {
 	$paths = array(
 		'truck'    => 'M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3.2v2.8h-7M6.5 18.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM17 18.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6Z',
 		'clock'    => 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3.5 2',
@@ -113,7 +113,7 @@ function mizan_tools_icon( $name, $extra_class = '' ) {
 	}
 
 	return sprintf(
-		'<svg class="mizan-tools-icon%1$s" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="%2$s"></path></svg>',
+		'<svg class="khazaf-tools-icon%1$s" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="%2$s"></path></svg>',
 		$extra_class ? ' ' . esc_attr( $extra_class ) : '',
 		esc_attr( $paths[ $name ] )
 	);
@@ -124,7 +124,7 @@ function mizan_tools_icon( $name, $extra_class = '' ) {
  *
  * @return array
  */
-function mizan_tools_inline_allowed_html() {
+function khazaf_tools_inline_allowed_html() {
 	return array(
 		'strong' => array(),
 		'b'      => array(),
@@ -148,7 +148,7 @@ function mizan_tools_inline_allowed_html() {
  *
  * @return array
  */
-function mizan_tools_price_allowed_html() {
+function khazaf_tools_price_allowed_html() {
 	$allowed = wp_kses_allowed_html( 'post' );
 
 	$allowed['bdi']  = array();
