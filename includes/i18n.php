@@ -36,11 +36,17 @@ function khazaf_tools_lang_dir( $path, $domain, $locale ) {
 add_filter( 'lang_dir_for_domain', 'khazaf_tools_lang_dir', 10, 3 );
 
 /**
- * Loads the bundled JavaScript translations for a script handle.
+ * Loads the JavaScript translations for a script handle.
+ *
+ * No path is passed: WordPress then asks the text domain registry, which
+ * answers with wp-content/languages/plugins/ when a language pack is
+ * installed, and with the bundled languages/ folder (through
+ * khazaf_tools_lang_dir()) when none is. A path passed here would be searched
+ * before the language pack.
  *
  * @param string $handle Registered script handle.
  * @return void
  */
 function khazaf_tools_set_script_translations( $handle ) {
-	wp_set_script_translations( $handle, 'khazaf-tools', KHAZAF_TOOLS_DIR . 'languages' );
+	wp_set_script_translations( $handle, 'khazaf-tools' );
 }
