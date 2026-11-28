@@ -26,10 +26,10 @@
 
 | الكتلة | ما تفعله |
 |---|---|
-| شريط الشحن المجاني | يقرأ الحدّ من طريقة «شحن مجاني» في منطقة الشحن التي تطابق عنوان المشتري، ويتحدّث حين تتغيّر السلة. والمتبقي يُقرَّب إلى أعلى، فلا يظهر «أضف 0.00» |
-| وعد التوصيل | سطر تكتبه أنت عن مدة التوصيل أو الاستلام. يُخفى في صفحة المنتج النافد أو المطلوب مسبقًا، لأن المدة لا تصدق فيه |
+| شريط الشحن المجاني | يقرأ الحدّ من طريقة «شحن مجاني» في منطقة الشحن التي تطابق عنوان المشتري، ويتحدّث حين تتغيّر السلة. وحين يمنح WooCommerce الشحن المجاني بقسيمة يقول إن الطلب يستحقه. والمتبقي يُقرَّب إلى أعلى، فلا يظهر «أضف 0.00» |
+| وعد التوصيل | سطر تكتبه أنت عن مدة التوصيل أو الاستلام. يُخفى افتراضيًّا في صفحة المنتج النافد أو المطلوب مسبقًا، والمنتج ذو الخيارات لا يُعدّ كذلك إلا إن لم يبقَ فيه خيار متوفّر |
 | زر واتساب | رابط إلى محادثة على wa.me. يقرأ الرقم كما يكتبه الناس: بأرقام عربية، وبالصيغة المحلية (05…)، وبصفر بعد رمز الدولة. لا يُحمَّل من واتساب شيء في موقعك |
-| بيانات المنشأة | رقم السجل التجاري والرقم الضريبي، ورابط التحقق إن كتبته |
+| بيانات المنشأة | رقم السجل التجاري والرقم الضريبي، ورابط التحقق إن كتبته. ولا يظهر شيء قبل أن تكتب رقمًا |
 | شريط الإضافة إلى السلة الثابت | في الجوال يُبقي السعر والزر أسفل الشاشة، بنموذج الصفحة نفسه، ويعرض سعر الخيار الذي اختاره المشتري |
 | زر الوضع الداكن | ينقل الموقع إلى نسخة الأسلوب الداكنة في قالبك، ويحفظ الاختيار في متصفح الزائر وحده |
 
@@ -37,17 +37,17 @@
 
 - **رمز الريال الجديد** (WooCommerce ← الإعدادات ← عام). يطبع المحرف U+20C1 بخط جهاز الزائر، يسار الرقم وبينهما مسافة، في واجهة المتجر وحدها. لوحة التحكم والبريد وREST API (wc/v3) تبقى برمز WooCommerce.
 - **البحث العربي** (WooCommerce ← الإعدادات ← المنتجات). من يكتب «دلة» يجد «دلّة»: يتجاهل التشكيل والتطويل، ويوحّد صور الألف، والياء والألف المقصورة، والتاء المربوطة والهاء.
-- **خصم المنتجات ذات الخيارات** (المكان نفسه). بدل نطاق سعر بلا سعر سابق، يعرض «من» وسعر أرخص خيار، وبجانبه السعر الأصلي لذلك الخيار نفسه مشطوبًا.
+- **خصم المنتجات ذات الخيارات** (المكان نفسه). بدل نطاق سعر بلا السعر قبل الخصم، يعرض «من» وسعر أرخص خيار متوفّر أو مطلوب مسبقًا، وبجانبه سعر ذلك الخيار نفسه قبل الخصم مشطوبًا، وتأخذ شارة الخصم نسبته.
 
 **ثلاثة أنماط:** «الشحن والتوصيل والمساعدة»، و«بيانات المنشأة في التذييل»، و«بيانات المنشأة والوضع الداكن».
 
 ## ما لا تفعله
 
-- **لا تضع أرقامًا من عندها.** لا عدّاد تنازلي، ولا «بقي 3 قطع»، ولا حدّ شحن يُكتب في الكتلة. كل رقم يأتي من إعداداتك أو مما كتبته.
-- **لا تتتبّع ولا تتصل بموقع آخر، ولا تضع ملف ارتباط.** اختيار الوضع الداكن في `localStorage` متصفح الزائر. وWooCommerce نفسه يضع ملفات ارتباط للسلة والجلسة ولميزة «إسناد الطلبات».
+- **لا تضيف رقمًا من عندها:** كل رقم تعرضه يأتي من إعدادات WooCommerce أو مما يكتبه صاحب المتجر.
+- **لا تتتبّع ولا تتصل بموقع آخر، ولا تضع ملفات تعريف الارتباط.** اختيار الوضع الداكن في `localStorage` متصفح الزائر. وWooCommerce نفسه يضع ملفات تعريف الارتباط للسلة والجلسة ولميزة «إسناد الطلبات».
 - **لا تحمل ملفًا من ملفات رمز الريال.** الجهاز الذي لا تعرف خطوطه المحرف يعرض مربعًا. وفي السلة وإتمام الطلب لا ينطق قارئ الشاشة «ريال» إلا إن عرف المحرف.
 - **بحثها لا يشمل Store API**، ولا يبني فهرسًا: كل بحث يمرّ على كل المنتجات والمقالات والصفحات، فإن كان في متجرك منتجات كثيرة فجرّبه على نسخة من بيانات متجرك قبل تفعيله.
-- **لا تغطي بعد:** وعد التوصيل بحسب المنطقة، وتاريخ نهاية العرض، ورقم ترخيص التخفيضات، والعنوان الوطني، و«أبلغني عند التوفر».
+- **خارج نطاقها:** وعد التوصيل بحسب المنطقة، وتاريخ نهاية العرض، ورقم ترخيص التخفيضات، والعنوان الوطني، و«أبلغني عند التوفر».
 - **لا صفحة إعدادات ولا إشعارات.**
 
 ## المتطلبات والتثبيت
@@ -60,7 +60,7 @@
 | القالب | قالب كتلي |
 
 1. نزّل الحزمة من صفحة الإصدارات في هذا المستودع، أو ابنِها كما في «التغليف» أدناه.
-2. في لوحة ووردبريس: الإضافات ← «إضافة إضافة» ← «رفع إضافة»، ثم فعّلها.
+2. في لوحة ووردبريس: إضافات ← «إضافة إضافة» ← «رفع إضافة»، ثم فعّلها.
 3. في محرر الموقع أدرج الكتل حيث تريد. وأماكنها المقترحة في قسم Installation من `readme.txt`.
 
 ## للمطوّرين
@@ -181,10 +181,10 @@ The companion of the [Khazaf Store](https://bysltan.com/themes/khazaf?lang=en) t
 
 | Block | What it does |
 |---|---|
-| Free Shipping Progress | Reads the threshold from the “Free shipping” method of the shipping zone that matches the shopper's address, and updates when the cart changes. What is left is rounded up, so it never says “Add 0.00” |
-| Delivery Promise | A line you write about delivery times or pickup. Hidden on the page of a product that is out of stock or on backorder, where the time would not hold |
+| Free Shipping Progress | Reads the threshold from the “Free shipping” method of the shipping zone that matches the shopper's address, and updates when the cart changes. When WooCommerce gives free shipping through a coupon, it says the order qualifies. What is left is rounded up, so it never says “Add 0.00” |
+| Delivery Promise | A line you write about delivery times or pickup. Hidden by default on the page of a product that is out of stock or on backorder; a product with options counts as such only when none of its options is in stock |
 | WhatsApp Button | A link to a chat on wa.me. Reads the number the way people type it: Arabic digits, the local form (05…), a zero left in after the country code. Nothing from WhatsApp loads on your site |
-| Business Details | Your commercial registration and VAT numbers, and a verification link if you type one |
+| Business Details | Your commercial registration and VAT numbers, and a verification link if you type one. Nothing shows before you type a number |
 | Sticky Add to Cart | On phones, keeps the price and the button at the bottom of the screen, through the page's own form, and shows the price of the option the shopper selected |
 | Dark Mode Toggle | Switches the site to your theme's dark style variation, and keeps the choice in the visitor's browser only |
 
@@ -192,17 +192,17 @@ The companion of the [Khazaf Store](https://bysltan.com/themes/khazaf?lang=en) t
 
 - **The new Saudi riyal symbol** (WooCommerce → Settings → General). Prints the character U+20C1 in the visitor's own font, to the left of the number with a space, on the storefront only. The dashboard, emails and the REST API (wc/v3) keep the WooCommerce symbol.
 - **Arabic search** (WooCommerce → Settings → Products). A shopper who types «دلة» finds «دلّة»: it ignores diacritics and the tatweel, and treats the alef forms as one, yeh and alef maqsura as one, teh marbuta and heh as one.
-- **Discounts on products with options** (same place). Instead of a price range with no earlier price, the product shows “From” and its cheapest option's price, with that same option's regular price struck through.
+- **Discounts on products with options** (same place). Instead of a price range with no regular price, the product shows “From” and the price of its cheapest option in stock or on backorder, with that same option's regular price struck through, and the sale badge takes that option's discount.
 
 **Three patterns:** “Shipping, delivery and help”, “Business details in the footer”, and “Business details and dark mode”.
 
 ## What it does not do
 
-- **It invents no numbers.** No countdown, no “3 left”, no threshold typed into a block. Every number comes from your settings or from what you wrote.
+- **It adds no number of its own:** every number it shows comes from WooCommerce's settings or from what the store owner writes.
 - **It does not track, contact another site, or set a cookie.** The dark mode choice lives in the visitor's `localStorage`. WooCommerce itself sets cookies for the cart, the session and its Order Attribution feature.
 - **It bundles no file of the riyal symbol.** A device whose fonts lack the character shows a box. In the cart and checkout, a screen reader says “Riyal” only if it already knows the character.
 - **Its search does not cover the Store API**, and builds no index: every search goes through every product, post and page, so with a large catalog, try it on a copy of your store's data before turning it on.
-- **Not covered yet:** a delivery promise per zone, the end date of a sale, the sale license number, the national address, and “notify me when available”.
+- **Outside its scope:** a delivery promise per zone, the end date of a sale, the sale license number, the national address, and “notify me when available”.
 - **No settings page and no notices.**
 
 ## Requirements and installation
@@ -215,7 +215,7 @@ The companion of the [Khazaf Store](https://bysltan.com/themes/khazaf?lang=en) t
 | Theme | A block theme |
 
 1. Download the package from this repository's releases, or build it as described under Packaging.
-2. In WordPress: Plugins > Add Plugin > Upload Plugin, then activate it.
+2. In WordPress: Plugins → Add Plugin → Upload Plugin, then activate it.
 3. In the Site Editor, insert the blocks where you want them. Suggested places are in the Installation section of `readme.txt`.
 
 ## For developers
