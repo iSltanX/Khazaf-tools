@@ -29,7 +29,7 @@
 | شريط الشحن المجاني | يقرأ الحدّ من طريقة «شحن مجاني» في منطقة الشحن التي تطابق عنوان المشتري، ويتحدّث حين تتغيّر السلة. والمتبقي يُقرَّب إلى أعلى، فلا يظهر «أضف 0.00» |
 | وعد التوصيل | سطر تكتبه أنت عن مدة التوصيل أو الاستلام. يُخفى في صفحة المنتج النافد أو المطلوب مسبقًا، لأن المدة لا تصدق فيه |
 | زر واتساب | رابط إلى محادثة على wa.me. يقرأ الرقم كما يكتبه الناس: بأرقام عربية، وبالصيغة المحلية (05…)، وبصفر بعد رمز الدولة. لا يُحمَّل من واتساب شيء في موقعك |
-| سطر الثقة | رقم السجل التجاري والرقم الضريبي، ورابط التحقق إن كتبته |
+| بيانات المنشأة | رقم السجل التجاري والرقم الضريبي، ورابط التحقق إن كتبته |
 | شريط الإضافة إلى السلة الثابت | في الجوال يُبقي السعر والزر أسفل الشاشة، بنموذج الصفحة نفسه، ويعرض سعر الخيار الذي اختاره المشتري |
 | زر الوضع الداكن | ينقل الموقع إلى نسخة الأسلوب الداكنة في قالبك، ويحفظ الاختيار في متصفح الزائر وحده |
 
@@ -39,7 +39,7 @@
 - **البحث العربي** (WooCommerce ← الإعدادات ← المنتجات). من يكتب «دلة» يجد «دلّة»: يتجاهل التشكيل والتطويل، ويوحّد صور الألف، والياء والألف المقصورة، والتاء المربوطة والهاء.
 - **خصم المنتجات ذات الخيارات** (المكان نفسه). بدل نطاق سعر بلا سعر سابق، يعرض «من» وسعر أرخص خيار، وبجانبه السعر الأصلي لذلك الخيار نفسه مشطوبًا.
 
-**ثلاثة أنماط:** «الشحن والتوصيل والمساعدة»، و«بيانات المنشأة»، و«بيانات المنشأة والوضع الداكن».
+**ثلاثة أنماط:** «الشحن والتوصيل والمساعدة»، و«بيانات المنشأة في التذييل»، و«بيانات المنشأة والوضع الداكن».
 
 ## ما لا تفعله
 
@@ -184,7 +184,7 @@ The companion of the [Khazaf Store](https://bysltan.com/themes/khazaf?lang=en) t
 | Free Shipping Progress | Reads the threshold from the “Free shipping” method of the shipping zone that matches the shopper's address, and updates when the cart changes. What is left is rounded up, so it never says “Add 0.00” |
 | Delivery Promise | A line you write about delivery times or pickup. Hidden on the page of a product that is out of stock or on backorder, where the time would not hold |
 | WhatsApp Button | A link to a chat on wa.me. Reads the number the way people type it: Arabic digits, the local form (05…), a zero left in after the country code. Nothing from WhatsApp loads on your site |
-| Business Trust Line | Your commercial registration and VAT numbers, and a verification link if you type one |
+| Business Details | Your commercial registration and VAT numbers, and a verification link if you type one |
 | Sticky Add to Cart | On phones, keeps the price and the button at the bottom of the screen, through the page's own form, and shows the price of the option the shopper selected |
 | Dark Mode Toggle | Switches the site to your theme's dark style variation, and keeps the choice in the visitor's browser only |
 
@@ -194,7 +194,7 @@ The companion of the [Khazaf Store](https://bysltan.com/themes/khazaf?lang=en) t
 - **Arabic search** (WooCommerce → Settings → Products). A shopper who types «دلة» finds «دلّة»: it ignores diacritics and the tatweel, and treats the alef forms as one, yeh and alef maqsura as one, teh marbuta and heh as one.
 - **Discounts on products with options** (same place). Instead of a price range with no earlier price, the product shows “From” and its cheapest option's price, with that same option's regular price struck through.
 
-**Three patterns:** “Shipping, delivery and help”, “Business details”, and “Business details and dark mode”.
+**Three patterns:** “Shipping, delivery and help”, “Business details in the footer”, and “Business details and dark mode”.
 
 ## What it does not do
 

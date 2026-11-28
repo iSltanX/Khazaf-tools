@@ -1,5 +1,5 @@
 /**
- * Business Trust Line — editor.
+ * Business Details — editor.
  */
 ( function ( blocks, element, blockEditor, components, i18n ) {
 	'use strict';
@@ -86,7 +86,7 @@
 					inspector,
 					el(
 						components.Placeholder,
-						{ icon: 'shield', label: __( 'Business Trust Line', 'khazaf-tools' ) },
+						{ icon: 'shield', label: __( 'Business Details', 'khazaf-tools' ) },
 						__( 'Add your commercial registration and VAT numbers in the block settings.', 'khazaf-tools' )
 					)
 				);

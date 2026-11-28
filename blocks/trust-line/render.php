@@ -1,6 +1,6 @@
 <?php
 /**
- * Business Trust Line — server render.
+ * Business Details — server render.
  *
  * Nothing shows until the store owner writes a registration or VAT number: a
  * verification link alone would send shoppers to check nothing. The link

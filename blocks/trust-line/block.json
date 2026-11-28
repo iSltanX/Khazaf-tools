@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "khazaf-tools/trust-line",
 	"version": "1.0.0",
-	"title": "Business Trust Line",
+	"title": "Business Details",
 	"category": "widgets",
 	"icon": "shield",
 	"description": "Your commercial registration and VAT numbers on one line, with an optional link where shoppers can check them.",

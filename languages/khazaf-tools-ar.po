@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Khazaf Tools 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/khazaf-tools\n"
-"POT-Creation-Date: 2026-11-28T11:55:34+00:00\n"
+"POT-Creation-Date: 2026-11-28T11:56:24+00:00\n"
 "PO-Revision-Date: 2026-11-26 06:52+0000\n"
 "Last-Translator: Sultan\n"
 "Language-Team: Arabic\n"
@@ -114,9 +114,8 @@ msgid "Free-shipping progress, your delivery promise and a WhatsApp button, stac
 msgstr "شريط الشحن المجاني، ووعد التوصيل، وزر واتساب، بعضها فوق بعض. يوضع تحت زر الإضافة إلى السلة، أو في صفحة السلة."
 
 #: includes/patterns.php:50 includes/patterns.php:54
-#: blocks/trust-line/index.js:51
-msgid "Business details"
-msgstr "بيانات المنشأة"
+msgid "Business details in the footer"
+msgstr "بيانات المنشأة في التذييل"
 
 #: includes/patterns.php:51
 msgid "Your commercial registration and VAT numbers on one quiet line, with an optional link to the page where shoppers can check them. Fits at the bottom of the footer and of the checkout footer. It shows nothing until you add a number."
@@ -313,6 +312,10 @@ msgstr "شريط الإضافة إلى السلة الثابت"
 msgid "On product pages, phones show the price and an Add to cart button at the bottom of the screen while the main button is scrolled out of view. It does not appear for grouped or external products, nor for products that are out of stock."
 msgstr "في صفحات المنتجات، يعرض الجوال السعر وزر الإضافة إلى السلة أسفل الشاشة ما دام الزر الأصلي خارجها. ولا يظهر للمنتج المجمّع ولا الخارجي، ولا للمنتج النافد."
 
+#: blocks/trust-line/index.js:51
+msgid "Business details"
+msgstr "بيانات المنشأة"
+
 #: blocks/trust-line/index.js:52
 msgid "Commercial registration number"
 msgstr "رقم السجل التجاري"
@@ -359,8 +362,8 @@ msgid "Screen reader users hear that the link opens a new tab."
 msgstr "ينطق قارئ الشاشة أن الرابط يُفتح في علامة تبويب جديدة."
 
 #: blocks/trust-line/index.js:89
-msgid "Business Trust Line"
-msgstr "سطر الثقة"
+msgid "Business Details"
+msgstr "بيانات المنشأة"
 
 #: blocks/trust-line/index.js:90
 msgid "Add your commercial registration and VAT numbers in the block settings."
@@ -534,8 +537,8 @@ msgstr "منتج"
 
 #: blocks/trust-line/block.json
 msgctxt "block title"
-msgid "Business Trust Line"
-msgstr "سطر الثقة"
+msgid "Business Details"
+msgstr "بيانات المنشأة"
 
 #: blocks/trust-line/block.json
 msgctxt "block description"

@@ -21,11 +21,11 @@ It is the companion plugin of the Khazaf Store theme, and works with any block t
 * **Free Shipping Progress.** Shows how much more the cart needs for free shipping. The amount comes from the “Free shipping” method of your WooCommerce shipping zones (the zone that matches the shopper's address), so it is never out of date. The bar updates when the cart changes, in the mini-cart, the cart and the checkout. What is left is rounded up to the smallest amount your store charges, never down.
 * **Delivery Promise.** A line you write about delivery times or pickup, with an optional icon. It shows only what you type. On the page of a product that is out of stock or on backorder it stays hidden, because the time you wrote would not hold there; you can turn that off in the block.
 * **WhatsApp Button.** A plain link to a chat with your number on wa.me, with an optional prefilled message of up to 500 characters. The number is read the way people type it: with Arabic or Persian digits, with spaces and dashes, in the local form, or with the zero left in after the country code. Nothing from WhatsApp loads on your site. If you make it open a new tab, shoppers are told.
-* **Business Trust Line.** Your commercial registration and VAT numbers, with an optional link to a public page where shoppers can check them. The block links nowhere until you type an address.
+* **Business Details.** Your commercial registration and VAT numbers, with an optional link to a public page where shoppers can check them. The block links nowhere until you type an address.
 * **Sticky Add to Cart.** On phones, keeps the price and the Add to cart button at the bottom of the screen while the main button is out of view. It uses the page's own add-to-cart form, so quantities, options and notices work as usual, and it shows the price of the option the shopper selected. It does not appear for grouped or external products, nor for products that are out of stock.
 * **Dark Mode Toggle.** Switches the site to the dark style variation of the active theme, and can follow the visitor's device setting until they choose.
 
-Three patterns combine the blocks: “Shipping, delivery and help”, “Business details”, and “Business details and dark mode”.
+Three patterns combine the blocks: “Shipping, delivery and help”, “Business details in the footer”, and “Business details and dark mode”.
 
 **Three options**
 
@@ -65,7 +65,7 @@ Khazaf Tools does not track visitors, does not collect personal data and makes n
 The plugin itself connects to no external service. Two blocks print links to other sites, which the visitor's browser opens only when the visitor follows them:
 
 * WhatsApp Button links to wa.me, a service of WhatsApp LLC, with the store's number and the optional prefilled message the store owner wrote. Nothing is sent before the visitor clicks. WhatsApp terms: https://www.whatsapp.com/legal/terms-of-service, privacy policy: https://www.whatsapp.com/legal/privacy-policy
-* Business Trust Line links to the verification page address the store owner enters, if any. In the editor, the block mentions the address of the Saudi Ministry of Commerce's inquiry page as a hint; the plugin never opens it.
+* Business Details links to the verification page address the store owner enters, if any. In the editor, the block mentions the address of the Saudi Ministry of Commerce's inquiry page as a hint; the plugin never opens it.
 
 Designed and developed by Sultan (https://bysltan.com/themes).
 
@@ -78,7 +78,7 @@ Designed and developed by Sultan (https://bysltan.com/themes).
    * Free Shipping Progress: at the top of the Mini-Cart footer (in the Mini-Cart template part), under the Add to cart button in the single product template, or below the cart.
    * Sticky Add to Cart: once, anywhere in the single product template.
    * Dark Mode Toggle: in the header or footer template part, so it is on every page.
-   * Business Trust Line: at the bottom of the footer and of the checkout footer.
+   * Business Details: at the bottom of the footer and of the checkout footer.
 5. To use the new riyal symbol, go to WooCommerce → Settings → General and check “Saudi riyal symbol”. The two product options are at the end of WooCommerce → Settings → Products.
 
 == Frequently Asked Questions ==
@@ -134,7 +134,7 @@ The WhatsApp Button links to wa.me, the click-to-chat service of WhatsApp LLC, s
 
 **Saudi Ministry of Commerce (mc.gov.sa)**
 
-In the editor, the Business Trust Line block shows the address of the Ministry of Commerce's public commercial registration inquiry (https://mc.gov.sa/ar/eservices/Pages/Commercial-data.aspx) as a hint, for store owners who want to add a verification link. The editor only displays the address: nothing is sent to the Ministry. If the store owner adds a verification link, the storefront shows it as a plain link, followed only when a visitor clicks it.
+In the editor, the Business Details block shows the address of the Ministry of Commerce's public commercial registration inquiry (https://mc.gov.sa/ar/eservices/Pages/Commercial-data.aspx) as a hint, for store owners who want to add a verification link. The editor only displays the address: nothing is sent to the Ministry. If the store owner adds a verification link, the storefront shows it as a plain link, followed only when a visitor clicks it.
 
 * Terms and conditions: https://mc.gov.sa/en/About/Pages/Terms-Conditions.aspx
 * Privacy and personal data protection: https://mc.gov.sa/en/About/Pages/Privacyandconfidentialityof-theinformation.aspx
@@ -144,7 +144,7 @@ In the editor, the Business Trust Line block shows the address of the Ministry o
 1. Free Shipping Progress: how much more the cart needs for free shipping, from your shipping settings.
 2. Delivery Promise: your own line about delivery times or pickup, with an optional icon.
 3. WhatsApp Button: a plain link to a chat with your store on wa.me.
-4. Business Trust Line: your commercial registration and VAT numbers, with an optional verification link.
+4. Business Details: your commercial registration and VAT numbers, with an optional verification link.
 5. Sticky Add to Cart: the price and the Add to cart button kept at the bottom of the screen on phones.
 6. Dark Mode Toggle: switches the site to the dark style variation of your theme.
 
