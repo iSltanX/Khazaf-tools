@@ -9,7 +9,8 @@
  * Where. The symbol replaces WooCommerce's on the storefront and in the
  * Store API, which the cart, checkout and mini-cart blocks read. Everything
  * else keeps the WooCommerce symbol: the dashboard, the emails WooCommerce
- * builds, the REST API (wc/v3 and the rest), scheduled tasks and WP-CLI.
+ * builds, the REST API (wc/v3 and the rest), scheduled tasks (WP-Cron and
+ * Action Scheduler's queue) and WP-CLI.
  *
  * Position. The Saudi Central Bank's guideline puts the symbol to the left
  * of the number, with a space between them, in Arabic and in English. So the
@@ -98,6 +99,18 @@ function khazaf_tools_riyal_note_rest_route( $result, $server, $request ) {
 add_filter( 'rest_pre_dispatch', 'khazaf_tools_riyal_note_rest_route', 10, 3 );
 
 /**
+ * Whether WordPress or WooCommerce is running background work: WP-Cron, or
+ * the queue of Action Scheduler, which WooCommerce also runs from a request
+ * to admin-ajax.php that has no referrer and would otherwise pass for a
+ * storefront call.
+ *
+ * @return bool
+ */
+function khazaf_tools_riyal_background_task() {
+	return wp_doing_cron() || doing_action( 'action_scheduler_run_queue' );
+}
+
+/**
  * Whether this request is one where the new symbol belongs: a storefront
  * page, a storefront AJAX call, or a call made from the storefront to the
  * Store API or to this plugin's own REST route.
@@ -108,7 +121,7 @@ add_filter( 'rest_pre_dispatch', 'khazaf_tools_riyal_note_rest_route', 10, 3 );
  * @return bool
  */
 function khazaf_tools_riyal_on_storefront() {
-	if ( khazaf_tools_riyal_email_depth() || wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+	if ( khazaf_tools_riyal_email_depth() || khazaf_tools_riyal_background_task() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 		return false;
 	}
 

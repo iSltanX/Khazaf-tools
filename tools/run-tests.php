@@ -468,6 +468,17 @@ try {
 	apply_filters( 'woocommerce_allow_restoring_email_locale', true );
 	$check( 'an email that ended is forgotten', 0 === khazaf_tools_riyal_email_depth() );
 
+	// Action Scheduler runs WooCommerce's background work, from WP-Cron or from
+	// a request to admin-ajax.php with no referrer. WP-CLI cannot be left out
+	// of the decision, so the test reads the background check itself, inside
+	// the queue's hook without running the queue.
+	$has_check = function_exists( 'khazaf_tools_riyal_background_task' );
+	$check( 'outside the queue, no background work is noticed', $has_check && ! khazaf_tools_riyal_background_task(), $has_check ? 'noticed' : 'no background check' );
+	$GLOBALS['wp_current_filter'][] = 'action_scheduler_run_queue';
+	$in_queue                       = $has_check && khazaf_tools_riyal_background_task();
+	array_pop( $GLOBALS['wp_current_filter'] );
+	$check( 'inside Action Scheduler\'s queue, the WooCommerce symbol stays', $in_queue, $has_check ? 'not noticed' : 'no background check' );
+
 	$options['riyal_symbol'] = 'no';
 
 	/*
