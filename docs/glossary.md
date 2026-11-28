@@ -111,6 +111,24 @@
 | Arabic-Indic digits | **الأرقام الهندية** (٠–٩) | لا «أرقام عربية»: تُفهم 0–9 عند كثيرين |
 | Out of stock | **نافد** | |
 
+## إعدادات WooCommerce كما تكتبها واجهته العربية
+
+أكثر ما يُذكر منها في وثائق المنتجين، منسوخًا من `woocommerce-ar.po` (WooCommerce 11.3). وتُنقل كما هي بين «» حين يُرشَد التاجر إليها، ولو خالفت صوت المشروع («الكوبون» مثلًا). وما ليس هنا يُنسخ من `wp-content/languages/plugins/woocommerce-ar.po` في أي موقع ووردبريس لغته العربية (ولووردبريس نفسه `wp-content/languages/admin-ar.po` و`ar.po`)، أو من translate.wordpress.org.
+
+| الإعداد بالإنجليزية | في الواجهة العربية |
+|---|---|
+| Shipping zones | «مناطق الشحن» |
+| Locations not covered by your other zones | «المناطق التي لا تغطيها المناطق الأخرى الخاصة بك» |
+| Free shipping، Flat rate (طريقتا شحن) | «شحن مجاني»، «سعر ثابت» |
+| Free shipping requires | «يتطلب الشحن المجاني» |
+| A valid free shipping coupon | «قسيمة صالحة للشحن المجاني» |
+| A minimum order amount | «القيمة الأدنى للطلب» |
+| A minimum order amount OR a coupon | «حد أدنى للطلب (أو) قسيمة» |
+| A minimum order amount AND a coupon | «حد أدنى للطلب (بالإضافة إلى) قسيمة» |
+| Minimum order amount (الحقل) | «القيمة الأدنى للطلب» |
+| Apply minimum order rule before coupon discount | «تطبيق الحد الأدنى لقاعدة الطلب قبل خصم الكوبون» |
+| Default customer location | «الموقع الافتراضي للزبون» |
+
 ## الأشخاص
 
 | المفهوم | اللفظ |
