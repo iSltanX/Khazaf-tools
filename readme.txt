@@ -20,10 +20,10 @@ It is the companion plugin of the Khazaf Store theme. Built for block themes, an
 
 * **Free Shipping Progress.** Shows how much more the cart needs for free shipping. The amount comes from the “Free shipping” method of the WooCommerce shipping zone that matches the shopper's address. When the zone has more than one, the bar follows the one the shopper reaches with the smallest amount added, counting the cart as each method does: before or after coupon discounts. When WooCommerce already gives the cart free shipping another way, such as with a free-shipping coupon, the bar says the order qualifies. The bar updates when the cart changes, in the mini-cart, the cart and the checkout. What is left is rounded up to the smallest amount your store charges, never down.
 * **Delivery Promise.** A line you write about delivery times or pickup, with an optional icon. It shows only what you type. By default it stays hidden on the page of a product that is out of stock or on backorder, going by the product's stock status: a product with options counts as such only when none of its options is in stock. You can turn that off in the block.
-* **WhatsApp Button.** A plain link to a chat with your number on wa.me, with an optional one-line prefilled message of up to 500 characters. The number can be typed with Arabic-Indic or Persian digits, with spaces and dashes, in the local form of your store's country starting with 0, or with the zero left in after the country code. Nothing from WhatsApp loads on your site. If you make it open a new tab, shoppers are told.
+* **WhatsApp Button.** A plain link to a chat with your number on wa.me, with an optional prefilled message of up to 500 characters, line breaks included. The number can be typed with Arabic-Indic or Persian digits, with spaces and dashes, in the local form of your store's country starting with 0, without that 0, or with the zero left in after the country code. A number of seven to ten digits with no country code is read as one of your store's country, and the editor shows the number the button opens. Nothing from WhatsApp loads on your site. If you make it open a new tab, shoppers are told.
 * **Business Details.** Your commercial registration and VAT numbers, with an optional link to a public page where shoppers can check them. Nothing shows until you type a number, and there is no link until you type an address.
-* **Sticky Add to Cart.** On phones, keeps the price and the Add to cart button at the bottom of the screen while the main button is out of view. It works through the page's own add-to-cart form, so quantities and notices work as usual, and it shows the price as the page shows it. For a product with options, its button takes the shopper to the options on the page instead of adding to the cart. It does not appear for grouped or external products, nor for products that are out of stock.
-* **Dark Mode Toggle.** Switches the site to the dark style variation of the active theme, and can follow the visitor's device setting until they choose.
+* **Sticky Add to Cart.** On phones, keeps the price and the Add to cart button at the bottom of the screen while the main button is out of view. It works through the page's own add-to-cart form, so quantities and notices work as usual, and it shows the price as the page shows it. For a product with options, its button takes the shopper to the options on the page until those chosen make an option that can be bought; then it reads Add to cart and adds that option. It does not appear for grouped or external products, nor for products that are out of stock.
+* **Dark Mode Toggle.** Switches the site to the dark style variation of the active theme, and can follow the visitor's device setting until they choose. With the toggle in a template part such as the header, the choice holds on every page, including pages without the toggle.
 
 Three patterns combine the blocks: “Shipping, delivery and help”, “Business details in the footer”, and “Business details and dark mode”.
 
@@ -70,7 +70,7 @@ Designed and developed by Sultan (https://bysltan.com/themes).
 4. In the Site Editor, add the blocks where you want them. Places that work well:
    * Free Shipping Progress: at the top of the Mini-Cart footer (in the Mini-Cart template part), under the Add to cart button in the single product template, or below the cart.
    * Sticky Add to Cart: once, anywhere in the single product template.
-   * Dark Mode Toggle: in the header or footer template part, and in the checkout header or footer if your theme has its own, as Khazaf Store does. The dark scheme applies only on pages that show the toggle.
+   * Dark Mode Toggle: in the header or footer template part. The visitor's choice then holds on every page, including a checkout with a header of its own, as in Khazaf Store.
    * Business Details: at the bottom of the footer and of the checkout footer.
 5. To use the new riyal symbol, go to WooCommerce → Settings → General and check “Saudi riyal symbol”. The two product options are at the end of WooCommerce → Settings → Products.
 
@@ -94,7 +94,7 @@ Yes. A page that shows a cart's amounts tells caches not to store it, as WooComm
 
 The toggle switches to a style variation of your theme with a dark background. It shows nothing when the theme has none, or when the site already uses a dark style. You can pick another dark variation in the block settings, which list only the dark ones.
 
-The dark scheme applies on pages that show the toggle, so place it in the header or footer to keep the visitor's choice on every page.
+In a block theme, with the toggle in a template or a template part such as the header, the visitor's choice holds on every page of the site, including pages that do not show the toggle. A toggle placed only in the content of a page or post applies on the pages that show it.
 
 = Why doesn't the riyal symbol show on some devices? =
 
@@ -159,8 +159,12 @@ Released 28 November 2026.
 * The trust line is now called Business Details, and shows nothing until a registration or VAT number is written. Its pattern is now “Business details in the footer”.
 * Arabic search looks only in the columns a search asks for, such as titles alone.
 * WhatsApp Button keeps the zero after the country code of Italy, San Marino and the Vatican.
+* WhatsApp Button keeps the line breaks of the prefilled message. They were lost from the link.
+* WhatsApp Button reads a number typed without its zero and without a country code (5…) as a number of your store's country. It used to open a link to a number in another country. The editor now says when it read a number this way.
+* Sticky Add to Cart adds a product with options once the options chosen on the page make one that can be bought. Until then its button still takes the shopper to the options.
 * The new riyal symbol stays out of Action Scheduler's background tasks, as it does for other scheduled tasks.
 * Dark Mode Toggle switches only to a dark style variation, and the editor lists only those.
+* Dark Mode Toggle: the visitor's choice holds on pages without the toggle, such as a checkout with a header of its own, when the toggle is in a template or template part.
 * Reworded texts in the editor, the settings and this readme.
 
 = 1.0.0 =

@@ -9,9 +9,9 @@
  * What it needs: a development site with WooCommerce and Khazaf Tools active
  * and shipping enabled. Never run it on a live store. It creates, and deletes
  * when it ends: one shipping zone for Antarctica with a flat rate and two free
- * shipping methods, a few products, two coupons and a post. It changes no
- * setting: the plugin's options, and WooCommerce's setting for sold-out items,
- * are switched through filters for the length of the run.
+ * shipping methods, a few products, a few coupons, a post and a template part.
+ * It changes no setting: the plugin's options, and WooCommerce's setting for
+ * sold-out items, are switched through filters for the length of the run.
  *
  * Run it a second time with WooCommerce deactivated and Khazaf Tools still
  * active: it then checks one thing only, that the plugin stays silent and
@@ -684,6 +684,15 @@ try {
 			$check( $label . ': ' . $input, khazaf_tools_whatsapp_number( $input ) === $number, khazaf_tools_whatsapp_number( $input ) );
 		}
 
+		// In 1.0.0 a number typed without its zero and without a country code
+		// (501234567) opened wa.me/501234567, a number in no country.
+		foreach ( array( '501234567', '50 123 4567' ) as $input ) {
+			$reading = khazaf_tools_whatsapp_reading( $input );
+			$check( 'without the zero: ' . $input . ' gives the store country\'s number', $number === $reading['number'] && $reading['code_added'], wp_json_encode( $reading ) );
+		}
+		$reading = khazaf_tools_whatsapp_reading( '+' . $code . ' 50 123 4567' );
+		$check( 'a number with its code is not said to have had one added', $number === $reading['number'] && ! $reading['code_added'], wp_json_encode( $reading ) );
+
 		$arabic  = str_replace( array( '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ), array( '٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩' ), '0501234567' );
 		$persian = str_replace( array( '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ), array( '۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹' ), '+' . $code . '501234567' );
 		$check( 'Arabic digits, local form', khazaf_tools_whatsapp_number( $arabic ) === $number, khazaf_tools_whatsapp_number( $arabic ) );
@@ -691,6 +700,9 @@ try {
 	}
 
 	$check( 'another country is left as typed', '447700900123' === khazaf_tools_whatsapp_number( '+44 7700 900123' ) );
+	if ( '971' !== $code ) {
+		$check( 'another country with its code and no +: left as typed', '971501234567' === khazaf_tools_whatsapp_number( '971 50 123 4567' ), khazaf_tools_whatsapp_number( '971 50 123 4567' ) );
+	}
 
 	// Italian numbers keep their zero after the country code: +39 06 is Rome.
 	$in_italy = static function () {
@@ -704,14 +716,35 @@ try {
 			'06 1234 5678'      => '390612345678',
 			'0039 06 1234 5678' => '390612345678',
 			'+39 347 123 4567'  => '393471234567',
+			'347 123 4567'      => '393471234567',
 		) as $input => $expected
 	) {
 		$check( 'Italy: ' . $input . ' gives ' . $expected, $expected === khazaf_tools_whatsapp_number( $input ), khazaf_tools_whatsapp_number( $input ) );
 	}
 	remove_filter( 'pre_option_woocommerce_default_country', $in_italy );
-	$check( 'too short: no button', '' === khazaf_tools_whatsapp_number( '1234567' ) );
+	$check( 'too short: no button', '' === khazaf_tools_whatsapp_number( '123456' ), khazaf_tools_whatsapp_number( '123456' ) );
 	$check( 'more than 15 digits: no button', '' === khazaf_tools_whatsapp_number( '1234567890123456789012345' ) );
 	$check( 'not a number: no button', '' === khazaf_tools_whatsapp_number( 'call us' ) );
+
+	// The prefilled message. In 1.0.0 its line breaks were lost: esc_url()
+	// removes %0A from a link.
+	$whatsapp_link = static function ( $message ) {
+		$html = do_blocks(
+			'<!-- wp:khazaf-tools/whatsapp-button ' . wp_json_encode(
+				array(
+					'phone'   => '+966 50 123 4567',
+					'message' => $message,
+				)
+			) . ' /-->'
+		);
+
+		return preg_match( '/href="([^"]*)"/', $html, $match ) ? html_entity_decode( $match[1], ENT_QUOTES ) : '';
+	};
+	$link = $whatsapp_link( "مرحبًا\r\nأريد أن أسأل عن طلب" );
+	$check( 'the message keeps its line break', false !== strpos( $link, '%0A' ) && false === strpos( $link, '%0D' ), $link );
+	$check( 'the link carries the message as written', "مرحبًا\nأريد أن أسأل عن طلب" === rawurldecode( (string) substr( $link, (int) strpos( $link, '?text=' ) + 6 ) ), $link );
+	$link = $whatsapp_link( 'A & B "quoted" <b>' );
+	$check( 'quotes, & and < stay inside the message', 0 === strpos( $link, 'https://wa.me/966501234567?text=' ) && 'A & B "quoted"' === rawurldecode( substr( $link, strlen( 'https://wa.me/966501234567?text=' ) ) ), $link );
 
 	/*
 	 * 4. Arabic search.
@@ -1109,6 +1142,72 @@ try {
 	if ( $dark ) {
 		$picked = khazaf_tools_dark_variation( $dark['slug'] );
 		$check( 'a dark variation named in the block is used', $picked && $dark['slug'] === $picked['slug'], $picked ? $picked['slug'] : 'none' );
+	}
+
+	/*
+	 * A page without the toggle, such as a checkout whose header has none,
+	 * keeps the visitor's choice when the site's templates show the toggle.
+	 * In 1.0.0 such a page stayed light. The toggle is put in a template part
+	 * through a pattern, as a store owner might, and taken out again.
+	 */
+	if ( ! $dark || ! wp_is_block_theme() || khazaf_tools_site_is_dark() ) {
+		echo "      (the active theme is not a block theme with a dark style variation: skipped)\n";
+	} elseif ( khazaf_tools_color_scheme_page() ) {
+		echo "      (a toggle was already rendered in this run: skipped)\n";
+	} else {
+		$head = static function () {
+			ob_start();
+			khazaf_tools_color_scheme_head_script();
+			return (string) ob_get_clean();
+		};
+
+		if ( null === khazaf_tools_site_toggle( true ) ) {
+			$check( 'no toggle in the templates: a page gets no dark scheme', '' === $head() );
+		} else {
+			echo "      (the store's templates already show a toggle)\n";
+		}
+
+		register_block_pattern(
+			'khazaf-tools/test-toggle',
+			array(
+				'title'   => 'Khazaf Tools test toggle',
+				'content' => '<!-- wp:khazaf-tools/color-scheme-toggle ' . wp_json_encode(
+					array(
+						'variation'    => $dark['slug'],
+						'followSystem' => false,
+					)
+				) . ' /-->',
+			)
+		);
+		$part_id = wp_insert_post(
+			array(
+				'post_type'    => 'wp_template_part',
+				'post_name'    => 'khazaf-tools-test-part',
+				'post_title'   => 'Khazaf Tools test part',
+				'post_status'  => 'publish',
+				'post_content' => '<!-- wp:group --><div class="wp-block-group"><!-- wp:pattern {"slug":"khazaf-tools/test-toggle"} /--></div><!-- /wp:group -->',
+			)
+		);
+		wp_set_object_terms( $part_id, get_stylesheet(), 'wp_theme' );
+		wp_set_object_terms( $part_id, 'uncategorized', 'wp_template_part_area' );
+		// Saving the part again runs the hook that forgets the toggle found before.
+		set_transient( KHAZAF_TOOLS_SITE_TOGGLE, array( 'theme' => get_stylesheet(), 'toggle' => null ), DAY_IN_SECONDS );
+		wp_update_post( array( 'ID' => $part_id ) );
+		$check( 'saving a template part forgets where the toggle was', false === get_transient( KHAZAF_TOOLS_SITE_TOGGLE ) );
+
+		$found = khazaf_tools_site_toggle( true );
+		$check( 'the toggle is found in a template part, inside a pattern', is_array( $found ) && ( $found['variation'] ?? '' ) === $dark['slug'] && false === ( $found['followSystem'] ?? null ), wp_json_encode( $found ) );
+
+		$script = $head();
+		$check( 'a page without the toggle applies the saved choice before it paints', false !== strpos( $script, 'khazaf-tools-color-scheme-init' ) && false !== strpos( $script, 'localStorage.getItem("khazaf-tools-color-scheme")' ), $script );
+		$check( 'and follows the device setting only as the toggle says', false !== strpos( $script, 's=false&&' ), $script );
+		$styles = wp_styles()->get_data( 'khazaf-tools-dark-scheme-' . sanitize_key( $dark['slug'] ), 'after' );
+		$check( 'and gets the dark scheme of the toggle\'s variation', wp_style_is( 'khazaf-tools-dark-scheme-' . sanitize_key( $dark['slug'] ), 'enqueued' ) && false !== strpos( implode( '', (array) $styles ), ':root[data-khazaf-tools-scheme="dark"]' ) );
+
+		wp_delete_post( $part_id, true );
+		unregister_block_pattern( 'khazaf-tools/test-toggle' );
+		$check( 'deleting the part forgets the toggle', false === get_transient( KHAZAF_TOOLS_SITE_TOGGLE ) );
+		$check( 'with the toggle gone from the templates, no page applies a dark scheme', null !== khazaf_tools_site_toggle( true ) || '' === $head() );
 	}
 
 	/*

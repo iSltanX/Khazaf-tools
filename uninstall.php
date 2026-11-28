@@ -32,6 +32,9 @@ function khazaf_tools_uninstall_site() {
 	foreach ( array( 'riyal_symbol', 'arabic_search', 'variable_discount' ) as $khazaf_tools_key ) {
 		delete_option( 'khazaf_tools_settings[' . $khazaf_tools_key . ']' );
 	}
+
+	// Where the site's Dark Mode Toggle was found in its templates.
+	delete_transient( 'khazaf_tools_site_toggle' );
 }
 
 if ( is_multisite() ) {

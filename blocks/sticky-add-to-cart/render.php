@@ -8,7 +8,9 @@
  * The bar is printed hidden; view.js reveals it, so without JavaScript
  * nothing changes. Its button is a real link (WooCommerce's own add-to-cart
  * URL and text), and view.js hands the click to the page's main form when
- * there is one, so quantities, options and notices work as usual.
+ * there is one, so quantities, options and notices work as usual. For a
+ * product with options the button carries WooCommerce's two texts, "Select
+ * options" and "Add to cart", and view.js shows the one the form calls for.
  *
  * @package khazaf-tools
  * @author Sultan <https://bysltan.com/themes>
@@ -54,7 +56,7 @@ $khazaf_tools_wrapper = get_block_wrapper_attributes(
 			<span class="wp-block-khazaf-tools-sticky-add-to-cart__name" dir="auto"><?php echo esc_html( $khazaf_tools_product->get_name() ); ?></span>
 			<span class="wp-block-khazaf-tools-sticky-add-to-cart__price" data-khazaf-tools-sticky-price><?php echo wp_kses( $khazaf_tools_product->get_price_html(), khazaf_tools_price_allowed_html() ); ?></span>
 		</div>
-		<a class="wp-block-khazaf-tools-sticky-add-to-cart__button wp-element-button" href="<?php echo esc_url( $khazaf_tools_product->add_to_cart_url() ); ?>" rel="nofollow"><?php echo esc_html( $khazaf_tools_product->add_to_cart_text() ); ?></a>
+		<a class="wp-block-khazaf-tools-sticky-add-to-cart__button wp-element-button" href="<?php echo esc_url( $khazaf_tools_product->add_to_cart_url() ); ?>" rel="nofollow" data-choose-text="<?php echo esc_attr( $khazaf_tools_product->add_to_cart_text() ); ?>" data-add-text="<?php echo esc_attr( $khazaf_tools_product->single_add_to_cart_text() ); ?>"><?php echo esc_html( $khazaf_tools_product->add_to_cart_text() ); ?></a>
 	</div>
 	<p class="khazaf-tools-visually-hidden" role="status" data-khazaf-tools-sticky-status data-added="<?php esc_attr_e( 'Added to your cart.', 'khazaf-tools' ); ?>"></p>
 </div>

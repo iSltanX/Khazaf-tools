@@ -2,11 +2,13 @@
  * Sticky Add to Cart — shows the bar while the main Add to cart button is
  * out of view, and hands its click to that button.
  *
- * - Simple products: the click goes to the main form's submit button, so the
- *   chosen quantity, WooCommerce's notices and the mini-cart all behave as if
- *   the shopper pressed it. A status message confirms the addition.
- * - Products with options: the page scrolls to the form and focuses its first
- *   field, because options must be chosen there.
+ * - The click goes to the main form's submit button, so the chosen quantity
+ *   and options, WooCommerce's notices and the mini-cart all behave as if the
+ *   shopper pressed it. A status message confirms the addition.
+ * - Products with options: until the options on the page make a variation
+ *   that can be bought, the button says so and takes the shopper to the form,
+ *   focusing its first field. Once they do, the button reads as WooCommerce's
+ *   own Add to cart button and adds that variation.
  * - With no main form on the page, the link keeps its own URL.
  * - The price follows the page: when the shopper picks options and
  *   WooCommerce shows that variation's price, the bar shows the same one.
@@ -105,6 +107,26 @@
 		return form.querySelector( 'button[type="submit"], input[type="submit"], .single_add_to_cart_button' );
 	}
 
+	/**
+	 * Whether the main form would add the product now. WooCommerce marks its
+	 * button while the options do not make a variation that can be bought: the
+	 * disabled class (classic form and Add to Cart with Options block), the
+	 * is-invalid class on the block's form, and an empty variation_id.
+	 */
+	function formReady( form ) {
+		var submit = submitButton( form );
+		var variation = form.querySelector( 'input[name="variation_id"]' );
+
+		return !! submit &&
+			! submit.disabled &&
+			! submit.hidden &&
+			'true' !== submit.getAttribute( 'aria-disabled' ) &&
+			! submit.classList.contains( 'disabled' ) &&
+			! form.classList.contains( 'is-invalid' ) &&
+			( ! variation || ( !! variation.value && '0' !== variation.value ) ) &&
+			form.checkValidity();
+	}
+
 	function setup( bar ) {
 		var form = findForm();
 		var target = form ? submitButton( form ) || form : null;
@@ -184,13 +206,41 @@
 			return;
 		}
 
+		// A product with options: the button's text follows the form, from
+		// WooCommerce's "Select options" to its "Add to cart" and back.
+		if ( 'choose' === bar.getAttribute( 'data-khazaf-tools-sticky' ) && window.MutationObserver ) {
+			var chooseText = button.getAttribute( 'data-choose-text' ) || button.textContent;
+			var addText = button.getAttribute( 'data-add-text' ) || chooseText;
+			var pending = false;
+
+			var label = function () {
+				pending = false;
+				var text = formReady( form ) ? addText : chooseText;
+				if ( button.textContent !== text ) {
+					button.textContent = text;
+					root.style.setProperty( '--khazaf-tools-sticky-height', bar.offsetHeight + 'px' );
+				}
+			};
+
+			var later = function () {
+				if ( ! pending ) {
+					pending = true;
+					( window.requestAnimationFrame || window.setTimeout )( label );
+				}
+			};
+
+			new window.MutationObserver( later ).observe( form, { attributes: true, attributeFilter: [ 'class', 'disabled', 'hidden', 'aria-disabled', 'value' ], subtree: true } );
+			form.addEventListener( 'change', later );
+			form.addEventListener( 'click', later );
+			label();
+		}
+
 		button.addEventListener( 'click', function ( event ) {
 			var submit = submitButton( form );
-			var ready = submit && ! submit.disabled && 'true' !== submit.getAttribute( 'aria-disabled' );
 
 			event.preventDefault();
 
-			if ( 'add' === bar.getAttribute( 'data-khazaf-tools-sticky' ) && ready && form.checkValidity() ) {
+			if ( formReady( form ) ) {
 				waitingForCart = true;
 				submit.click();
 				return;

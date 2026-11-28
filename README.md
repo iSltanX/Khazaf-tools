@@ -28,10 +28,10 @@
 |---|---|
 | شريط الشحن المجاني | يقرأ الحدّ من طريقة «شحن مجاني» في منطقة الشحن التي تطابق عنوان المشتري، ويتحدّث حين تتغيّر السلة. وإن كان في المنطقة أكثر من طريقة، يتبع ما يبلغه المشتري بأقل مبلغ يضيفه، محسوبًا كما تحسبه كل طريقة: قبل الخصم أو بعده. وحين يمنح WooCommerce الشحن المجاني بقسيمة يقول إن الطلب يستحقه. والمتبقي يُقرَّب إلى أعلى، فلا يظهر «أضف 0.00» |
 | وعد التوصيل | سطر تكتبه أنت عن مدة التوصيل أو الاستلام. يُخفى افتراضيًّا في صفحة المنتج النافد أو المطلوب مسبقًا، والمنتج ذو الخيارات لا يُعدّ كذلك إلا إن لم يبقَ فيه خيار متوفّر |
-| زر واتساب | رابط يفتح للمشتري محادثة مع رقم متجرك على wa.me، ومعها رسالة جاهزة من سطر واحد إن كتبتها. ويقبل الرقم بالأرقام الهندية (٠٥…)، وبالصيغة المحلية لبلد متجرك التي تبدأ بصفر (05…)، وبصفر بعد رمز الدولة. لا يُحمَّل من واتساب شيء في موقعك |
+| زر واتساب | رابط يفتح للمشتري محادثة مع رقم متجرك على wa.me، ومعها رسالة جاهزة إن كتبتها، بأسطرها كما كتبتها. ويقبل الرقم بالأرقام الهندية (٠٥…)، وبالصيغة المحلية لبلد متجرك التي تبدأ بصفر (05…) أو بلا الصفر (5…)، وبصفر بعد رمز الدولة. ويعرض المحرر الرقم الذي يفتحه الزر. لا يُحمَّل من واتساب شيء في موقعك |
 | بيانات المنشأة | رقم السجل التجاري والرقم الضريبي، ورابط التحقق إن كتبته. ولا يظهر شيء قبل أن تكتب رقمًا |
-| شريط الإضافة إلى السلة الثابت | في الجوال يُبقي السعر والزر أسفل الشاشة، ويعمل بنموذج الصفحة نفسه. وفي المنتج ذي الخيارات ينقل زرُّه المشتري إلى الخيارات في الصفحة، ولا يضيف من الشريط |
-| زر الوضع الداكن | ينقل الموقع إلى نسخة الأسلوب الداكنة في قالبك، ويحفظ الاختيار في متصفح الزائر وحده |
+| شريط الإضافة إلى السلة الثابت | في الجوال يُبقي السعر والزر أسفل الشاشة، ويعمل بنموذج الصفحة نفسه. وفي المنتج ذي الخيارات ينقل زرُّه المشتري إلى الخيارات في الصفحة، فإذا اختار منها ما يمكن شراؤه صار زرَّ «إضافة إلى السلة» وأضافه |
+| زر الوضع الداكن | ينقل الموقع إلى نسخة الأسلوب الداكنة في قالبك، ويحفظ الاختيار في متصفح الزائر وحده. وإن كان الزر في جزء من القالب كالترويسة، بقي الاختيار في كل صفحة، ومنها صفحة لا زر فيها |
 
 **ثلاثة خيارات، كلٌّ منها مطفأ حتى تفعّله**
 
@@ -182,10 +182,10 @@ The companion of the [Khazaf Store](https://bysltan.com/themes/khazaf?lang=en) t
 |---|---|
 | Free Shipping Progress | Reads the threshold from the “Free shipping” method of the shipping zone that matches the shopper's address, and updates when the cart changes. When the zone has more than one, it follows the one the shopper reaches with the smallest amount added, counting the cart as each method does: before or after coupon discounts. When WooCommerce gives free shipping through a coupon, it says the order qualifies. What is left is rounded up, so it never says “Add 0.00” |
 | Delivery Promise | A line you write about delivery times or pickup. Hidden by default on the page of a product that is out of stock or on backorder; a product with options counts as such only when none of its options is in stock |
-| WhatsApp Button | A link that opens a chat with your store's number on wa.me for the shopper, with a one-line prefilled message if you write one. The number can be typed with Arabic-Indic digits, in the local form of your store's country starting with 0 (05…), or with a zero left in after the country code. Nothing from WhatsApp loads on your site |
+| WhatsApp Button | A link that opens a chat with your store's number on wa.me for the shopper, with a prefilled message if you write one, its line breaks kept. The number can be typed with Arabic-Indic digits, in the local form of your store's country starting with 0 (05…) or without it (5…), or with a zero left in after the country code. The editor shows the number the button opens. Nothing from WhatsApp loads on your site |
 | Business Details | Your commercial registration and VAT numbers, and a verification link if you type one. Nothing shows before you type a number |
-| Sticky Add to Cart | On phones, keeps the price and the button at the bottom of the screen, and works through the page's own form. For a product with options, its button takes the shopper to the options on the page instead of adding to the cart |
-| Dark Mode Toggle | Switches the site to your theme's dark style variation, and keeps the choice in the visitor's browser only |
+| Sticky Add to Cart | On phones, keeps the price and the button at the bottom of the screen, and works through the page's own form. For a product with options, its button takes the shopper to the options on the page; once those chosen can be bought, it reads Add to cart and adds the product |
+| Dark Mode Toggle | Switches the site to your theme's dark style variation, and keeps the choice in the visitor's browser only. With the toggle in a template part such as the header, the choice holds on every page, including pages without the toggle |
 
 **Three options, each off until you turn it on**
 

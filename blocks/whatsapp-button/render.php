@@ -26,19 +26,14 @@ if ( '' === $khazaf_tools_digits ) {
 	return;
 }
 
-$khazaf_tools_url     = 'https://wa.me/' . $khazaf_tools_digits;
-$khazaf_tools_message = trim( sanitize_textarea_field( (string) ( $attributes['message'] ?? '' ) ) );
-$khazaf_tools_message = function_exists( 'mb_substr' ) ? mb_substr( $khazaf_tools_message, 0, KHAZAF_TOOLS_WHATSAPP_MESSAGE_LENGTH ) : substr( $khazaf_tools_message, 0, KHAZAF_TOOLS_WHATSAPP_MESSAGE_LENGTH );
-if ( '' !== $khazaf_tools_message ) {
-	$khazaf_tools_url .= '?text=' . rawurlencode( $khazaf_tools_message );
-}
+$khazaf_tools_url = khazaf_tools_whatsapp_url( $khazaf_tools_digits, khazaf_tools_whatsapp_message( (string) ( $attributes['message'] ?? '' ) ) );
 
 $khazaf_tools_label   = trim( sanitize_text_field( (string) ( $attributes['label'] ?? '' ) ) );
 $khazaf_tools_label   = '' !== $khazaf_tools_label ? $khazaf_tools_label : __( 'Chat on WhatsApp', 'khazaf-tools' );
 $khazaf_tools_new_tab = ! empty( $attributes['openInNewTab'] );
 ?>
 <div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by get_block_wrapper_attributes(). ?>>
-	<a class="wp-block-khazaf-tools-whatsapp-button__link wp-element-button" href="<?php echo esc_url( $khazaf_tools_url ); ?>"<?php echo $khazaf_tools_new_tab ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
+	<a class="wp-block-khazaf-tools-whatsapp-button__link wp-element-button" href="<?php echo esc_attr( $khazaf_tools_url ); // Not esc_url(): it removes %0A, the line breaks of the message. The URL is a fixed origin, digits and rawurlencode() output. ?>"<?php echo $khazaf_tools_new_tab ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
 		<?php echo khazaf_tools_icon( 'chat' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup with escaped values. ?>
 		<span class="wp-block-khazaf-tools-whatsapp-button__label"><?php echo esc_html( $khazaf_tools_label ); ?><?php echo $khazaf_tools_new_tab ? khazaf_tools_icon( 'external', 'wp-block-khazaf-tools-whatsapp-button__external' ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup with escaped values. ?></span>
 		<?php if ( ! empty( $attributes['showNumber'] ) ) : ?>

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Khazaf Tools 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/khazaf-tools\n"
-"POT-Creation-Date: 2026-11-28T15:32:05+00:00\n"
+"POT-Creation-Date: 2026-11-28T16:48:30+00:00\n"
 "PO-Revision-Date: 2026-11-28 12:00+0000\n"
 "Last-Translator: Sultan\n"
 "Language-Team: Arabic\n"
@@ -50,7 +50,7 @@ msgstr "الوضع الداكن"
 msgid "Progress toward free shipping"
 msgstr "التقدّم نحو الشحن المجاني"
 
-#: blocks/sticky-add-to-cart/render.php:59
+#: blocks/sticky-add-to-cart/render.php:61
 msgid "Added to your cart."
 msgstr "أُضيف المنتج إلى سلتك."
 
@@ -67,11 +67,11 @@ msgstr "الرقم الضريبي"
 msgid "Verify this business"
 msgstr "تحقّق من المنشأة"
 
-#: blocks/trust-line/render.php:60 blocks/whatsapp-button/render.php:48
+#: blocks/trust-line/render.php:60 blocks/whatsapp-button/render.php:43
 msgid "(opens in a new tab)"
 msgstr "(يُفتح في علامة تبويب جديدة)"
 
-#: blocks/whatsapp-button/render.php:37 blocks/whatsapp-button/index.js:163
+#: blocks/whatsapp-button/render.php:32 blocks/whatsapp-button/index.js:179
 msgid "Chat on WhatsApp"
 msgstr "راسلنا في واتساب"
 
@@ -321,8 +321,8 @@ msgid "Sticky Add to Cart"
 msgstr "شريط الإضافة إلى السلة الثابت"
 
 #: blocks/sticky-add-to-cart/index.js:36
-msgid "On product pages, phones show the price and an Add to cart button at the bottom of the screen while the main button is scrolled out of view. For a product with options, the button takes shoppers to the options on the page. It does not appear for grouped or external products, nor for products that are out of stock."
-msgstr "في صفحات المنتجات، يعرض الجوال السعر وزر الإضافة إلى السلة أسفل الشاشة ما دام الزر الأصلي خارجها. وفي المنتج ذي الخيارات ينقل الزرُّ المشتري إلى الخيارات في الصفحة. ولا يظهر للمنتج المجمّع ولا الخارجي، ولا للمنتج النافد."
+msgid "On product pages, phones show the price and an Add to cart button at the bottom of the screen while the main button is scrolled out of view. For a product with options, the button takes shoppers to the options on the page, and adds the product once the options they chose can be bought. It does not appear for grouped or external products, nor for products that are out of stock."
+msgstr "في صفحات المنتجات، يعرض الجوال السعر وزر الإضافة إلى السلة أسفل الشاشة ما دام الزر الأصلي خارجها. وفي المنتج ذي الخيارات ينقل الزرُّ المشتري إلى الخيارات في الصفحة، ويضيف المنتج متى صار ما اختاره منها يمكن شراؤه. ولا يظهر للمنتج المجمّع ولا الخارجي، ولا للمنتج النافد."
 
 #: blocks/trust-line/index.js:51
 msgid "Business details"
@@ -365,7 +365,7 @@ msgstr "نص الرابط"
 msgid "Leave empty for “Verify this business”."
 msgstr "اتركه فارغًا لتظهر عبارة «تحقّق من المنشأة»."
 
-#: blocks/trust-line/index.js:73 blocks/whatsapp-button/index.js:137
+#: blocks/trust-line/index.js:73 blocks/whatsapp-button/index.js:153
 msgid "Open in a new tab"
 msgstr "افتحه في علامة تبويب جديدة"
 
@@ -381,54 +381,59 @@ msgstr "بيانات المنشأة"
 msgid "Add your commercial registration and VAT numbers in the block settings."
 msgstr "أضف رقم السجل التجاري والرقم الضريبي من إعدادات المكوّن."
 
-#: blocks/whatsapp-button/index.js:74
+#: blocks/whatsapp-button/index.js:87
 msgid "Add your WhatsApp number in the block settings. Until then the button does not show on the storefront."
 msgstr "أضف رقم واتساب من إعدادات المكوّن. ولن يظهر الزر في واجهة المتجر قبل ذلك."
 
-#: blocks/whatsapp-button/index.js:77
+#: blocks/whatsapp-button/index.js:90
 msgid "A phone number has at most 15 digits, country code included. Until it is corrected the button does not show on the storefront."
 msgstr "رقم الهاتف لا يزيد على 15 خانة مع رمز الدولة. ولن يظهر الزر في واجهة المتجر حتى يُصحَّح."
 
 #. translators: <code /> is replaced by the store's country code, such as +966.
-#: blocks/whatsapp-button/index.js:81
+#: blocks/whatsapp-button/index.js:94
 msgid "Write the number in international form, starting with the country code (such as <code />), not with 0. Until then the button does not show on the storefront."
 msgstr "اكتب الرقم بالصيغة الدولية مبتدئًا برمز الدولة (مثل <code />) لا بالصفر. ولن يظهر الزر في واجهة المتجر قبل ذلك."
 
-#: blocks/whatsapp-button/index.js:102
+#: blocks/whatsapp-button/index.js:115
 msgid "WhatsApp"
 msgstr "واتساب"
 
-#: blocks/whatsapp-button/index.js:104
+#: blocks/whatsapp-button/index.js:117
 msgid "WhatsApp number"
 msgstr "رقم واتساب"
 
 #. translators: %s: the WhatsApp link the button opens, such as wa.me/966500000000.
-#: blocks/whatsapp-button/index.js:108
+#: blocks/whatsapp-button/index.js:122
+msgid "The number has no country code, so it is read as a number in your store’s country: the button opens %s. For a number in another country, start it with + and that country’s code."
+msgstr "الرقم بلا رمز دولة، فيُقرأ رقمًا من بلد متجرك: الزر يفتح %s. وإن كان الرقم من بلد آخر فابدأه بعلامة + ورمز ذلك البلد."
+
+#. translators: %s: the WhatsApp link the button opens, such as wa.me/966500000000.
+#: blocks/whatsapp-button/index.js:124
 msgid "The button opens %s."
 msgstr "الزر يفتح %s."
 
 #. translators: <number /> is replaced by an example phone number that starts with the store's country code.
-#: blocks/whatsapp-button/index.js:113
+#: blocks/whatsapp-button/index.js:129
 msgid "The full number with the country code, such as <number />."
 msgstr "الرقم كاملًا مع رمز الدولة، مثل <number />."
 
-#: blocks/whatsapp-button/index.js:123
+#: blocks/whatsapp-button/index.js:139
 msgid "Prefilled message (optional)"
 msgstr "رسالة جاهزة (اختيارية)"
 
-#: blocks/whatsapp-button/index.js:124
-msgid "Shoppers can edit it before sending. One line, up to 500 characters."
-msgstr "يستطيع المشتري تعديلها قبل الإرسال. سطر واحد، حتى 500 حرف."
+#: blocks/whatsapp-button/index.js:140
+msgid "Shoppers can edit it before sending. Up to 500 characters, and line breaks are kept."
+msgstr "يستطيع المشتري تعديلها قبل الإرسال. حتى 500 حرف، وتبقى أسطرها كما كتبتها."
 
-#: blocks/whatsapp-button/index.js:131
+#: blocks/whatsapp-button/index.js:147
 msgid "Show the number on the button"
 msgstr "أظهر الرقم على الزر"
 
-#: blocks/whatsapp-button/index.js:138
+#: blocks/whatsapp-button/index.js:154
 msgid "Screen reader users hear that the link opens a new tab, and an icon shows it."
 msgstr "ينطق قارئ الشاشة أن الرابط يُفتح في علامة تبويب جديدة، وتدل على ذلك أيقونة."
 
-#: blocks/whatsapp-button/index.js:164
+#: blocks/whatsapp-button/index.js:180
 msgid "Button text"
 msgstr "نص الزر"
 
@@ -439,8 +444,8 @@ msgstr "زر الوضع الداكن"
 
 #: blocks/color-scheme-toggle/block.json
 msgctxt "block description"
-msgid "A button that switches visitors to your theme’s dark style variation on the pages that show it, so put it in the header or footer. Their choice stays in their own browser."
-msgstr "زر ينقل الزائر إلى نسخة الأسلوب الداكنة في قالبك، في الصفحات التي فيها الزر، فضعه في الترويسة أو التذييل. ويبقى اختياره في متصفحه وحده."
+msgid "A button that switches visitors to your theme’s dark style variation. Put it in the header or footer, and their choice holds on every page. It stays in their own browser."
+msgstr "زر ينقل الزائر إلى نسخة الأسلوب الداكنة في قالبك. ضعه في الترويسة أو التذييل، فيبقى اختياره في كل صفحة. ويُحفظ الاختيار في متصفحه وحده."
 
 #: blocks/color-scheme-toggle/block.json
 msgctxt "block keyword"

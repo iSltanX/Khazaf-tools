@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T15:32:05+00:00\n"
+"POT-Creation-Date: 2026-11-28T16:48:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: khazaf-tools\n"
@@ -50,7 +50,7 @@ msgstr ""
 msgid "Progress toward free shipping"
 msgstr ""
 
-#: blocks/sticky-add-to-cart/render.php:59
+#: blocks/sticky-add-to-cart/render.php:61
 msgid "Added to your cart."
 msgstr ""
 
@@ -71,12 +71,12 @@ msgid "Verify this business"
 msgstr ""
 
 #: blocks/trust-line/render.php:60
-#: blocks/whatsapp-button/render.php:48
+#: blocks/whatsapp-button/render.php:43
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: blocks/whatsapp-button/render.php:37
-#: blocks/whatsapp-button/index.js:163
+#: blocks/whatsapp-button/render.php:32
+#: blocks/whatsapp-button/index.js:179
 msgid "Chat on WhatsApp"
 msgstr ""
 
@@ -334,7 +334,7 @@ msgid "Sticky Add to Cart"
 msgstr ""
 
 #: blocks/sticky-add-to-cart/index.js:36
-msgid "On product pages, phones show the price and an Add to cart button at the bottom of the screen while the main button is scrolled out of view. For a product with options, the button takes shoppers to the options on the page. It does not appear for grouped or external products, nor for products that are out of stock."
+msgid "On product pages, phones show the price and an Add to cart button at the bottom of the screen while the main button is scrolled out of view. For a product with options, the button takes shoppers to the options on the page, and adds the product once the options they chose can be bought. It does not appear for grouped or external products, nor for products that are out of stock."
 msgstr ""
 
 #: blocks/trust-line/index.js:51
@@ -381,7 +381,7 @@ msgid "Leave empty for “Verify this business”."
 msgstr ""
 
 #: blocks/trust-line/index.js:73
-#: blocks/whatsapp-button/index.js:137
+#: blocks/whatsapp-button/index.js:153
 msgid "Open in a new tab"
 msgstr ""
 
@@ -397,55 +397,61 @@ msgstr ""
 msgid "Add your commercial registration and VAT numbers in the block settings."
 msgstr ""
 
-#: blocks/whatsapp-button/index.js:74
+#: blocks/whatsapp-button/index.js:87
 msgid "Add your WhatsApp number in the block settings. Until then the button does not show on the storefront."
 msgstr ""
 
-#: blocks/whatsapp-button/index.js:77
+#: blocks/whatsapp-button/index.js:90
 msgid "A phone number has at most 15 digits, country code included. Until it is corrected the button does not show on the storefront."
 msgstr ""
 
 #. translators: <code /> is replaced by the store's country code, such as +966.
-#: blocks/whatsapp-button/index.js:81
+#: blocks/whatsapp-button/index.js:94
 msgid "Write the number in international form, starting with the country code (such as <code />), not with 0. Until then the button does not show on the storefront."
 msgstr ""
 
-#: blocks/whatsapp-button/index.js:102
+#: blocks/whatsapp-button/index.js:115
 msgid "WhatsApp"
 msgstr ""
 
-#: blocks/whatsapp-button/index.js:104
+#: blocks/whatsapp-button/index.js:117
 msgid "WhatsApp number"
 msgstr ""
 
 #. translators: %s: the WhatsApp link the button opens, such as wa.me/966500000000.
-#: blocks/whatsapp-button/index.js:108
+#: blocks/whatsapp-button/index.js:122
+#, js-format
+msgid "The number has no country code, so it is read as a number in your store’s country: the button opens %s. For a number in another country, start it with + and that country’s code."
+msgstr ""
+
+#. translators: %s: the WhatsApp link the button opens, such as wa.me/966500000000.
+#: blocks/whatsapp-button/index.js:124
 #, js-format
 msgid "The button opens %s."
 msgstr ""
 
 #. translators: <number /> is replaced by an example phone number that starts with the store's country code.
-#: blocks/whatsapp-button/index.js:113
+#: blocks/whatsapp-button/index.js:129
 msgid "The full number with the country code, such as <number />."
 msgstr ""
 
-#: blocks/whatsapp-button/index.js:123
+#: blocks/whatsapp-button/index.js:139
 msgid "Prefilled message (optional)"
 msgstr ""
 
-#: blocks/whatsapp-button/index.js:124
-msgid "Shoppers can edit it before sending. One line, up to 500 characters."
+#: blocks/whatsapp-button/index.js:140
+msgid "Shoppers can edit it before sending. Up to 500 characters, and line breaks are kept."
 msgstr ""
 
-#: blocks/whatsapp-button/index.js:131
+#: blocks/whatsapp-button/index.js:147
 msgid "Show the number on the button"
 msgstr ""
 
-#: blocks/whatsapp-button/index.js:138
+#: blocks/whatsapp-button/index.js:154
 msgid "Screen reader users hear that the link opens a new tab, and an icon shows it."
 msgstr ""
 
-#: blocks/whatsapp-button/index.js:164
+#: blocks/whatsapp-button/index.js:180
 msgid "Button text"
 msgstr ""
 
@@ -456,7 +462,7 @@ msgstr ""
 
 #: blocks/color-scheme-toggle/block.json
 msgctxt "block description"
-msgid "A button that switches visitors to your theme’s dark style variation on the pages that show it, so put it in the header or footer. Their choice stays in their own browser."
+msgid "A button that switches visitors to your theme’s dark style variation. Put it in the header or footer, and their choice holds on every page. It stays in their own browser."
 msgstr ""
 
 #: blocks/color-scheme-toggle/block.json

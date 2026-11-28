@@ -9,7 +9,10 @@
  * --wp--preset--* variables then switch as a whole.
  *
  * The visitor's choice is kept in their own browser (localStorage) and is
- * never sent to the site or anywhere else.
+ * never sent to the site or anywhere else. It applies on every page of a
+ * block theme whose templates show the toggle somewhere, so a page without
+ * the toggle (such as a checkout with a header of its own) keeps the scheme
+ * the visitor chose.
  *
  * @package khazaf-tools
  * @author Sultan <https://bysltan.com/themes>
@@ -296,10 +299,14 @@ function khazaf_tools_dark_scheme_css( $variation ) {
  * handle of its own, which WordPress prints with the late styles in the
  * footer.
  *
- * @param array $variation A variation from khazaf_tools_style_variations().
+ * On a page with no block of the plugin, the shared stylesheet is not
+ * printed at all, so the CSS goes on a handle of its own there too.
+ *
+ * @param array $variation  A variation from khazaf_tools_style_variations().
+ * @param bool  $own_handle Whether to use a handle of its own rather than the shared stylesheet.
  * @return string|false Empty string when queued, or false when there is nothing to switch to.
  */
-function khazaf_tools_enqueue_dark_scheme( $variation ) {
+function khazaf_tools_enqueue_dark_scheme( $variation, $own_handle = false ) {
 	static $done = array();
 
 	if ( isset( $done[ $variation['slug'] ] ) ) {
@@ -314,7 +321,7 @@ function khazaf_tools_enqueue_dark_scheme( $variation ) {
 	}
 
 	$handle = 'khazaf-tools-common';
-	if ( wp_style_is( $handle, 'done' ) ) {
+	if ( $own_handle || wp_style_is( $handle, 'done' ) ) {
 		$handle = 'khazaf-tools-dark-scheme-' . sanitize_key( $variation['slug'] );
 		wp_register_style( $handle, false, array(), KHAZAF_TOOLS_VERSION );
 		wp_enqueue_style( $handle );
@@ -344,13 +351,155 @@ function khazaf_tools_color_scheme_page( $follow_system = null ) {
 }
 
 /**
+ * The name of the transient that remembers the site's toggle.
+ */
+const KHAZAF_TOOLS_SITE_TOGGLE = 'khazaf_tools_site_toggle';
+
+/**
+ * Finds a Dark Mode Toggle block in parsed blocks, following the patterns
+ * and synced patterns they use.
+ *
+ * @param array $blocks Blocks from parse_blocks().
+ * @param int   $depth  How deep the search is, to stop at a pattern that uses itself.
+ * @return array|null The block's attributes, or null when there is none.
+ */
+function khazaf_tools_find_toggle( $blocks, $depth = 0 ) {
+	if ( $depth > 10 ) {
+		return null;
+	}
+
+	foreach ( (array) $blocks as $block ) {
+		$name = $block['blockName'] ?? '';
+
+		if ( 'khazaf-tools/color-scheme-toggle' === $name ) {
+			return is_array( $block['attrs'] ?? null ) ? $block['attrs'] : array();
+		}
+
+		$inner = $block['innerBlocks'] ?? array();
+
+		if ( 'core/pattern' === $name && ! empty( $block['attrs']['slug'] ) ) {
+			$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( (string) $block['attrs']['slug'] );
+			$inner   = $pattern ? parse_blocks( (string) ( $pattern['content'] ?? '' ) ) : array();
+		} elseif ( 'core/block' === $name && ! empty( $block['attrs']['ref'] ) ) {
+			$synced = get_post( (int) $block['attrs']['ref'] );
+			$inner  = $synced && 'wp_block' === $synced->post_type && 'publish' === $synced->post_status ? parse_blocks( $synced->post_content ) : array();
+		}
+
+		$found = khazaf_tools_find_toggle( $inner, $depth + 1 );
+		if ( null !== $found ) {
+			return $found;
+		}
+	}
+
+	return null;
+}
+
+/**
+ * The toggle the site shows: the first Dark Mode Toggle block in the active
+ * block theme's template parts and templates, as edited in the Site Editor.
+ * Looked up once a day at most, and again whenever a template, a template
+ * part or a synced pattern is saved, or the theme changes.
+ *
+ * @param bool $refresh Whether to look again rather than use what was found before.
+ * @return array|null The block's attributes, or null when the templates show no toggle.
+ */
+function khazaf_tools_site_toggle( $refresh = false ) {
+	static $toggle = false;
+
+	if ( false !== $toggle && ! $refresh ) {
+		return $toggle;
+	}
+
+	$theme  = get_stylesheet();
+	$cached = $refresh ? false : get_transient( KHAZAF_TOOLS_SITE_TOGGLE );
+
+	if ( is_array( $cached ) && array_key_exists( 'toggle', $cached ) && ( $cached['theme'] ?? '' ) === $theme ) {
+		$toggle = $cached['toggle'];
+		return $toggle;
+	}
+
+	$toggle = null;
+
+	if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) {
+		foreach ( array( 'wp_template_part', 'wp_template' ) as $type ) {
+			foreach ( get_block_templates( array(), $type ) as $template ) {
+				$toggle = khazaf_tools_find_toggle( parse_blocks( (string) $template->content ) );
+				if ( null !== $toggle ) {
+					break 2;
+				}
+			}
+		}
+	}
+
+	set_transient(
+		KHAZAF_TOOLS_SITE_TOGGLE,
+		array(
+			'theme'  => $theme,
+			'toggle' => $toggle,
+		),
+		DAY_IN_SECONDS
+	);
+
+	return $toggle;
+}
+
+/**
+ * Forgets the site's toggle when a template, a template part or a synced
+ * pattern changes, so the next page looks again.
+ *
+ * @param int $post_id Post saved or deleted.
+ * @return void
+ */
+function khazaf_tools_forget_site_toggle( $post_id = 0 ) {
+	if ( $post_id && ! in_array( get_post_type( $post_id ), array( 'wp_template', 'wp_template_part', 'wp_block' ), true ) ) {
+		return;
+	}
+
+	delete_transient( KHAZAF_TOOLS_SITE_TOGGLE );
+}
+add_action( 'save_post_wp_template', 'khazaf_tools_forget_site_toggle' );
+add_action( 'save_post_wp_template_part', 'khazaf_tools_forget_site_toggle' );
+add_action( 'save_post_wp_block', 'khazaf_tools_forget_site_toggle' );
+add_action( 'before_delete_post', 'khazaf_tools_forget_site_toggle' );
+add_action( 'trashed_post', 'khazaf_tools_forget_site_toggle' );
+add_action( 'untrashed_post', 'khazaf_tools_forget_site_toggle' );
+add_action( 'switch_theme', 'khazaf_tools_forget_site_toggle', 10, 0 );
+add_action( 'upgrader_process_complete', 'khazaf_tools_forget_site_toggle', 10, 0 );
+
+/**
+ * On a page without the toggle, prepares the dark scheme of the toggle the
+ * site shows elsewhere, so the visitor's choice holds on that page too.
+ *
+ * @return array|null { follow: bool }, or null when the site shows no toggle
+ *                    or has no dark scheme to switch to.
+ */
+function khazaf_tools_color_scheme_site_page() {
+	$toggle = khazaf_tools_site_toggle();
+	if ( null === $toggle || khazaf_tools_site_is_dark() ) {
+		return null;
+	}
+
+	$variation = khazaf_tools_dark_variation( (string) ( $toggle['variation'] ?? '' ) );
+	if ( ! $variation || false === khazaf_tools_enqueue_dark_scheme( $variation, true ) ) {
+		return null;
+	}
+
+	// The block's default follows the device setting.
+	return array( 'follow' => ! array_key_exists( 'followSystem', $toggle ) || ! empty( $toggle['followSystem'] ) );
+}
+
+/**
  * Applies the saved scheme before the page paints, to avoid a flash of the
- * other scheme. Only printed on pages that show the toggle.
+ * other scheme. Printed on pages that show the toggle, and on the other
+ * pages of a site whose templates show it.
  *
  * @return void
  */
 function khazaf_tools_color_scheme_head_script() {
 	$page = khazaf_tools_color_scheme_page();
+	if ( ! $page ) {
+		$page = khazaf_tools_color_scheme_site_page();
+	}
 	if ( ! $page ) {
 		return;
 	}

@@ -26,34 +26,46 @@
 		return el( 'bdi', { dir: 'ltr' }, text );
 	}
 
+	// The shortest and longest national numbers read as numbers of the store's
+	// country when they are typed without their zero and without a country code.
+	var NATIONAL_LENGTH = [ 7, 10 ];
+
 	/**
-	 * Reads a phone number as wa.me needs it. Mirrors
-	 * khazaf_tools_whatsapp_number() in includes/whatsapp.php: keep the two
-	 * the same, so the editor warns exactly when the storefront shows nothing.
+	 * Reads a phone number as wa.me needs it, and says whether the store's
+	 * calling code was put in front. Mirrors khazaf_tools_whatsapp_reading()
+	 * in includes/whatsapp.php: keep the two the same, so the editor shows
+	 * exactly the number the storefront opens.
 	 */
-	function digits( phone ) {
+	function reading( phone ) {
 		var code = ( window.khazafToolsEditor && window.khazafToolsEditor.callingCode ) || '';
-		var number = String( phone || '' )
+		var typed = String( phone || '' )
 			.replace( /[\u0660-\u0669]/g, function ( digit ) {
 				return String( digit.charCodeAt( 0 ) - 0x0660 );
 			} )
 			.replace( /[\u06F0-\u06F9]/g, function ( digit ) {
 				return String( digit.charCodeAt( 0 ) - 0x06f0 );
 			} )
-			.replace( /\D+/g, '' )
-			.replace( /^00/, '' );
+			.replace( /[^0-9+]+/g, '' );
+		var marked = /^(\+|00)/.test( typed );
+		var number = typed.replace( /\D+/g, '' ).replace( /^00/, '' );
+		var added = false;
 
 		if ( code && number ) {
 			var keepsZero = -1 !== ZERO_KEPT.indexOf( code );
 
 			if ( '0' === number.charAt( 0 ) ) {
 				number = code + ( keepsZero ? number : number.replace( /^0+/, '' ) );
-			} else if ( ! keepsZero && 0 === number.indexOf( code + '0' ) ) {
-				number = code + number.slice( code.length ).replace( /^0+/, '' );
+			} else if ( marked || 0 === number.indexOf( code ) ) {
+				if ( ! keepsZero && 0 === number.indexOf( code + '0' ) ) {
+					number = code + number.slice( code.length ).replace( /^0+/, '' );
+				}
+			} else if ( number.length >= NATIONAL_LENGTH[ 0 ] && number.length <= NATIONAL_LENGTH[ 1 ] ) {
+				number = code + number;
+				added = true;
 			}
 		}
 
-		return number;
+		return { number: number, added: added };
 	}
 
 	function icon( d, className ) {
@@ -67,7 +79,8 @@
 	blocks.registerBlockType( 'khazaf-tools/whatsapp-button', {
 		edit: function ( props ) {
 			var attributes = props.attributes;
-			var number = digits( attributes.phone );
+			var read = reading( attributes.phone );
+			var number = read.number;
 			var local = number.length >= 8 && '0' === number.charAt( 0 );
 			var tooLong = number.length > 15;
 			var valid = number.length >= 8 && ! local && ! tooLong;
@@ -104,8 +117,11 @@
 							label: __( 'WhatsApp number', 'khazaf-tools' ),
 							help: valid
 								? i18n.sprintf(
-										/* translators: %s: the WhatsApp link the button opens, such as wa.me/966500000000. */
-										__( 'The button opens %s.', 'khazaf-tools' ),
+										read.added
+											? /* translators: %s: the WhatsApp link the button opens, such as wa.me/966500000000. */
+											  __( 'The number has no country code, so it is read as a number in your store’s country: the button opens %s. For a number in another country, start it with + and that country’s code.', 'khazaf-tools' )
+											: /* translators: %s: the WhatsApp link the button opens, such as wa.me/966500000000. */
+											  __( 'The button opens %s.', 'khazaf-tools' ),
 										'wa.me/' + number
 								  )
 								: interpolate(
@@ -121,7 +137,7 @@
 						} ),
 						el( components.TextareaControl, {
 							label: __( 'Prefilled message (optional)', 'khazaf-tools' ),
-							help: __( 'Shoppers can edit it before sending. One line, up to 500 characters.', 'khazaf-tools' ),
+							help: __( 'Shoppers can edit it before sending. Up to 500 characters, and line breaks are kept.', 'khazaf-tools' ),
 							maxLength: MESSAGE_LENGTH,
 							value: attributes.message,
 							onChange: set( 'message' ),
