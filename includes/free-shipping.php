@@ -190,12 +190,19 @@ function khazaf_tools_free_shipping_state() {
 		$status = 'progress';
 	}
 
+	// The bar is full only once the order qualifies. Before that, the share is
+	// rounded down, so a cart 0.01 short does not show a full bar.
+	$percent = 100;
+	if ( 'reached' !== $status ) {
+		$percent = min( 99.9, max( 0, floor( round( $total / $threshold * 1000, 6 ) ) / 10 ) );
+	}
+
 	return array(
 		'status'    => $status,
 		'threshold' => $threshold,
 		'total'     => $total,
 		'remaining' => $remaining,
-		'percent'   => 'reached' === $status ? 100 : min( 100, max( 0, round( $total / $threshold * 100, 1 ) ) ),
+		'percent'   => $percent,
 	);
 }
 

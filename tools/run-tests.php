@@ -347,6 +347,11 @@ try {
 	$state = $case( 'a threshold 0.004 above the cart', 'progress' );
 	$unit  = 1 / pow( 10, wc_get_price_decimals() );
 	$check( 'what is left is rounded up to the smallest amount', $state && abs( $state['remaining'] - $unit ) < 0.0000001, 'remaining: ' . ( $state ? $state['remaining'] : 'none' ) );
+	$check( 'a cart short of the threshold does not fill the bar', $state && $state['percent'] < 100, 'percent: ' . ( $state ? $state['percent'] : 'none' ) );
+
+	$method( array( 'min_amount' => (string) ( (float) WC()->cart->get_displayed_subtotal() + $unit ) ) );
+	$state = $case( 'a threshold one cent above the cart', 'progress' );
+	$check( 'one cent short: the bar is not full', $state && $state['percent'] < 100, 'percent: ' . ( $state ? $state['percent'] : 'none' ) );
 
 	/*
 	 * Free shipping before the threshold, through a second "Free shipping"
