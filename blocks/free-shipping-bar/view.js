@@ -90,8 +90,13 @@
 				}
 			} )
 			.catch( function ( error ) {
-				// The bar keeps what the page was rendered with. On a site in
-				// debug mode, say why it was not refreshed.
+				// What the page was rendered with may no longer hold (the cart or
+				// the address changed), so the bar hides until an answer comes.
+				if ( current === request ) {
+					apply( null );
+				}
+
+				// On a site in debug mode, say why it was not refreshed.
 				var debugging = blocks().some( function ( block ) {
 					return !! options( block ).debug;
 				} );
