@@ -2,10 +2,10 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Khazaf Tools 1.0.0\n"
+"Project-Id-Version: Khazaf Tools 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/khazaf-tools\n"
 "POT-Creation-Date: 2026-11-28T12:09:26+00:00\n"
-"PO-Revision-Date: 2026-11-26 06:52+0000\n"
+"PO-Revision-Date: 2026-11-28 12:00+0000\n"
 "Last-Translator: Sultan\n"
 "Language-Team: Arabic\n"
 "Language: ar\n"

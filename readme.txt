@@ -4,7 +4,7 @@ Tags: woocommerce, free shipping, whatsapp, dark mode, saudi riyal
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -142,6 +142,22 @@ In the editor, the Business Details block shows the address of the Ministry of C
 6. Dark Mode Toggle: switches the site to the dark style variation of your theme.
 
 == Changelog ==
+
+= 1.1.0 =
+Released 28 November 2026.
+
+* Free Shipping Progress says the order qualifies when WooCommerce gives free shipping another way, such as with a free-shipping coupon.
+* Free Shipping Progress fills the bar only once the order qualifies, and screen readers then hear that it qualifies.
+* Free Shipping Progress now reads “Free shipping on orders of … or more”, since an order equal to the minimum qualifies.
+* Free Shipping Progress hides when it cannot be refreshed, instead of keeping an old message.
+* Discounts on products with options: the price shown is that of the cheapest option in stock or on backorder.
+* Discounts on products with options: WooCommerce's sale badge shows the discount of that same option, without “Up to”.
+* The trust line is now called Business Details, and shows nothing until a registration or VAT number is written. Its pattern is now “Business details in the footer”.
+* Arabic search looks only in the columns a search asks for, such as titles alone.
+* WhatsApp Button keeps the zero after the country code of Italy, San Marino and the Vatican.
+* The new riyal symbol stays out of Action Scheduler's background tasks, as it does for other scheduled tasks.
+* Dark Mode Toggle switches only to a dark style variation, and the editor lists only those.
+* Reworded texts in the editor, the settings and this readme.
 
 = 1.0.0 =
 First release.

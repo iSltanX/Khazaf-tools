@@ -15,7 +15,7 @@
   <a href="https://bysltan.com/themes/khazaf-tools">صفحة الإضافة</a> ·
   <a href="#english">English</a> ·
   <a href="LICENSE">الرخصة: GPLv2 أو أحدث</a> ·
-  الإصدار 1.0.0
+  الإصدار 1.1.0
 </p>
 
 رفيقة قالب [«خزف»](https://bysltan.com/themes/khazaf). صُمّمت للقوالب الكتلية، وجُرّبت مع «خزف» وTwenty Twenty-Five. وكتلها تأخذ ألوانها ومقاساتها من رموز القالب النشط (`--wp--preset--*`).
@@ -169,7 +169,7 @@ Khazaf Tools WordPress Plugin, Copyright 2026 Sultan. تُوزَّع بشروط 
 <p align="center">
   <a href="https://bysltan.com/themes/khazaf-tools?lang=en">Plugin page</a> ·
   <a href="LICENSE">License: GPLv2 or later</a> ·
-  Version 1.0.0
+  Version 1.1.0
 </p>
 
 The companion of the [Khazaf Store](https://bysltan.com/themes/khazaf?lang=en) theme. Built for block themes, and tested with Khazaf Store and Twenty Twenty-Five. Its blocks take their colors and sizes from the active theme's presets (`--wp--preset--*`).

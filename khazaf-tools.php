@@ -3,7 +3,7 @@
  * Plugin Name:          Khazaf Tools
  * Plugin URI:           https://bysltan.com/themes/khazaf-tools
  * Description:          Store blocks for WooCommerce that take every number from your store: free-shipping progress, delivery promise, WhatsApp, business details, sticky add to cart, dark mode, riyal symbol.
- * Version:              1.0.0
+ * Version:              1.1.0
  * Requires at least:    7.1
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KHAZAF_TOOLS_VERSION', '1.0.0' );
+define( 'KHAZAF_TOOLS_VERSION', '1.1.0' );
 define( 'KHAZAF_TOOLS_FILE', __FILE__ );
 define( 'KHAZAF_TOOLS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'KHAZAF_TOOLS_URL', plugin_dir_url( __FILE__ ) );
