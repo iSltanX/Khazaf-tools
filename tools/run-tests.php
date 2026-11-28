@@ -498,6 +498,24 @@ try {
 	}
 
 	$check( 'another country is left as typed', '447700900123' === khazaf_tools_whatsapp_number( '+44 7700 900123' ) );
+
+	// Italian numbers keep their zero after the country code: +39 06 is Rome.
+	$in_italy = static function () {
+		return 'IT';
+	};
+	add_filter( 'pre_option_woocommerce_default_country', $in_italy );
+	$check( 'a store in Italy has the calling code 39', '39' === khazaf_tools_calling_code(), khazaf_tools_calling_code() );
+	foreach (
+		array(
+			'+39 06 1234 5678'  => '390612345678',
+			'06 1234 5678'      => '390612345678',
+			'0039 06 1234 5678' => '390612345678',
+			'+39 347 123 4567'  => '393471234567',
+		) as $input => $expected
+	) {
+		$check( 'Italy: ' . $input . ' gives ' . $expected, $expected === khazaf_tools_whatsapp_number( $input ), khazaf_tools_whatsapp_number( $input ) );
+	}
+	remove_filter( 'pre_option_woocommerce_default_country', $in_italy );
 	$check( 'too short: no button', '' === khazaf_tools_whatsapp_number( '1234567' ) );
 	$check( 'more than 15 digits: no button', '' === khazaf_tools_whatsapp_number( '1234567890123456789012345' ) );
 	$check( 'not a number: no button', '' === khazaf_tools_whatsapp_number( 'call us' ) );

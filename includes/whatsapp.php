@@ -8,7 +8,9 @@
  * they say it: with Arabic or Persian digits, with spaces and dashes, in the
  * local form (05…), or with the zero left in after the country code. Each of
  * those becomes the international form; what cannot be read as a phone
- * number gives no button.
+ * number gives no button. Italy, San Marino and the Vatican are the
+ * exception: their numbers keep the leading zero after the country code
+ * (+39 06…), so it is never dropped there.
  *
  * blocks/whatsapp-button/index.js mirrors khazaf_tools_whatsapp_number() so
  * the editor warns exactly when the storefront would show nothing.
@@ -28,6 +30,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  * browsers and apps.
  */
 const KHAZAF_TOOLS_WHATSAPP_MESSAGE_LENGTH = 500;
+
+/**
+ * Calling codes whose numbers keep their leading zero in international form:
+ * Italy, San Marino and the Vatican.
+ */
+const KHAZAF_TOOLS_WHATSAPP_ZERO_KEPT = array( '39', '378', '379' );
 
 /**
  * The calling code of the store's country, digits only ("966").
@@ -65,10 +73,12 @@ function khazaf_tools_whatsapp_number( $phone ) {
 	$code   = khazaf_tools_calling_code();
 
 	if ( '' !== $code && '' !== $digits ) {
+		$keeps_zero = in_array( $code, KHAZAF_TOOLS_WHATSAPP_ZERO_KEPT, true );
+
 		if ( '0' === $digits[0] ) {
 			// Local form: the store's own country is meant.
-			$digits = $code . ltrim( $digits, '0' );
-		} elseif ( 0 === strpos( $digits, $code . '0' ) ) {
+			$digits = $code . ( $keeps_zero ? $digits : ltrim( $digits, '0' ) );
+		} elseif ( ! $keeps_zero && 0 === strpos( $digits, $code . '0' ) ) {
 			// The zero of the local form, left in after the country code.
 			$digits = $code . ltrim( substr( $digits, strlen( $code ) ), '0' );
 		}

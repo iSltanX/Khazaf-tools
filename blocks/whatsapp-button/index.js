@@ -11,6 +11,10 @@
 
 	var MESSAGE_LENGTH = 500;
 
+	// Calling codes whose numbers keep their leading zero in international
+	// form: Italy, San Marino and the Vatican.
+	var ZERO_KEPT = [ '39', '378', '379' ];
+
 	// The country code the examples start with: the store's own, or Saudi Arabia's.
 	var countryCode = '+' + ( ( window.khazafToolsEditor && window.khazafToolsEditor.callingCode ) || '966' );
 
@@ -40,9 +44,11 @@
 			.replace( /^00/, '' );
 
 		if ( code && number ) {
+			var keepsZero = -1 !== ZERO_KEPT.indexOf( code );
+
 			if ( '0' === number.charAt( 0 ) ) {
-				number = code + number.replace( /^0+/, '' );
-			} else if ( 0 === number.indexOf( code + '0' ) ) {
+				number = code + ( keepsZero ? number : number.replace( /^0+/, '' ) );
+			} else if ( ! keepsZero && 0 === number.indexOf( code + '0' ) ) {
 				number = code + number.slice( code.length ).replace( /^0+/, '' );
 			}
 		}
