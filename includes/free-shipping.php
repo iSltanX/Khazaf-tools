@@ -258,7 +258,7 @@ function khazaf_tools_free_shipping_view( $state ) {
 			break;
 		case 'empty':
 			/* translators: %s: minimum order amount for free shipping, with currency. */
-			$message = sprintf( __( 'Free shipping on orders over %s.', 'khazaf-tools' ), wc_price( $state['threshold'] ) );
+			$message = sprintf( __( 'Free shipping on orders of %s or more.', 'khazaf-tools' ), wc_price( $state['threshold'] ) );
 			break;
 		default:
 			$message = '';

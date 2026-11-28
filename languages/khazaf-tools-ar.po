@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Khazaf Tools 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/khazaf-tools\n"
-"POT-Creation-Date: 2026-11-27T19:18:55+00:00\n"
+"POT-Creation-Date: 2026-11-28T11:44:27+00:00\n"
 "PO-Revision-Date: 2026-11-26 06:52+0000\n"
 "Last-Translator: Sultan\n"
 "Language-Team: Arabic\n"
@@ -79,24 +79,24 @@ msgstr "راسلنا في واتساب"
 msgid "Riyal"
 msgstr "ريال"
 
-#: includes/free-shipping.php:212
+#: includes/free-shipping.php:253
 msgid "Your order qualifies for <strong>free shipping</strong>."
 msgstr "طلبك يستحق <strong>الشحن المجاني</strong>."
 
 #. translators: %s: amount left to reach free shipping, with currency.
-#: includes/free-shipping.php:216 blocks/free-shipping-bar/index.js:94
+#: includes/free-shipping.php:257 blocks/free-shipping-bar/index.js:94
 #, php-format
 msgid "Add %s to get <strong>free shipping</strong>."
 msgstr "أضف %s لتحصل على <strong>شحن مجاني</strong>."
 
 #. translators: %s: minimum order amount for free shipping, with currency.
-#: includes/free-shipping.php:220
+#: includes/free-shipping.php:261
 #, php-format
-msgid "Free shipping on orders over %s."
-msgstr "شحن مجاني للطلبات فوق %s."
+msgid "Free shipping on orders of %s or more."
+msgstr "الشحن مجاني للطلبات من %s فأكثر."
 
 #. translators: 1: cart total counted toward free shipping. 2: minimum order amount for free shipping. Both include the currency.
-#: includes/free-shipping.php:235
+#: includes/free-shipping.php:276
 #, php-format
 msgid "%1$s of %2$s"
 msgstr "%1$s من %2$s"
