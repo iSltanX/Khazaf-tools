@@ -9,8 +9,9 @@
  * What it needs: a development site with WooCommerce and Khazaf Tools active
  * and shipping enabled. Never run it on a live store. It creates, and deletes
  * when it ends: one shipping zone for Antarctica with a flat rate and two free
- * shipping methods, a few products, and two coupons. It changes no setting:
- * the plugin's options are switched through filters for the length of the run.
+ * shipping methods, a few products, two coupons and a post. It changes no
+ * setting: the plugin's options, and WooCommerce's setting for sold-out items,
+ * are switched through filters for the length of the run.
  *
  * Run it a second time with WooCommerce deactivated and Khazaf Tools still
  * active: it then checks one thing only, that the plugin stays silent and
@@ -168,6 +169,7 @@ add_filter(
 $created = array(
 	'products' => array(),
 	'coupons'  => array(),
+	'posts'    => array(),
 	'zone'     => null,
 );
 
@@ -536,6 +538,37 @@ try {
 	$check( 'on: other words still find nothing', 0 === $find( 'كلمة لا توجد في أي منتج قطعًا' ) );
 	$check( 'on: a search that excludes a word is left to WordPress', 0 === $find( 'دلة -خزف' ) );
 
+	// Posts and pages are searched too, and only in the columns the search asks for.
+	$post_id            = wp_insert_post(
+		array(
+			'post_type'    => 'post',
+			'post_status'  => 'publish',
+			'post_title'   => 'Khazaf Tools test: a post',
+			'post_content' => 'نص عن دلّة اختبار خزف النحاسية.',
+		)
+	);
+	$created['posts'][] = $post_id;
+	$in_post            = static function ( $columns ) use ( $post_id ) {
+		$query = new WP_Query(
+			array_merge(
+				array(
+					's'              => 'دلة اختبار خزف',
+					'post_type'      => 'post',
+					'post_status'    => 'publish',
+					'posts_per_page' => 20,
+					'fields'         => 'ids',
+				),
+				$columns ? array( 'search_columns' => $columns ) : array()
+			)
+		);
+
+		return in_array( $post_id, $query->posts, true );
+	};
+
+	$check( 'on: a post is found by the words in its text', $in_post( array() ) );
+	$check( 'on: a search in the text alone finds it', $in_post( array( 'post_content' ) ) );
+	$check( 'on: a search in the titles alone does not look in the text', ! $in_post( array( 'post_title' ) ) );
+
 	$options['arabic_search'] = 'no';
 
 	/*
@@ -868,6 +901,10 @@ try {
 		if ( $product ) {
 			$product->delete( true );
 		}
+	}
+
+	foreach ( $created['posts'] as $created_post ) {
+		wp_delete_post( $created_post, true );
 	}
 
 	foreach ( $created['coupons'] as $coupon_id ) {

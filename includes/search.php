@@ -123,6 +123,26 @@ function khazaf_tools_arabic_search_terms( $query ) {
 }
 
 /**
+ * The columns a search looks in, decided as WordPress decides them: the
+ * query's search_columns, then the post_search_columns filter, kept to the
+ * three columns WordPress supports.
+ *
+ * @param WP_Query $query Query.
+ * @return string[]
+ */
+function khazaf_tools_arabic_search_columns( $query ) {
+	$supported = array( 'post_title', 'post_excerpt', 'post_content' );
+	$columns   = $query->get( 'search_columns' );
+	$columns   = empty( $columns ) ? $supported : (array) $columns;
+
+	/** This filter is documented in wp-includes/class-wp-query.php */
+	$columns = (array) apply_filters( 'post_search_columns', $columns, $query->get( 's' ), $query ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own filter, read here so its answer is respected.
+	$columns = array_values( array_intersect( $supported, $columns ) );
+
+	return $columns ? $columns : $supported;
+}
+
+/**
  * Adds folded matches to a storefront search.
  *
  * @param string   $search The search part of the WHERE clause.
@@ -138,12 +158,13 @@ function khazaf_tools_arabic_search( $search, $query ) {
 	}
 
 	$clauses = array();
+	$columns = khazaf_tools_arabic_search_columns( $query );
 
 	foreach ( $terms as $term ) {
 		$like  = '%' . $wpdb->esc_like( khazaf_tools_arabic_fold( $term ) ) . '%';
 		$parts = array();
 
-		foreach ( array( 'post_title', 'post_excerpt', 'post_content' ) as $column ) {
+		foreach ( $columns as $column ) {
 			$folded_column = khazaf_tools_arabic_fold_sql( $wpdb->posts . '.' . $column );
 
 			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- The folding SQL is built from the posts table's own column names and the fixed characters of khazaf_tools_arabic_fold_map(); the search term goes through prepare().
