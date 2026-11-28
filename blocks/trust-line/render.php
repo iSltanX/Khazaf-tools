@@ -2,8 +2,9 @@
 /**
  * Business Trust Line — server render.
  *
- * The verification link appears only when the store owner adds one, so the
- * block never claims a verification shoppers cannot check.
+ * Nothing shows until the store owner writes a registration or VAT number: a
+ * verification link alone would send shoppers to check nothing. The link
+ * appears only when the store owner adds one.
  *
  * @package khazaf-tools
  * @author Sultan <https://bysltan.com/themes>
@@ -37,11 +38,11 @@ foreach ( $khazaf_tools_pairs as $khazaf_tools_pair ) {
 	);
 }
 
-$khazaf_tools_url = esc_url( (string) ( $attributes['verifyUrl'] ?? '' ), array( 'https', 'http' ) );
-
-if ( ! $khazaf_tools_items && ! $khazaf_tools_url ) {
+if ( ! $khazaf_tools_items ) {
 	return;
 }
+
+$khazaf_tools_url = esc_url( (string) ( $attributes['verifyUrl'] ?? '' ), array( 'https', 'http' ) );
 
 $khazaf_tools_verify  = trim( sanitize_text_field( (string) ( $attributes['verifyLabel'] ?? '' ) ) );
 $khazaf_tools_verify  = '' !== $khazaf_tools_verify ? $khazaf_tools_verify : __( 'Verify this business', 'khazaf-tools' );

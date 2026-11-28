@@ -29,6 +29,7 @@
  *   5. Discounts on products with options.
  *   6. The delivery promise on products that cannot be sent now.
  *   7. Dark mode variables.
+ *   8. Business details: nothing shows before a number is written.
  *
  * It prints one line per check and ends with the count. Exit code 0 when
  * every check passed, 1 otherwise. Development tool only: it is left out of
@@ -840,6 +841,20 @@ try {
 	$check( 'a nested custom value', false !== strpos( $css, '--wp--custom--radius--small-one:4px;' ) );
 	$check( 'a value that could close the style element is refused', false === strpos( $css, '</style>' ) && false === strpos( $css, '--wp--preset--color--bad' ) );
 	$check( 'scoped to the dark scheme', 0 === strpos( $css, ':root[data-khazaf-tools-scheme="dark"]{color-scheme:dark;' ) );
+
+	/*
+	 * 8. Business details.
+	 */
+	echo "\n8. Business details\n";
+
+	$business = static function ( $attributes ) {
+		return trim( do_blocks( '<!-- wp:khazaf-tools/trust-line ' . wp_json_encode( (object) $attributes ) . ' /-->' ) );
+	};
+
+	$check( 'nothing written: nothing shows', '' === $business( array() ) );
+	$check( 'a verification link alone: nothing shows', '' === $business( array( 'verifyUrl' => 'https://example.com/check' ) ) );
+	$check( 'a registration number: it shows', false !== strpos( $business( array( 'crNumber' => '1010000000' ) ), '1010000000' ) );
+	$check( 'a VAT number and a link: both show', false !== strpos( $business( array( 'vatNumber' => '300000000000003', 'verifyUrl' => 'https://example.com/check' ) ), 'href="https://example.com/check"' ) );
 } finally {
 	/*
 	 * Clean up, whatever happened.

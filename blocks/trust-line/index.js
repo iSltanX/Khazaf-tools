@@ -19,7 +19,8 @@
 			var crLabel = attributes.crLabel || __( 'Commercial registration', 'khazaf-tools' );
 			var vatLabel = attributes.vatLabel || __( 'VAT number', 'khazaf-tools' );
 			var verifyLabel = attributes.verifyLabel || __( 'Verify this business', 'khazaf-tools' );
-			var empty = ! attributes.crNumber && ! attributes.vatNumber && ! attributes.verifyUrl;
+			// As on the storefront: a verification link alone shows nothing.
+			var empty = ! attributes.crNumber && ! attributes.vatNumber;
 
 			function set( key ) {
 				return function ( value ) {
