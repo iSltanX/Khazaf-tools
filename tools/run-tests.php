@@ -8,8 +8,8 @@
  *
  * What it needs: a development site with WooCommerce and Khazaf Tools active
  * and shipping enabled. Never run it on a live store. It creates, and deletes
- * when it ends: one shipping zone for Antarctica with a flat rate and a free
- * shipping method, a few products, and two coupons. It changes no setting:
+ * when it ends: one shipping zone for Antarctica with a flat rate and two free
+ * shipping methods, a few products, and two coupons. It changes no setting:
  * the plugin's options are switched through filters for the length of the run.
  *
  * Run it a second time with WooCommerce deactivated and Khazaf Tools still
@@ -212,9 +212,9 @@ try {
 	$zone->add_shipping_method( 'flat_rate' );
 	$free = $zone->add_shipping_method( 'free_shipping' );
 
-	$method = static function ( $settings ) use ( $free ) {
+	$method = static function ( $settings, $instance = null ) use ( $free ) {
 		update_option(
-			'woocommerce_free_shipping_' . $free . '_settings',
+			'woocommerce_free_shipping_' . ( $instance ? $instance : $free ) . '_settings',
 			array_merge(
 				array(
 					'title'            => 'Free shipping',
@@ -347,6 +347,60 @@ try {
 	$state = $case( 'a threshold 0.004 above the cart', 'progress' );
 	$unit  = 1 / pow( 10, wc_get_price_decimals() );
 	$check( 'what is left is rounded up to the smallest amount', $state && abs( $state['remaining'] - $unit ) < 0.0000001, 'remaining: ' . ( $state ? $state['remaining'] : 'none' ) );
+
+	/*
+	 * Free shipping before the threshold, through a second "Free shipping"
+	 * method in the same zone. WooCommerce offers its rate, and the shopper
+	 * must hear the same from the block and from the route it calls.
+	 */
+	$surfaces = static function () {
+		$rest = rest_do_request( new WP_REST_Request( 'GET', '/khazaf-tools/v1/free-shipping' ) )->get_data();
+		$html = do_blocks( '<!-- wp:khazaf-tools/free-shipping-bar /-->' );
+
+		return array(
+			'block' => preg_match( '/\bis-(empty|progress|reached|not-needed)\b/', $html, $found ) ? $found[1] : 'none',
+			'rest'  => is_array( $rest ) && isset( $rest['status'] ) ? $rest['status'] : 'none',
+		);
+	};
+	$said     = static function ( $name, $expected ) use ( $check, $surfaces ) {
+		$shown = $surfaces();
+		$check( $name . ': the block and the REST route agree', array( $expected, $expected ) === array( $shown['block'], $shown['rest'] ), wp_json_encode( $shown ) );
+	};
+
+	$cup    = $make_product( 'Khazaf Tools test: cup', 47.83 );
+	$second = $zone->add_shipping_method( 'free_shipping' );
+	$method( array(), $free );
+	$method(
+		array(
+			'requires'   => 'coupon',
+			'min_amount' => '',
+		),
+		$second
+	);
+	WC()->cart->empty_cart();
+	WC()->cart->add_to_cart( $cup->get_id(), 1 );
+	WC()->cart->apply_coupon( $ships_free->get_code() );
+	$case( 'a coupon-only method beside the threshold, coupon applied', 'reached' );
+	$said( 'a coupon-only method beside the threshold, coupon applied', 'reached' );
+
+	WC()->cart->remove_coupons();
+	$case( 'a coupon-only method beside the threshold, no coupon', 'progress' );
+	$said( 'a coupon-only method beside the threshold, no coupon', 'progress' );
+
+	$method(
+		array(
+			'requires'   => 'either',
+			'min_amount' => '500',
+		),
+		$second
+	);
+	WC()->cart->apply_coupon( $ships_free->get_code() );
+	$case( 'amount OR coupon at 500 beside a threshold of 300, coupon applied', 'reached' );
+	$said( 'amount OR coupon at 500 beside a threshold of 300, coupon applied', 'reached' );
+
+	WC()->cart->remove_coupons();
+	$case( 'amount OR coupon at 500 beside a threshold of 300, no coupon', 'progress' );
+	$said( 'amount OR coupon at 500 beside a threshold of 300, no coupon', 'progress' );
 
 	WC()->cart->empty_cart();
 

@@ -9,6 +9,12 @@
  * order amount. The cart total is measured the way WooCommerce measures it
  * when it decides whether free shipping is available.
  *
+ * Free shipping can also come before the threshold: a free-shipping coupon,
+ * or another “Free shipping” method in the same zone with other conditions.
+ * So before counting what is left, the plugin asks WooCommerce itself whether
+ * one of its free shipping methods is available for the cart, and when one
+ * is, the bar says the order qualifies.
+ *
  * @package khazaf-tools
  * @author Sultan <https://bysltan.com/themes>
  * @license GPL-2.0-or-later
@@ -94,6 +100,39 @@ function khazaf_tools_free_shipping_rule( $refresh = false ) {
 }
 
 /**
+ * Asks WooCommerce whether it offers free shipping for the cart as it stands,
+ * whatever its “Free shipping” methods require: a minimum amount, a coupon,
+ * either or both. Each package the cart ships in is checked against the
+ * methods of its own zone, with the package WooCommerce itself builds.
+ *
+ * @return bool True when every package has a free shipping method available.
+ */
+function khazaf_tools_free_shipping_offered() {
+	if ( ! function_exists( 'WC' ) || ! WC()->cart || ! class_exists( 'WC_Shipping_Zones' ) ) {
+		return false;
+	}
+
+	$packages = WC()->cart->get_shipping_packages();
+
+	foreach ( $packages as $package ) {
+		$offered = false;
+
+		foreach ( WC_Shipping_Zones::get_zone_matching_package( $package )->get_shipping_methods( true ) as $method ) {
+			if ( 'free_shipping' === $method->id && $method->is_available( $package ) ) {
+				$offered = true;
+				break;
+			}
+		}
+
+		if ( ! $offered ) {
+			return false;
+		}
+	}
+
+	return ! empty( $packages );
+}
+
+/**
  * Measures the cart against the free-shipping rule.
  *
  * @return array|null Progress state, or null when no rule applies.
@@ -107,7 +146,7 @@ function khazaf_tools_free_shipping_state() {
 	$cart        = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart : null;
 	$count       = 0;
 	$total       = 0.0;
-	$has_coupon  = false;
+	$offered     = false;
 	$needs_items = true;
 
 	if ( $cart ) {
@@ -123,16 +162,11 @@ function khazaf_tools_free_shipping_state() {
 
 		$total = round( $total, wc_get_price_decimals() );
 
-		if ( 'either' === $rule['requires'] ) {
-			foreach ( $cart->get_coupons() as $coupon ) {
-				if ( $coupon->is_valid() && $coupon->get_free_shipping() ) {
-					$has_coupon = true;
-					break;
-				}
-			}
-		}
-
 		$needs_items = 0 === $count || $cart->needs_shipping();
+
+		// A coupon, or another free shipping method, may already give free
+		// shipping before the threshold: WooCommerce's own answer comes first.
+		$offered = $count > 0 && $needs_items && khazaf_tools_free_shipping_offered();
 	}
 
 	$threshold = $rule['min_amount'];
@@ -150,7 +184,7 @@ function khazaf_tools_free_shipping_state() {
 		$status = 'not-needed';
 	} elseif ( 0 === $count ) {
 		$status = 'empty';
-	} elseif ( $has_coupon || $remaining <= 0 ) {
+	} elseif ( $offered || $remaining <= 0 ) {
 		$status = 'reached';
 	} else {
 		$status = 'progress';
