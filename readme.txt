@@ -18,10 +18,10 @@ It is the companion plugin of the Khazaf Store theme. Built for block themes, an
 
 **Six blocks**
 
-* **Free Shipping Progress.** Shows how much more the cart needs for free shipping. The amount comes from the “Free shipping” method of your WooCommerce shipping zones (the zone that matches the shopper's address), so it is never out of date. The bar updates when the cart changes, in the mini-cart, the cart and the checkout. What is left is rounded up to the smallest amount your store charges, never down.
-* **Delivery Promise.** A line you write about delivery times or pickup, with an optional icon. It shows only what you type. On the page of a product that is out of stock or on backorder it stays hidden, because the time you wrote would not hold there; you can turn that off in the block.
+* **Free Shipping Progress.** Shows how much more the cart needs for free shipping. The amount comes from the “Free shipping” method of the WooCommerce shipping zone that matches the shopper's address. When WooCommerce already gives the cart free shipping another way, such as with a free-shipping coupon, the bar says the order qualifies. The bar updates when the cart changes, in the mini-cart, the cart and the checkout. What is left is rounded up to the smallest amount your store charges, never down.
+* **Delivery Promise.** A line you write about delivery times or pickup, with an optional icon. It shows only what you type. By default it stays hidden on the page of a product that is out of stock or on backorder, going by the product's stock status: a product with options counts as such only when none of its options is in stock. You can turn that off in the block.
 * **WhatsApp Button.** A plain link to a chat with your number on wa.me, with an optional prefilled message of up to 500 characters. The number is read the way people type it: with Arabic or Persian digits, with spaces and dashes, in the local form, or with the zero left in after the country code. Nothing from WhatsApp loads on your site. If you make it open a new tab, shoppers are told.
-* **Business Details.** Your commercial registration and VAT numbers, with an optional link to a public page where shoppers can check them. The block links nowhere until you type an address.
+* **Business Details.** Your commercial registration and VAT numbers, with an optional link to a public page where shoppers can check them. Nothing shows until you type a number, and there is no link until you type an address.
 * **Sticky Add to Cart.** On phones, keeps the price and the Add to cart button at the bottom of the screen while the main button is out of view. It uses the page's own add-to-cart form, so quantities, options and notices work as usual, and it shows the price of the option the shopper selected. It does not appear for grouped or external products, nor for products that are out of stock.
 * **Dark Mode Toggle.** Switches the site to the dark style variation of the active theme, and can follow the visitor's device setting until they choose.
 
@@ -33,7 +33,7 @@ Each is a checkbox that is off until you check it.
 
 * **The new Saudi riyal symbol** (WooCommerce → Settings → General). Shows the new symbol instead of “ر.س” on the storefront. See the next section.
 * **Arabic search** (WooCommerce → Settings → Products). A shopper who types «دلة» finds «دلّة». The storefront search ignores diacritics and the tatweel, and reads أ إ آ as ا, ى as ي, and ة as ه, in products, posts and pages. It covers the search form and the search results page; apps that search through the WooCommerce Store API get WooCommerce's own search. WordPress's own search still runs; this only adds matches, and lists items whose title matches first. It builds no index, so every search goes through every product, post and page: with a large catalog, try it on a copy of your store's data before turning it on.
-* **Discounts on products with options** (WooCommerce → Settings → Products). WooCommerce shows a price range for a product with options, without the price before the discount. With this on, the product shows “From” and the price of its cheapest option, with that same option's regular price struck through. When the cheapest option is not the discounted one, the range stays.
+* **Discounts on products with options** (WooCommerce → Settings → Products). WooCommerce shows a price range for a product with options, without the price before the discount. With this on, the product shows “From” and the price of its cheapest option that can be bought (in stock, or taking backorders), with that same option's regular price struck through, and the sale badge of WooCommerce's blocks shows that option's discount. When that option is not discounted, the range stays.
 
 **The new Saudi riyal symbol**
 
@@ -60,13 +60,6 @@ Khazaf Tools does not track visitors, does not collect personal data and makes n
 * The WhatsApp button is a link. WhatsApp receives nothing unless the shopper follows it.
 * WooCommerce itself sets cookies for the cart and the session, and, from the first visit, cookies named sbjs_* for its Order Attribution feature. You can turn that feature off in WooCommerce → Settings → Advanced → Features.
 
-**External services**
-
-The plugin itself connects to no external service. Two blocks print links to other sites, which the visitor's browser opens only when the visitor follows them:
-
-* WhatsApp Button links to wa.me, a service of WhatsApp LLC, with the store's number and the optional prefilled message the store owner wrote. Nothing is sent before the visitor clicks. WhatsApp terms: https://www.whatsapp.com/legal/terms-of-service, privacy policy: https://www.whatsapp.com/legal/privacy-policy
-* Business Details links to the verification page address the store owner enters, if any. In the editor, the block mentions the address of the Saudi Ministry of Commerce's inquiry page as a hint; the plugin never opens it.
-
 Designed and developed by Sultan (https://bysltan.com/themes).
 
 == Installation ==
@@ -85,7 +78,7 @@ Designed and developed by Sultan (https://bysltan.com/themes).
 
 = The free-shipping bar does not show. Why? =
 
-It needs a “Free shipping” method that is enabled and requires a minimum order amount (“A minimum order amount” or “A minimum order amount OR a coupon”), in the shipping zone that matches the shopper's address, or your store address before the shopper gives one. Methods that require a coupon together with a minimum amount are skipped, because the bar could not tell the truth about them. If the zone also has free shipping without any condition, every order already ships free, so the bar stays hidden. The bar also hides for carts that need no shipping.
+It needs a “Free shipping” method that is enabled and requires a minimum order amount (“A minimum order amount” or “A minimum order amount OR coupon”), in the shipping zone that matches the shopper's address, or your store address before the shopper gives one. A method that requires a coupon, alone or together with a minimum amount, sets no threshold, because the cart's amount alone cannot reach it. When WooCommerce gives free shipping through such a method, after a free-shipping coupon, the bar says the order qualifies. If the zone also has free shipping without any condition, every order already ships free, so the bar stays hidden. The bar also hides for carts that need no shipping.
 
 = Does the free-shipping bar count discounts and tax? =
 
@@ -97,7 +90,7 @@ Yes. A page that shows a cart's amounts tells caches not to store it, as WooComm
 
 = The dark mode toggle does not show. Why? =
 
-The toggle switches to a style variation of your theme with a dark background. It shows nothing when the theme has none, or when the site already uses a dark style. You can pick the variation in the block settings.
+The toggle switches to a style variation of your theme with a dark background. It shows nothing when the theme has none, or when the site already uses a dark style. You can pick another dark variation in the block settings; a light one is never used.
 
 The dark scheme applies on pages that show the toggle, so place it in the header or footer to keep the visitor's choice on every page.
 
@@ -123,7 +116,7 @@ No. Its settings are three checkboxes inside WooCommerce's own settings: the riy
 
 == External services ==
 
-The plugin makes no requests of its own: no page loads anything from another site because of it, and it sends no data anywhere. Two blocks can show links to outside services, and a link is followed only when someone clicks it.
+The plugin connects to no external service: no page loads anything from another site because of it, and it sends no data anywhere. The only request it makes goes to your own site: after the cart changes, the free-shipping bar asks its `khazaf-tools/v1/free-shipping` REST route for the visitor's progress. Two blocks can show links to outside services, and a link is followed only when someone clicks it.
 
 **WhatsApp (wa.me)**
 
