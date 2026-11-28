@@ -580,7 +580,7 @@ try {
 	};
 
 	$options['variable_discount'] = 'no';
-	$check( 'off: WooCommerce shows a range with no earlier price', false === strpos( $price_of(), '<del' ) );
+	$check( 'off: WooCommerce shows a range with no regular price', false === strpos( $price_of(), '<del' ) );
 
 	// The numbers as this store displays them, with or without tax.
 	$displayed = static function ( $product, $price ) {
@@ -590,7 +590,7 @@ try {
 	$options['variable_discount'] = 'yes';
 	$shown                        = $price_of();
 	$check(
-		'on: the cheapest option is shown with its own earlier price',
+		'on: the cheapest option is shown with its own regular price',
 		false !== strpos( $shown, '<del' )
 			&& false !== strpos( $shown, $displayed( $small_one, 420 ) )
 			&& false !== strpos( $shown, $displayed( $small_one, 365 ) )
@@ -602,12 +602,12 @@ try {
 	/* translators: %s: the price of a product's cheapest option. */
 	$from_word = trim( sprintf( __( 'From %s', 'khazaf-tools' ), '' ) );
 	$check(
-		'on: "From" sits with the current price, after the earlier one',
+		'on: "From" sits with the current price, after the regular one',
 		1 === preg_match( '#<del[^>]*>.*</del>.*<ins[^>]*>\\s*' . preg_quote( $from_word, '#' ) . '#us', $shown ),
 		wp_strip_all_tags( $shown )
 	);
 
-	// Now the discounted option is the dearer one: the cheapest has no earlier price.
+	// Now the discounted option is the dearer one: the cheapest is not discounted.
 	$small_one->set_sale_price( '' );
 	$small_one->save();
 	$large_one->set_sale_price( '500' );
@@ -615,6 +615,89 @@ try {
 	WC_Product_Variable::sync( $variable->get_id() );
 	$check( 'on: when the cheapest option is not discounted, the range stays', false === strpos( $price_of(), '<del' ), wp_strip_all_tags( $price_of() ) );
 
+	// Options a shopper cannot buy are passed over: the shown option must be
+	// in stock or take backorders. Each row: regular price, sale price, stock status.
+	$make_variable = static function ( $name, $rows ) use ( &$created ) {
+		$product   = new WC_Product_Variable();
+		$attribute = new WC_Product_Attribute();
+		$attribute->set_name( 'Size' );
+		$attribute->set_options( array_keys( $rows ) );
+		$attribute->set_visible( true );
+		$attribute->set_variation( true );
+		$product->set_name( $name );
+		$product->set_status( 'publish' );
+		$product->set_attributes( array( $attribute ) );
+		$created['products'][] = $product->save();
+
+		$items = array();
+		foreach ( $rows as $size => $row ) {
+			$item = new WC_Product_Variation();
+			$item->set_parent_id( $product->get_id() );
+			$item->set_attributes( array( 'size' => $size ) );
+			$item->set_regular_price( (string) $row[0] );
+			if ( null !== $row[1] ) {
+				$item->set_sale_price( (string) $row[1] );
+			}
+			$item->set_stock_status( $row[2] );
+			$item->set_status( 'publish' );
+			$created['products'][] = $item->save();
+			$items[ $size ]        = $item;
+		}
+
+		WC_Product_Variable::sync( $product->get_id() );
+
+		return array( $product->get_id(), $items );
+	};
+	$price_html    = static function ( $product_id ) {
+		wc_delete_product_transients( $product_id );
+
+		return wc_get_product( $product_id )->get_price_html();
+	};
+
+	$hide_sold_out = 'no';
+	$hiding        = static function () use ( &$hide_sold_out ) {
+		return $hide_sold_out;
+	};
+	add_filter( 'pre_option_woocommerce_hide_out_of_stock_items', $hiding );
+
+	$options['variable_discount'] = 'yes';
+
+	// One product per setting: WooCommerce keeps a product's option prices for
+	// the rest of the request, and the setting never changes within one.
+	foreach ( array( 'no', 'yes' ) as $hide_sold_out ) {
+		list( $sold_out_cheapest ) = $make_variable(
+			'Khazaf Tools test: cheapest option sold out',
+			array(
+				'Small' => array( 420, 365, 'outofstock' ),
+				'Large' => array( 590, null, 'instock' ),
+			)
+		);
+		$shown                     = $price_html( $sold_out_cheapest );
+		$check( "on: the cheapest option is sold out and the next is not discounted (hide sold-out items: {$hide_sold_out}): WooCommerce's price stays", false === strpos( $shown, '<del' ), wp_strip_all_tags( $shown ) );
+	}
+	$hide_sold_out = 'no';
+
+	foreach ( array( 'instock', 'onbackorder' ) as $status ) {
+		list( $next_one, $items ) = $make_variable(
+			'Khazaf Tools test: next option ' . $status,
+			array(
+				'Small'  => array( 300, null, 'outofstock' ),
+				'Medium' => array( 420, 365, $status ),
+				'Large'  => array( 590, null, 'instock' ),
+			)
+		);
+		$shown                    = $price_html( $next_one );
+		$check(
+			"on: the cheapest option is sold out: the next one ({$status}) is shown, with its own regular price",
+			false !== strpos( $shown, '<del' )
+				&& false !== strpos( $shown, $displayed( $items['Medium'], 420 ) )
+				&& false !== strpos( $shown, $displayed( $items['Medium'], 365 ) )
+				&& false === strpos( $shown, $displayed( $items['Small'], 300 ) ),
+			wp_strip_all_tags( $shown )
+		);
+	}
+
+	remove_filter( 'pre_option_woocommerce_hide_out_of_stock_items', $hiding );
 	$options['variable_discount'] = 'no';
 
 	/*
