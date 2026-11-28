@@ -385,8 +385,13 @@ try {
 	WC()->cart->empty_cart();
 	WC()->cart->add_to_cart( $cup->get_id(), 1 );
 	WC()->cart->apply_coupon( $ships_free->get_code() );
-	$case( 'a coupon-only method beside the threshold, coupon applied', 'reached' );
+	$state = $case( 'a coupon-only method beside the threshold, coupon applied', 'reached' );
 	$said( 'a coupon-only method beside the threshold, coupon applied', 'reached' );
+
+	// The bar is full there, and a screen reader must not hear "47.83 of 300".
+	$view = $state ? khazaf_tools_free_shipping_view( $state ) : null;
+	$check( 'qualified below the threshold: the progress value is the maximum', $view && (float) $view['now'] === (float) $view['max'], $view ? $view['now'] . ' of ' . $view['max'] : 'no view' );
+	$check( 'qualified below the threshold: the value text says the order qualifies', $view && trim( wp_strip_all_tags( $view['message'] ) ) === $view['valuetext'], $view ? $view['valuetext'] : 'no view' );
 
 	WC()->cart->remove_coupons();
 	$case( 'a coupon-only method beside the threshold, no coupon', 'progress' );

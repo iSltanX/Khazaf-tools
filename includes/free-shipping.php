@@ -264,7 +264,17 @@ function khazaf_tools_free_shipping_view( $state ) {
 			$message = '';
 	}
 
-	$now = min( $state['total'], $state['threshold'] );
+	if ( 'reached' === $state['status'] ) {
+		// A full bar, which a screen reader hears as the message itself: a
+		// coupon can qualify a cart far below the threshold, and "47.83 of
+		// 300" would then contradict what the bar shows.
+		$now       = $state['threshold'];
+		$valuetext = trim( html_entity_decode( wp_strip_all_tags( $message ), ENT_QUOTES, 'UTF-8' ) );
+	} else {
+		$now = min( $state['total'], $state['threshold'] );
+		/* translators: 1: cart total counted toward free shipping. 2: minimum order amount for free shipping. Both include the currency. */
+		$valuetext = sprintf( __( '%1$s of %2$s', 'khazaf-tools' ), khazaf_tools_plain_price( $now ), khazaf_tools_plain_price( $state['threshold'] ) );
+	}
 
 	return array(
 		'status'    => $state['status'],
@@ -272,8 +282,7 @@ function khazaf_tools_free_shipping_view( $state ) {
 		'now'       => $now,
 		'max'       => $state['threshold'],
 		'percent'   => $state['percent'],
-		/* translators: 1: cart total counted toward free shipping. 2: minimum order amount for free shipping. Both include the currency. */
-		'valuetext' => sprintf( __( '%1$s of %2$s', 'khazaf-tools' ), khazaf_tools_plain_price( $now ), khazaf_tools_plain_price( $state['threshold'] ) ),
+		'valuetext' => $valuetext,
 	);
 }
 
