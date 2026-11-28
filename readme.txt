@@ -8,13 +8,13 @@ Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Honest store blocks for WooCommerce: free-shipping progress, delivery promise, WhatsApp, trust line, sticky add to cart, dark mode, riyal symbol.
+Store blocks for WooCommerce that take every number from your store: free-shipping progress, delivery promise, WhatsApp, dark mode, riyal symbol.
 
 == Description ==
 
-Khazaf Tools adds a few small blocks that WooCommerce stores often ask for, built to tell shoppers the truth: no fake countdowns, no invented stock levels, no numbers typed twice.
+Khazaf Tools adds a few small blocks that WooCommerce stores often ask for. Every number a shopper sees comes from your store: the free-shipping threshold from your shipping settings, prices from your products, and the rest from what you write in the blocks.
 
-It is the companion plugin of the Khazaf Store theme, and works with any block theme. Its blocks take their colors and sizes from the theme's own presets. Everything it adds is off, or absent, until you turn it on or insert it.
+It is the companion plugin of the Khazaf Store theme. Built for block themes, and tested with Khazaf Store and Twenty Twenty-Five. Its blocks take their colors and sizes from the theme's own presets. Everything it adds is off, or absent, until you turn it on or insert it.
 
 **Six blocks**
 

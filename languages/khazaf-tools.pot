@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T11:56:24+00:00\n"
+"POT-Creation-Date: 2026-11-28T11:57:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: khazaf-tools\n"
@@ -28,7 +28,7 @@ msgstr ""
 
 #. Description of the plugin
 #: khazaf-tools.php
-msgid "Honest store blocks for WooCommerce: free-shipping bar, delivery promise, WhatsApp, trust line, sticky add to cart, dark mode, riyal sign."
+msgid "Store blocks for WooCommerce that take every number from your store: free-shipping progress, delivery promise, WhatsApp, business details, sticky add to cart, dark mode, riyal symbol."
 msgstr ""
 
 #. Author of the plugin

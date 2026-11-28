@@ -1,14 +1,14 @@
 <div dir="rtl">
 
 <p align="center">
-  <img src=".github/banner.png" width="772" alt="Khazaf Tools: كتل صادقة لمتاجر WooCommerce">
+  <img src=".github/banner.png" width="772" alt="Khazaf Tools: كتل لمتاجر WooCommerce">
 </p>
 
 <h1 align="center">Khazaf Tools</h1>
 
 <p align="center">
   إضافة مجانية لمتاجر WooCommerce: ست كتل صغيرة يكثر طلبها، وثلاثة خيارات.<br>
-  تقول الصحيح وحده: حدّ الشحن من إعداداتك، والخصم بسعره السابق، وبلا عدّاد ولا تتبّع.
+  كل رقم يراه المشتري يأتي من متجرك: حدّ الشحن من إعداداتك، والسعر المخفّض بجوار السعر قبل الخصم، ولا تضيف تتبّعًا.
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
   الإصدار 1.0.0
 </p>
 
-رفيقة قالب [«خزف»](https://bysltan.com/themes/khazaf)، وتعمل مع أي قالب كتلي: كتلها تأخذ ألوانها ومقاساتها من رموز القالب النشط (`--wp--preset--*`).
+رفيقة قالب [«خزف»](https://bysltan.com/themes/khazaf). صُمّمت للقوالب الكتلية، وجُرّبت مع «خزف» وTwenty Twenty-Five. وكتلها تأخذ ألوانها ومقاساتها من رموز القالب النشط (`--wp--preset--*`).
 
 ## ما تفعله
 
@@ -57,7 +57,7 @@
 | ووردبريس | 7.1 أو أحدث |
 | WooCommerce | 11.3 أو أحدث، والإضافة تتطلّبه (`Requires Plugins`) |
 | PHP | 7.4 أو أحدث |
-| القالب | أي قالب كتلي |
+| القالب | قالب كتلي |
 
 1. نزّل الحزمة من صفحة الإصدارات في هذا المستودع، أو ابنِها كما في «التغليف» أدناه.
 2. في لوحة ووردبريس: الإضافات ← «إضافة إضافة» ← «رفع إضافة»، ثم فعّلها.
@@ -164,7 +164,7 @@ Khazaf Tools WordPress Plugin, Copyright 2026 Sultan. تُوزَّع بشروط 
 
 <p align="center">
   A free plugin for WooCommerce stores: six small blocks that stores often ask for, and three options.<br>
-  It states only what is true: the shipping threshold from your settings, a discount beside its earlier price, no countdown, no tracking.
+  Every number a shopper sees comes from your store: the shipping threshold from your settings, a sale price beside its regular price, and no tracking added.
 </p>
 
 <p align="center">
@@ -173,7 +173,7 @@ Khazaf Tools WordPress Plugin, Copyright 2026 Sultan. تُوزَّع بشروط 
   Version 1.0.0
 </p>
 
-The companion of the [Khazaf Store](https://bysltan.com/themes/khazaf?lang=en) theme, and it works with any block theme: its blocks take their colors and sizes from the active theme's presets (`--wp--preset--*`).
+The companion of the [Khazaf Store](https://bysltan.com/themes/khazaf?lang=en) theme. Built for block themes, and tested with Khazaf Store and Twenty Twenty-Five. Its blocks take their colors and sizes from the active theme's presets (`--wp--preset--*`).
 
 ## What it does
 
@@ -212,7 +212,7 @@ The companion of the [Khazaf Store](https://bysltan.com/themes/khazaf?lang=en) t
 | WordPress | 7.1 or later |
 | WooCommerce | 11.3 or later; the plugin requires it (`Requires Plugins`) |
 | PHP | 7.4 or later |
-| Theme | Any block theme |
+| Theme | A block theme |
 
 1. Download the package from this repository's releases, or build it as described under Packaging.
 2. In WordPress: Plugins > Add Plugin > Upload Plugin, then activate it.
