@@ -203,62 +203,88 @@ function khazaf_tools_free_shipping_counted_total( $cart, $ignore_discounts ) {
 }
 
 /**
- * The share of each amount added to the cart that still counts after coupon
- * discounts. A percentage coupon takes its share of what is added too, so
- * 10 more in a cart with a 10% coupon counts as 9. A fixed cart discount does
- * not grow with the cart, so it takes nothing from what is added.
+ * How an amount added to the cart counts after the coupons in it, for a
+ * "Free shipping" method that applies its minimum after discounts.
  *
- * Only percentage coupons that apply to every product are counted. When a
- * coupon leaves some products undiscounted, adding those products reaches the
- * minimum soonest, and that is the smallest amount the bar can promise.
+ * - A percentage coupon takes its share of what is added too, so 10 more in
+ *   a cart with a 10% coupon counts as 9.
+ * - A fixed cart coupon larger than the cart is not used up yet: the next
+ *   amounts added go to the rest of it first, and count only after that.
+ *   Once used up, it takes nothing from what is added.
+ * - A fixed discount per item, or a coupon limited to some products, takes
+ *   from an addition according to what the shopper adds, so no amount to add
+ *   can be promised: the bar then says what is left after discounts.
  *
  * @param WC_Cart $cart Cart.
- * @return float Between 0 and 1.
+ * @return array { share: float, used_first: float, certain: bool }
  */
-function khazaf_tools_free_shipping_counted_share( $cart ) {
+function khazaf_tools_free_shipping_additions( $cart ) {
 	$sequential = 'yes' === get_option( 'woocommerce_calc_discounts_sequentially', 'no' );
+	$ex_tax     = ! $cart->display_prices_including_tax();
 	$share      = 1.0;
 	$taken      = 0.0;
+	$used_first = 0.0;
+	$certain    = true;
 
-	foreach ( $cart->get_coupons() as $coupon ) {
-		if ( ! $coupon->is_type( 'percent' ) ) {
+	foreach ( $cart->get_coupons() as $code => $coupon ) {
+		$amount = (float) $coupon->get_amount();
+		if ( $amount <= 0 ) {
 			continue;
 		}
 
 		$limited = $coupon->get_product_ids() || $coupon->get_product_categories()
 			|| $coupon->get_excluded_product_ids() || $coupon->get_excluded_product_categories()
-			|| $coupon->get_exclude_sale_items() || $coupon->get_limit_usage_to_x_items();
-		if ( $limited ) {
+			|| $coupon->get_exclude_sale_items() || $coupon->get_limit_usage_to_x_items()
+			|| (float) $coupon->get_maximum_amount() > 0;
+
+		if ( $coupon->is_type( 'percent' ) && ! $limited ) {
+			$rate = min( 100, $amount ) / 100;
+			if ( $sequential ) {
+				$share *= 1 - $rate;
+			} else {
+				$taken += $rate;
+			}
 			continue;
 		}
 
-		$rate = min( 100, max( 0, (float) $coupon->get_amount() ) ) / 100;
-
-		if ( $sequential ) {
-			$share *= 1 - $rate;
-		} else {
-			$taken += $rate;
+		if ( $coupon->is_type( 'fixed_cart' ) ) {
+			$left = max( 0.0, $amount - (float) $cart->get_coupon_discount_amount( $code, $ex_tax ) );
+			if ( $left <= 0 ) {
+				continue;
+			}
+			if ( ! $limited ) {
+				$used_first += $left;
+				continue;
+			}
 		}
+
+		$certain = false;
 	}
 
 	if ( ! $sequential ) {
 		$share = 1 - $taken;
 	}
 
-	return max( 0.0, min( 1.0, $share ) );
+	return array(
+		'share'      => max( 0.0, min( 1.0, $share ) ),
+		'used_first' => $used_first,
+		'certain'    => $certain,
+	);
 }
 
 /**
  * The smallest amount, in the store's smallest currency unit, that brings a
  * counted total to a minimum: WooCommerce compares the total rounded to the
- * price decimals, and only a share of what is added may count.
+ * price decimals; part of what is added may first use up the rest of a fixed
+ * cart coupon; and only a share of the remainder may count.
  *
- * @param float $counted   Total the method counts now.
- * @param float $threshold The method's minimum order amount.
- * @param float $share     Share of an added amount that counts (0 < share <= 1).
+ * @param float $counted    Total the method counts now.
+ * @param float $threshold  The method's minimum order amount.
+ * @param float $share      Share of an added amount that counts (0 < share <= 1).
+ * @param float $used_first Amount the first additions use up before any of them counts.
  * @return float Amount to add, never less than the smallest unit while the minimum is not met.
  */
-function khazaf_tools_free_shipping_amount_to_add( $counted, $threshold, $share ) {
+function khazaf_tools_free_shipping_amount_to_add( $counted, $threshold, $share, $used_first = 0.0 ) {
 	$decimals = wc_get_price_decimals();
 	$unit     = pow( 10, $decimals );
 
@@ -266,14 +292,18 @@ function khazaf_tools_free_shipping_amount_to_add( $counted, $threshold, $share 
 		return 0.0;
 	}
 
+	$counts = static function ( $added ) use ( $counted, $share, $used_first, $decimals ) {
+		return round( $counted + max( 0.0, $added * $share - $used_first ), $decimals );
+	};
+
 	// A threshold may carry more decimals than prices show. What is left is
 	// rounded up to the smallest amount the store can charge, never down:
 	// "Add 0.00" would tell a shopper who has not qualified that nothing is missing.
-	$units = max( 1, (int) ceil( round( ( $threshold - $counted ) / $share * $unit, 6 ) ) );
+	$units = max( 1, (int) ceil( round( ( $threshold - $counted + $used_first ) / $share * $unit, 6 ) ) );
 
 	// WooCommerce rounds the counted total before it compares, so with a
 	// partial share one unit less may already be enough.
-	while ( $units > 1 && round( $counted + ( $units - 1 ) / $unit * $share, $decimals ) >= $threshold ) {
+	while ( $units > 1 && $counts( ( $units - 1 ) / $unit ) >= $threshold ) {
 		--$units;
 	}
 
@@ -281,8 +311,31 @@ function khazaf_tools_free_shipping_amount_to_add( $counted, $threshold, $share 
 }
 
 /**
+ * Rounds an amount up to the smallest unit the store charges.
+ *
+ * @param float $amount Amount.
+ * @return float
+ */
+function khazaf_tools_free_shipping_round_up( $amount ) {
+	if ( $amount <= 0 ) {
+		return 0.0;
+	}
+
+	$unit = pow( 10, wc_get_price_decimals() );
+
+	return max( 1, ceil( round( $amount * $unit, 6 ) ) ) / $unit;
+}
+
+/**
  * Measures the cart against the free-shipping rules, and keeps the one the
- * shopper reaches with the smallest amount added.
+ * shopper is closest to.
+ *
+ * For each rule, "closest" is the amount to add when the coupons in the cart
+ * let it be known. When they do not (a fixed discount per item, a coupon
+ * limited to some products), what is left after discounts is the most that
+ * can be said, and it is also the least that must be added, since discounts
+ * only take from what is added. The bar follows the rule with the smallest of
+ * these, and on a tie the one it can give an amount to add for.
  *
  * @return array|null Progress state, or null when no rule applies.
  */
@@ -297,13 +350,17 @@ function khazaf_tools_free_shipping_state() {
 	$offered     = false;
 	$needs_items = true;
 	$coupon      = false;
-	$share       = 1.0;
+	$additions   = array(
+		'share'      => 1.0,
+		'used_first' => 0.0,
+		'certain'    => true,
+	);
 
 	if ( $cart ) {
 		$count       = $cart->get_cart_contents_count();
 		$needs_items = 0 === $count || $cart->needs_shipping();
 		$coupon      = khazaf_tools_free_shipping_coupon_applied( $cart );
-		$share       = khazaf_tools_free_shipping_counted_share( $cart );
+		$additions   = khazaf_tools_free_shipping_additions( $cart );
 
 		// A coupon, or another free shipping method, may already give free
 		// shipping before the threshold: WooCommerce's own answer comes first.
@@ -318,22 +375,32 @@ function khazaf_tools_free_shipping_state() {
 			continue;
 		}
 
-		$total      = $cart ? khazaf_tools_free_shipping_counted_total( $cart, $rule['ignore_discounts'] ) : 0.0;
-		$rule_share = $rule['ignore_discounts'] ? 1.0 : $share;
+		$total = $cart ? khazaf_tools_free_shipping_counted_total( $cart, $rule['ignore_discounts'] ) : 0.0;
 
-		if ( $rule_share <= 0 && $total < $rule['min_amount'] ) {
+		if ( $rule['ignore_discounts'] ) {
+			$certain   = true;
+			$remaining = khazaf_tools_free_shipping_amount_to_add( $total, $rule['min_amount'], 1.0 );
+		} elseif ( ! $additions['certain'] ) {
+			$certain   = false;
+			$remaining = khazaf_tools_free_shipping_round_up( $rule['min_amount'] - $total );
+		} elseif ( $additions['share'] <= 0 && $total < $rule['min_amount'] ) {
 			// Coupons take everything added, so adding to the cart never reaches this minimum.
 			continue;
+		} else {
+			$certain   = true;
+			$remaining = khazaf_tools_free_shipping_amount_to_add( $total, $rule['min_amount'], max( $additions['share'], 0.000001 ), $additions['used_first'] );
 		}
 
-		$remaining = khazaf_tools_free_shipping_amount_to_add( $total, $rule['min_amount'], max( $rule_share, 0.000001 ) );
+		$closer = null === $chosen
+			|| $remaining < $chosen['remaining']
+			|| ( $remaining === $chosen['remaining'] && $certain && ! $chosen['certain'] );
 
-		// The smallest amount wins; on a tie, the lower minimum, which the rules are sorted by.
-		if ( null === $chosen || $remaining < $chosen['remaining'] ) {
+		if ( $closer ) {
 			$chosen = array(
 				'rule'      => $rule,
 				'total'     => $total,
 				'remaining' => $remaining,
+				'certain'   => $certain,
 			);
 		}
 	}
@@ -368,6 +435,9 @@ function khazaf_tools_free_shipping_state() {
 		'threshold' => $threshold,
 		'total'     => $total,
 		'remaining' => $remaining,
+		// "add": what is left is the amount to add. "after-discounts": it is what
+		// the cart lacks after discounts, and the amount to add depends on what is added.
+		'measure'   => $chosen['certain'] ? 'add' : 'after-discounts',
 		'percent'   => $percent,
 	);
 }
@@ -419,8 +489,13 @@ function khazaf_tools_free_shipping_view( $state ) {
 			$message = __( 'Your order qualifies for <strong>free shipping</strong>.', 'khazaf-tools' );
 			break;
 		case 'progress':
-			/* translators: %s: amount left to reach free shipping, with currency. */
-			$message = sprintf( __( 'Add %s to get <strong>free shipping</strong>.', 'khazaf-tools' ), wc_price( $state['remaining'] ) );
+			if ( isset( $state['measure'] ) && 'after-discounts' === $state['measure'] ) {
+				/* translators: %s: amount the cart lacks after coupon discounts to reach the free-shipping minimum, with currency. */
+				$message = sprintf( __( '%s left to reach the <strong>free shipping</strong> minimum, after discounts.', 'khazaf-tools' ), wc_price( $state['remaining'] ) );
+			} else {
+				/* translators: %s: amount left to reach free shipping, with currency. */
+				$message = sprintf( __( 'Add %s to get <strong>free shipping</strong>.', 'khazaf-tools' ), wc_price( $state['remaining'] ) );
+			}
 			break;
 		case 'empty':
 			/* translators: %s: minimum order amount for free shipping, with currency. */
@@ -438,8 +513,13 @@ function khazaf_tools_free_shipping_view( $state ) {
 		$valuetext = trim( html_entity_decode( wp_strip_all_tags( $message ), ENT_QUOTES, 'UTF-8' ) );
 	} else {
 		$now = min( $state['total'], $state['threshold'] );
-		/* translators: 1: cart total counted toward free shipping. 2: minimum order amount for free shipping. Both include the currency. */
-		$valuetext = sprintf( __( '%1$s of %2$s', 'khazaf-tools' ), khazaf_tools_plain_price( $now ), khazaf_tools_plain_price( $state['threshold'] ) );
+		if ( isset( $state['measure'] ) && 'after-discounts' === $state['measure'] ) {
+			/* translators: 1: cart total after coupon discounts, counted toward free shipping. 2: minimum order amount for free shipping. Both include the currency. */
+			$valuetext = sprintf( __( '%1$s of %2$s, after discounts', 'khazaf-tools' ), khazaf_tools_plain_price( $now ), khazaf_tools_plain_price( $state['threshold'] ) );
+		} else {
+			/* translators: 1: cart total counted toward free shipping. 2: minimum order amount for free shipping. Both include the currency. */
+			$valuetext = sprintf( __( '%1$s of %2$s', 'khazaf-tools' ), khazaf_tools_plain_price( $now ), khazaf_tools_plain_price( $state['threshold'] ) );
+		}
 	}
 
 	return array(

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Khazaf Tools 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/khazaf-tools\n"
-"POT-Creation-Date: 2026-11-28T14:00:14+00:00\n"
+"POT-Creation-Date: 2026-11-28T15:32:05+00:00\n"
 "PO-Revision-Date: 2026-11-28 12:00+0000\n"
 "Last-Translator: Sultan\n"
 "Language-Team: Arabic\n"
@@ -79,24 +79,36 @@ msgstr "راسلنا في واتساب"
 msgid "Riyal"
 msgstr "ريال"
 
-#: includes/free-shipping.php:253
+#: includes/free-shipping.php:489
 msgid "Your order qualifies for <strong>free shipping</strong>."
 msgstr "طلبك يستحق <strong>الشحن المجاني</strong>."
 
+#. translators: %s: amount the cart lacks after coupon discounts to reach the free-shipping minimum, with currency.
+#: includes/free-shipping.php:494
+#, php-format
+msgid "%s left to reach the <strong>free shipping</strong> minimum, after discounts."
+msgstr "تبقّى %s على حدّ <strong>الشحن المجاني</strong> بعد الخصم."
+
 #. translators: %s: amount left to reach free shipping, with currency.
-#: includes/free-shipping.php:257 blocks/free-shipping-bar/index.js:94
+#: includes/free-shipping.php:497 blocks/free-shipping-bar/index.js:94
 #, php-format
 msgid "Add %s to get <strong>free shipping</strong>."
 msgstr "أضف %s لتحصل على <strong>شحن مجاني</strong>."
 
 #. translators: %s: minimum order amount for free shipping, with currency.
-#: includes/free-shipping.php:261
+#: includes/free-shipping.php:502
 #, php-format
 msgid "Free shipping on orders of %s or more."
 msgstr "الشحن مجاني للطلبات من %s فأكثر."
 
+#. translators: 1: cart total after coupon discounts, counted toward free shipping. 2: minimum order amount for free shipping. Both include the currency.
+#: includes/free-shipping.php:518
+#, php-format
+msgid "%1$s of %2$s, after discounts"
+msgstr "%1$s من %2$s بعد الخصم"
+
 #. translators: 1: cart total counted toward free shipping. 2: minimum order amount for free shipping. Both include the currency.
-#: includes/free-shipping.php:276
+#: includes/free-shipping.php:521
 #, php-format
 msgid "%1$s of %2$s"
 msgstr "%1$s من %2$s"

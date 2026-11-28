@@ -84,7 +84,7 @@ If the bar was not shown when the page loaded, because the shopper's address was
 
 = Does the free-shipping bar count discounts and tax? =
 
-It counts the cart the same way WooCommerce does when it decides whether free shipping is available, including the method's “Apply minimum order rule before coupon discount” setting.
+It counts the cart the same way WooCommerce does when it decides whether free shipping is available, including the method's “Apply minimum order rule before coupon discount” setting. A fixed cart coupon larger than the cart is used up by the first amounts added, so those count toward the amount the bar asks for. With a fixed discount per item, or a coupon limited to some products, what an addition counts depends on what the shopper adds, so the bar says how much the cart lacks after discounts instead of an amount to add.
 
 = Does the free-shipping bar work behind a page cache? =
 
@@ -149,7 +149,7 @@ In the editor, the Business Details block shows the address of the Ministry of C
 Released 28 November 2026.
 
 * Free Shipping Progress says the order qualifies when WooCommerce gives free shipping another way, such as with a free-shipping coupon.
-* Free Shipping Progress follows the free shipping method the shopper reaches with the smallest amount added, when a zone has more than one, counting the cart as each method does. It used to follow the smallest minimum, which could ask for more than was left. What is left also accounts for a percentage coupon taking its share of what is added.
+* Free Shipping Progress follows the free shipping method the shopper reaches with the smallest amount added, when a zone has more than one, counting the cart as each method does. It used to follow the smallest minimum, which could ask for more than was left. What is left also accounts for a percentage coupon taking its share of what is added, and for a fixed cart coupon the first additions use up. With a fixed discount per item, or a coupon limited to some products, the bar says what the cart lacks after discounts.
 * Free Shipping Progress counts toward a minimum that also requires a coupon once a free-shipping coupon is applied.
 * Free Shipping Progress fills the bar only once the order qualifies, and screen readers then hear that it qualifies.
 * With an empty cart, Free Shipping Progress now reads “Free shipping on orders of … or more”, since an order equal to the minimum qualifies.

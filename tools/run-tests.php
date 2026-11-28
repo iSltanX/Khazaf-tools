@@ -529,6 +529,73 @@ try {
 	WC()->cart->add_to_cart( $eleven->get_id(), 1 );
 	$case( 'a 10% coupon: 11.11 added, WooCommerce offers free shipping', 'reached' );
 
+	/*
+	 * A fixed cart coupon of 100 on a cart of 95 is not used up: the next 5
+	 * added go to it before anything counts. With a minimum of 20 after
+	 * discounts, the bar must say 25, then 5 once 20 is added, and qualify
+	 * once those 5 are added. Before this fix it said 20.
+	 */
+	$cloth   = $make_product( 'Khazaf Tools test: cloth', 20 );
+	$hundred = new WC_Coupon();
+	$hundred->set_code( 'khazaf-tools-test-hundred' );
+	$hundred->set_discount_type( 'fixed_cart' );
+	$hundred->set_amount( 100 );
+	$created['coupons'][] = $hundred->save();
+	$method(
+		array(
+			'requires'         => 'min_amount',
+			'min_amount'       => '20',
+			'ignore_discounts' => 'no',
+		),
+		$free
+	);
+	$method( $off, $second );
+	WC()->cart->empty_cart();
+	WC()->cart->add_to_cart( $lamp->get_id(), 1 );
+	WC()->cart->apply_coupon( $hundred->get_code() );
+	$state = $case( 'a coupon of 100 on 95, minimum of 20 after discounts', 'progress' );
+	$check( 'a coupon of 100 on 95: 25 left, the coupon\'s last 5 first', $amount_is( $state, 25 ) && 'add' === $state['measure'], $shown( $state ) );
+	WC()->cart->add_to_cart( $cloth->get_id(), 1 );
+	$state = $case( 'a coupon of 100: 20 added', 'progress' );
+	$check( 'a coupon of 100: 20 added, 5 left', $amount_is( $state, 5 ), $shown( $state ) );
+	WC()->cart->add_to_cart( $five->get_id(), 1 );
+	$case( 'a coupon of 100: 5 more added, WooCommerce offers free shipping', 'reached' );
+	$said( 'a coupon of 100: 5 more added', 'reached' );
+
+	/*
+	 * A fixed discount of 20 per item: what an addition counts depends on what
+	 * is added (an item of 25 counts 5), so the bar cannot promise an amount to
+	 * add. It says what is left after discounts: 25 on 95 less 20, then 20 once
+	 * an item of 25 is added. An item of 45 then reaches the minimum of 100.
+	 */
+	$jug      = $make_product( 'Khazaf Tools test: jug', 25 );
+	$tray     = $make_product( 'Khazaf Tools test: small tray', 45 );
+	$per_item = new WC_Coupon();
+	$per_item->set_code( 'khazaf-tools-test-per-item' );
+	$per_item->set_discount_type( 'fixed_product' );
+	$per_item->set_amount( 20 );
+	$created['coupons'][] = $per_item->save();
+	$method( $after_100, $free );
+	$method( $off, $second );
+	WC()->cart->empty_cart();
+	WC()->cart->add_to_cart( $lamp->get_id(), 1 );
+	WC()->cart->apply_coupon( $per_item->get_code() );
+	$state = $case( '20 off each item on 95, minimum of 100 after discounts', 'progress' );
+	$check( '20 off each item: 25 left after discounts, no amount to add promised', $amount_is( $state, 25 ) && 'after-discounts' === $state['measure'], $shown( $state ) . ', measure: ' . ( $state ? $state['measure'] : 'none' ) );
+	$view = $state ? khazaf_tools_free_shipping_view( $state ) : null;
+	$said_text = $view ? trim( html_entity_decode( wp_strip_all_tags( $view['message'] ), ENT_QUOTES, 'UTF-8' ) ) : '';
+	/* translators: Same string as in includes/free-shipping.php. */
+	$expected  = trim( html_entity_decode( wp_strip_all_tags( sprintf( __( '%s left to reach the <strong>free shipping</strong> minimum, after discounts.', 'khazaf-tools' ), wc_price( 25 ) ) ), ENT_QUOTES, 'UTF-8' ) );
+	$check( '20 off each item: the message says what is left after discounts', '' !== $said_text && $expected === $said_text, $said_text );
+	/* translators: Same string as in includes/free-shipping.php. */
+	$heard = sprintf( __( '%1$s of %2$s, after discounts', 'khazaf-tools' ), khazaf_tools_plain_price( 75 ), khazaf_tools_plain_price( 100 ) );
+	$check( '20 off each item: the screen reader hears the same measure', $view && $heard === $view['valuetext'], $view ? $view['valuetext'] : 'no view' );
+	WC()->cart->add_to_cart( $jug->get_id(), 1 );
+	$state = $case( '20 off each item: an item of 25 added', 'progress' );
+	$check( '20 off each item: an item of 25 counts 5, 20 left after discounts', $amount_is( $state, 20 ), $shown( $state ) );
+	WC()->cart->add_to_cart( $tray->get_id(), 1 );
+	$case( '20 off each item: an item of 45 added, WooCommerce offers free shipping', 'reached' );
+
 	remove_filter( 'woocommerce_adjust_non_base_location_prices', '__return_false' );
 	WC()->cart->empty_cart();
 
