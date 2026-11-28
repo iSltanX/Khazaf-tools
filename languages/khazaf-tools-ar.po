@@ -295,7 +295,7 @@ msgstr "أظهره بعد بلوغ الشحن المجاني"
 
 #: blocks/free-shipping-bar/index.js:74
 msgid "No free shipping method with a minimum order amount was found for your store’s address, so this block shows nothing on the storefront. Add one in WooCommerce → Settings → Shipping."
-msgstr "لم نجد طريقة «شحن مجاني» بحد أدنى للطلب في منطقة عنوان متجرك، فلن يظهر هذا المكوّن في واجهة المتجر. أضفها من WooCommerce ← الإعدادات ← الشحن."
+msgstr "لم يُعثر على طريقة «شحن مجاني» بحد أدنى للطلب في منطقة عنوان متجرك، فلن يظهر هذا المكوّن في واجهة المتجر. أضفها من WooCommerce ← الإعدادات ← الشحن."
 
 #: blocks/sticky-add-to-cart/index.js:23
 msgid "Show on large screens too"
