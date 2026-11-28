@@ -43,10 +43,9 @@
 
 ## ما لا تفعله
 
-- **لا تضيف رقمًا من عندها:** كل رقم تعرضه يأتي من إعدادات WooCommerce أو مما يكتبه صاحب المتجر.
 - **لا تتتبّع ولا تتصل بموقع آخر، ولا تضع ملفات تعريف الارتباط.** اختيار الوضع الداكن في `localStorage` متصفح الزائر. وWooCommerce نفسه يضع ملفات تعريف الارتباط للسلة والجلسة ولميزة «إسناد الطلبات».
 - **لا تحمل ملفًا من ملفات رمز الريال.** الجهاز الذي لا تعرف خطوطه المحرف يعرض مربعًا. وفي السلة وإتمام الطلب لا ينطق قارئ الشاشة «ريال» إلا إن عرف المحرف.
-- **بحثها لا يشمل Store API**، ولا يبني فهرسًا: كل بحث يمرّ على كل المنتجات والمقالات والصفحات، فإن كان في متجرك منتجات كثيرة فجرّبه على نسخة من بيانات متجرك قبل تفعيله.
+- **بحثها لا يشمل Store API**، ولا يبني فهرسًا، فيقارن النصوص وقت البحث نفسه. فإن كان في متجرك منتجات كثيرة فجرّبه على نسخة من بيانات متجرك قبل تفعيله.
 - **خارج نطاقها:** وعد التوصيل بحسب المنطقة، وتاريخ نهاية العرض، ورقم ترخيص التخفيضات، والعنوان الوطني، و«أبلغني عند التوفر».
 - **لا صفحة إعدادات ولا إشعارات.**
 
@@ -198,10 +197,9 @@ The companion of the [Khazaf Store](https://bysltan.com/themes/khazaf?lang=en) t
 
 ## What it does not do
 
-- **It adds no number of its own:** every number it shows comes from WooCommerce's settings or from what the store owner writes.
 - **It does not track, contact another site, or set a cookie.** The dark mode choice lives in the visitor's `localStorage`. WooCommerce itself sets cookies for the cart, the session and its Order Attribution feature.
 - **It bundles no file of the riyal symbol.** A device whose fonts lack the character shows a box. In the cart and checkout, a screen reader says “Riyal” only if it already knows the character.
-- **Its search does not cover the Store API**, and builds no index: every search goes through every product, post and page, so with a large catalog, try it on a copy of your store's data before turning it on.
+- **Its search does not cover the Store API**, and builds no index: it compares the text at search time, so with a large catalog, try it on a copy of your store's data before turning it on.
 - **Outside its scope:** a delivery promise per zone, the end date of a sale, the sale license number, the national address, and “notify me when available”.
 - **No settings page and no notices.**
 

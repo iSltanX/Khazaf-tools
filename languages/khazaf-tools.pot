@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T11:58:19+00:00\n"
+"POT-Creation-Date: 2026-11-28T12:09:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: khazaf-tools\n"
@@ -166,7 +166,7 @@ msgid "Find products whatever the diacritics and letter forms"
 msgstr ""
 
 #: includes/settings.php:95
-msgid "A shopper who types «دلة» finds «دلّة». The storefront search ignores diacritics and the tatweel, and reads أ إ آ as ا, ى as ي, and ة as ه, in products, posts and pages. It builds no index, so every search goes through all of them; with a large catalog, try it on a copy of your store’s data before turning it on."
+msgid "A shopper who types «دلة» finds «دلّة». The storefront search ignores diacritics and the tatweel, and reads أ إ آ as ا, ى as ي, and ة as ه, in products, posts and pages. It builds no index and compares the text at search time, so with a large catalog, try it on a copy of your store’s data before turning it on."
 msgstr ""
 
 #: includes/settings.php:103

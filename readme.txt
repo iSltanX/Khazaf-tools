@@ -12,9 +12,9 @@ Store blocks for WooCommerce that take every number from your store: free-shippi
 
 == Description ==
 
-Khazaf Tools adds a few small blocks that WooCommerce stores often ask for. Every number a shopper sees comes from your store: the free-shipping threshold from your shipping settings, prices from your products, and the rest from what you write in the blocks.
+Khazaf Tools adds a few small blocks that WooCommerce stores often ask for. The free-shipping bar reads its threshold from your WooCommerce shipping settings, and the delivery promise, the WhatsApp button and the business details show what you write in them.
 
-It is the companion plugin of the Khazaf Store theme. Built for block themes, and tested with Khazaf Store and Twenty Twenty-Five. Its blocks take their colors and sizes from the theme's own presets. Everything it adds is off, or absent, until you turn it on or insert it.
+It is the companion plugin of the Khazaf Store theme. Built for block themes, and tested with Khazaf Store and Twenty Twenty-Five. Its blocks take their colors and sizes from the theme's own presets. Its options are off, and its blocks absent, until you turn them on or insert them.
 
 **Six blocks**
 
@@ -32,7 +32,7 @@ Three patterns combine the blocks: “Shipping, delivery and help”, “Busines
 Each is a checkbox that is off until you check it.
 
 * **The new Saudi riyal symbol** (WooCommerce → Settings → General). Shows the new symbol instead of “ر.س” on the storefront. See the next section.
-* **Arabic search** (WooCommerce → Settings → Products). A shopper who types «دلة» finds «دلّة». The storefront search ignores diacritics and the tatweel, and reads أ إ آ as ا, ى as ي, and ة as ه, in products, posts and pages. It covers the search form and the search results page; apps that search through the WooCommerce Store API get WooCommerce's own search. WordPress's own search still runs; this only adds matches, and lists items whose title matches first. It builds no index, so every search goes through every product, post and page: with a large catalog, try it on a copy of your store's data before turning it on.
+* **Arabic search** (WooCommerce → Settings → Products). A shopper who types «دلة» finds «دلّة». The storefront search ignores diacritics and the tatweel, and reads أ إ آ as ا, ى as ي, and ة as ه, in products, posts and pages. It covers the search form and the search results page; apps that search through the WooCommerce Store API get WooCommerce's own search. WordPress's own search still runs; this only adds matches, and lists items whose title matches first. It builds no index and compares the text at search time, so with a large catalog, try it on a copy of your store's data before turning it on.
 * **Discounts on products with options** (WooCommerce → Settings → Products). WooCommerce shows a price range for a product with options, without the price before the discount. With this on, the product shows “From” and the price of its cheapest option that can be bought (in stock, or taking backorders), with that same option's regular price struck through, and the sale badge of WooCommerce's blocks shows that option's discount. When that option is not discounted, the range stays.
 
 **The new Saudi riyal symbol**
@@ -90,7 +90,7 @@ Yes. A page that shows a cart's amounts tells caches not to store it, as WooComm
 
 = The dark mode toggle does not show. Why? =
 
-The toggle switches to a style variation of your theme with a dark background. It shows nothing when the theme has none, or when the site already uses a dark style. You can pick another dark variation in the block settings; a light one is never used.
+The toggle switches to a style variation of your theme with a dark background. It shows nothing when the theme has none, or when the site already uses a dark style. You can pick another dark variation in the block settings, which list only the dark ones.
 
 The dark scheme applies on pages that show the toggle, so place it in the header or footer to keep the visitor's choice on every page.
 
