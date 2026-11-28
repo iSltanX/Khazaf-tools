@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T11:54:15+00:00\n"
+"POT-Creation-Date: 2026-11-28T11:54:58+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: khazaf-tools\n"
@@ -151,7 +151,7 @@ msgid "Show the new Saudi riyal symbol instead of %s on the storefront"
 msgstr ""
 
 #: includes/settings.php:47
-msgid "Applies only when the store currency is Saudi riyal (SAR). The symbol is the Unicode character U+20C1, drawn by the visitor’s own fonts: a device whose fonts lack it shows a box. It sits to the left of the number with a space, whatever the currency position. On product cards and pages, screen readers hear “Riyal”; in the cart, checkout and mini-cart they get the character itself. The dashboard, emails and the REST API keep the WooCommerce symbol."
+msgid "Works only when the store currency is Saudi riyal (SAR). The visitor’s own fonts draw the symbol, so older devices may show a box. It sits to the left of the number, with a space. The dashboard, emails and the REST API (wc/v3) keep the WooCommerce symbol."
 msgstr ""
 
 #: includes/settings.php:88

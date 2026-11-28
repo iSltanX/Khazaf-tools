@@ -35,7 +35,7 @@
 
 **ثلاثة خيارات، كلٌّ منها مطفأ حتى تفعّله**
 
-- **رمز الريال الجديد** (WooCommerce ← الإعدادات ← عام). يطبع المحرف U+20C1 بخط جهاز الزائر، يسار الرقم وبينهما مسافة، في واجهة المتجر وحدها. لوحة التحكم والبريد وواجهة REST تبقى برمز WooCommerce.
+- **رمز الريال الجديد** (WooCommerce ← الإعدادات ← عام). يطبع المحرف U+20C1 بخط جهاز الزائر، يسار الرقم وبينهما مسافة، في واجهة المتجر وحدها. لوحة التحكم والبريد وREST API (wc/v3) تبقى برمز WooCommerce.
 - **البحث العربي** (WooCommerce ← الإعدادات ← المنتجات). من يكتب «دلة» يجد «دلّة»: يتجاهل التشكيل والتطويل، ويوحّد صور الألف، والياء والألف المقصورة، والتاء المربوطة والهاء.
 - **خصم المنتجات ذات الخيارات** (المكان نفسه). بدل نطاق سعر بلا سعر سابق، يعرض «من» وسعر أرخص خيار، وبجانبه السعر الأصلي لذلك الخيار نفسه مشطوبًا.
 
@@ -190,7 +190,7 @@ The companion of the [Khazaf Store](https://bysltan.com/themes/khazaf?lang=en) t
 
 **Three options, each off until you turn it on**
 
-- **The new Saudi riyal symbol** (WooCommerce → Settings → General). Prints the character U+20C1 in the visitor's own font, to the left of the number with a space, on the storefront only. The dashboard, emails and the REST API keep the WooCommerce symbol.
+- **The new Saudi riyal symbol** (WooCommerce → Settings → General). Prints the character U+20C1 in the visitor's own font, to the left of the number with a space, on the storefront only. The dashboard, emails and the REST API (wc/v3) keep the WooCommerce symbol.
 - **Arabic search** (WooCommerce → Settings → Products). A shopper who types «دلة» finds «دلّة»: it ignores diacritics and the tatweel, and treats the alef forms as one, yeh and alef maqsura as one, teh marbuta and heh as one.
 - **Discounts on products with options** (same place). Instead of a price range with no earlier price, the product shows “From” and its cheapest option's price, with that same option's regular price struck through.
 

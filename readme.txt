@@ -107,7 +107,7 @@ The Saudi riyal sign is a new Unicode character, U+20C1, added in Unicode 17.0 (
 
 = Can I keep the old symbol in PDF invoices, exports or my own emails? =
 
-The dashboard, WooCommerce's emails and the REST API keep it already. For anything else that builds prices during a storefront request, such as an email that is not built on WooCommerce's email class, return false from the `khazaf_tools_replace_riyal_symbol` filter in the code that builds it, and WooCommerce's symbol and currency position are used there. Some invoice plugins replace the symbol themselves: PDF Invoices & Packing Slips for WooCommerce, for example, prints the currency code (SAR) by default, and its `wpo_wcpdf_pdf_filters` hook is the place to add the filter.
+The dashboard, WooCommerce's emails and the REST API (wc/v3) keep it already. For anything else that builds prices during a storefront request, such as an email that is not built on WooCommerce's email class, return false from the `khazaf_tools_replace_riyal_symbol` filter in the code that builds it, and WooCommerce's symbol and currency position are used there. Some invoice plugins replace the symbol themselves: PDF Invoices & Packing Slips for WooCommerce, for example, prints the currency code (SAR) by default, and its `wpo_wcpdf_pdf_filters` hook is the place to add the filter.
 
 = My theme has its own bar at the bottom of phone screens. Will the sticky bar cover it? =
 

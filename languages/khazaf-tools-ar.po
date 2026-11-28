@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Khazaf Tools 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/khazaf-tools\n"
-"POT-Creation-Date: 2026-11-28T11:54:15+00:00\n"
+"POT-Creation-Date: 2026-11-28T11:54:58+00:00\n"
 "PO-Revision-Date: 2026-11-26 06:52+0000\n"
 "Last-Translator: Sultan\n"
 "Language-Team: Arabic\n"
@@ -141,8 +141,8 @@ msgid "Show the new Saudi riyal symbol instead of %s on the storefront"
 msgstr "اعرض رمز الريال السعودي الجديد بدل %s في واجهة المتجر"
 
 #: includes/settings.php:47
-msgid "Applies only when the store currency is Saudi riyal (SAR). The symbol is the Unicode character U+20C1, drawn by the visitor’s own fonts: a device whose fonts lack it shows a box. It sits to the left of the number with a space, whatever the currency position. On product cards and pages, screen readers hear “Riyal”; in the cart, checkout and mini-cart they get the character itself. The dashboard, emails and the REST API keep the WooCommerce symbol."
-msgstr "يعمل حين تكون عملة المتجر الريال السعودي (SAR) وحدها. الرمز هو محرف يونيكود U+20C1، ترسمه خطوط جهاز الزائر: الجهاز الذي لا تعرف خطوطه المحرف يعرض مربعًا. يقع الرمز يسار الرقم وبينهما مسافة، أيًّا كان موضع العملة. في بطاقات المنتجات وصفحاتها ينطق قارئ الشاشة «ريال»، وفي السلة وإتمام الطلب والسلة الجانبية يصله المحرف نفسه. وتبقى لوحة التحكم والبريد وواجهة REST برمز WooCommerce."
+msgid "Works only when the store currency is Saudi riyal (SAR). The visitor’s own fonts draw the symbol, so older devices may show a box. It sits to the left of the number, with a space. The dashboard, emails and the REST API (wc/v3) keep the WooCommerce symbol."
+msgstr "لا يعمل إلا حين تكون عملة المتجر الريال السعودي (SAR). والرمز يرسمه خط جهاز الزائر، فقد يظهر مربعًا في الأجهزة الأقدم. ويقع يسار الرقم وبينهما مسافة. وتبقى لوحة التحكم والبريد وREST API (wc/v3) برمز WooCommerce."
 
 #: includes/settings.php:88
 msgid "Both options are off until you turn them on."
