@@ -1,7 +1,7 @@
 <div dir="rtl">
 
 <p align="center">
-  <img src=".github/banner.png" width="772" alt="Khazaf Tools: كتل لمتاجر WooCommerce">
+  <img src=".github/banner.png" width="772" alt="Khazaf Tools: كل رقم يراه المشتري يأتي من متجرك. Every number a shopper sees comes from your store.">
 </p>
 
 <h1 align="center">Khazaf Tools</h1>
@@ -60,7 +60,7 @@
 | القالب | قالب كتلي |
 
 1. نزّل الحزمة من صفحة الإصدارات في هذا المستودع، أو ابنِها كما في «التغليف» أدناه.
-2. في لوحة ووردبريس: إضافات ← «إضافة إضافة» ← «رفع إضافة»، ثم فعّلها.
+2. في لوحة ووردبريس: إضافات ← «إضافة إضافة» ← «رفع إضافة»، ثم «التثبيت الآن»، ثم «تفعيل الإضافة».
 3. في محرر الموقع أدرج الكتل حيث تريد. وأماكنها المقترحة في قسم Installation من `readme.txt`.
 
 ## للمطوّرين
@@ -215,7 +215,7 @@ The companion of the [Khazaf Store](https://bysltan.com/themes/khazaf?lang=en) t
 | Theme | A block theme |
 
 1. Download the package from this repository's releases, or build it as described under Packaging.
-2. In WordPress: Plugins → Add Plugin → Upload Plugin, then activate it.
+2. In WordPress: Plugins → Add Plugin → Upload Plugin, then Install Now, then Activate Plugin.
 3. In the Site Editor, insert the blocks where you want them. Suggested places are in the Installation section of `readme.txt`.
 
 ## For developers
