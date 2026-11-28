@@ -1,14 +1,14 @@
 <div dir="rtl">
 
 <p align="center">
-  <img src=".github/banner.png" width="772" alt="Khazaf Tools: كل رقم يراه المشتري يأتي من متجرك. Every number a shopper sees comes from your store.">
+  <img src=".github/banner.png" width="772" alt="Khazaf Tools: اعرض للمشتري كم بقي على الشحن المجاني. وبجوار العبارة رسم لشريط تقدّم.">
 </p>
 
 <h1 align="center">Khazaf Tools</h1>
 
 <p align="center">
-  إضافة مجانية لمتاجر WooCommerce: ست كتل صغيرة يكثر طلبها، وثلاثة خيارات.<br>
-  كل رقم يراه المشتري يأتي من متجرك: حدّ الشحن من إعداداتك، والسعر المخفّض بجوار السعر قبل الخصم، ولا تضيف تتبّعًا.
+  إضافة مجانية لمتاجر WooCommerce: ست كتل وثلاثة خيارات.<br>
+  يرى المشتري كم بقي على الشحن المجاني، ويقرأ ما تكتبه عن مواعيد التوصيل، ويفتح محادثة مع متجرك في واتساب بضغطة.
 </p>
 
 <p align="center">
@@ -26,11 +26,11 @@
 
 | الكتلة | ما تفعله |
 |---|---|
-| شريط الشحن المجاني | يقرأ الحدّ من طريقة «شحن مجاني» في منطقة الشحن التي تطابق عنوان المشتري، ويتحدّث حين تتغيّر السلة. وحين يمنح WooCommerce الشحن المجاني بقسيمة يقول إن الطلب يستحقه. والمتبقي يُقرَّب إلى أعلى، فلا يظهر «أضف 0.00» |
+| شريط الشحن المجاني | يقرأ الحدّ من طريقة «شحن مجاني» في منطقة الشحن التي تطابق عنوان المشتري، ويتحدّث حين تتغيّر السلة. وإن كان في المنطقة أكثر من طريقة، يتبع ما يبلغه المشتري بأقل مبلغ يضيفه، محسوبًا كما تحسبه كل طريقة: قبل الخصم أو بعده. وحين يمنح WooCommerce الشحن المجاني بقسيمة يقول إن الطلب يستحقه. والمتبقي يُقرَّب إلى أعلى، فلا يظهر «أضف 0.00» |
 | وعد التوصيل | سطر تكتبه أنت عن مدة التوصيل أو الاستلام. يُخفى افتراضيًّا في صفحة المنتج النافد أو المطلوب مسبقًا، والمنتج ذو الخيارات لا يُعدّ كذلك إلا إن لم يبقَ فيه خيار متوفّر |
-| زر واتساب | رابط إلى محادثة على wa.me. يقرأ الرقم كما يكتبه الناس: بأرقام عربية، وبالصيغة المحلية (05…)، وبصفر بعد رمز الدولة. لا يُحمَّل من واتساب شيء في موقعك |
+| زر واتساب | رابط يفتح للمشتري محادثة مع رقم متجرك على wa.me، ومعها رسالة جاهزة من سطر واحد إن كتبتها. ويقبل الرقم بالأرقام الهندية (٠٥…)، وبالصيغة المحلية لبلد متجرك التي تبدأ بصفر (05…)، وبصفر بعد رمز الدولة. لا يُحمَّل من واتساب شيء في موقعك |
 | بيانات المنشأة | رقم السجل التجاري والرقم الضريبي، ورابط التحقق إن كتبته. ولا يظهر شيء قبل أن تكتب رقمًا |
-| شريط الإضافة إلى السلة الثابت | في الجوال يُبقي السعر والزر أسفل الشاشة، بنموذج الصفحة نفسه، ويعرض سعر الخيار الذي اختاره المشتري |
+| شريط الإضافة إلى السلة الثابت | في الجوال يُبقي السعر والزر أسفل الشاشة، ويعمل بنموذج الصفحة نفسه. وفي المنتج ذي الخيارات ينقل زرُّه المشتري إلى الخيارات في الصفحة، ولا يضيف من الشريط |
 | زر الوضع الداكن | ينقل الموقع إلى نسخة الأسلوب الداكنة في قالبك، ويحفظ الاختيار في متصفح الزائر وحده |
 
 **ثلاثة خيارات، كلٌّ منها مطفأ حتى تفعّله**
@@ -162,8 +162,8 @@ Khazaf Tools WordPress Plugin, Copyright 2026 Sultan. تُوزَّع بشروط 
 <h1 align="center" id="english">Khazaf Tools</h1>
 
 <p align="center">
-  A free plugin for WooCommerce stores: six small blocks that stores often ask for, and three options.<br>
-  Every number a shopper sees comes from your store: the shipping threshold from your settings, a sale price beside its regular price, and no tracking added.
+  A free plugin for WooCommerce stores: six blocks and three options.<br>
+  Shoppers see how much more they need for free shipping, read what you write about delivery times, and open a WhatsApp chat with your store in one tap.
 </p>
 
 <p align="center">
@@ -180,11 +180,11 @@ The companion of the [Khazaf Store](https://bysltan.com/themes/khazaf?lang=en) t
 
 | Block | What it does |
 |---|---|
-| Free Shipping Progress | Reads the threshold from the “Free shipping” method of the shipping zone that matches the shopper's address, and updates when the cart changes. When WooCommerce gives free shipping through a coupon, it says the order qualifies. What is left is rounded up, so it never says “Add 0.00” |
+| Free Shipping Progress | Reads the threshold from the “Free shipping” method of the shipping zone that matches the shopper's address, and updates when the cart changes. When the zone has more than one, it follows the one the shopper reaches with the smallest amount added, counting the cart as each method does: before or after coupon discounts. When WooCommerce gives free shipping through a coupon, it says the order qualifies. What is left is rounded up, so it never says “Add 0.00” |
 | Delivery Promise | A line you write about delivery times or pickup. Hidden by default on the page of a product that is out of stock or on backorder; a product with options counts as such only when none of its options is in stock |
-| WhatsApp Button | A link to a chat on wa.me. Reads the number the way people type it: Arabic digits, the local form (05…), a zero left in after the country code. Nothing from WhatsApp loads on your site |
+| WhatsApp Button | A link that opens a chat with your store's number on wa.me for the shopper, with a one-line prefilled message if you write one. The number can be typed with Arabic-Indic digits, in the local form of your store's country starting with 0 (05…), or with a zero left in after the country code. Nothing from WhatsApp loads on your site |
 | Business Details | Your commercial registration and VAT numbers, and a verification link if you type one. Nothing shows before you type a number |
-| Sticky Add to Cart | On phones, keeps the price and the button at the bottom of the screen, through the page's own form, and shows the price of the option the shopper selected |
+| Sticky Add to Cart | On phones, keeps the price and the button at the bottom of the screen, and works through the page's own form. For a product with options, its button takes the shopper to the options on the page instead of adding to the cart |
 | Dark Mode Toggle | Switches the site to your theme's dark style variation, and keeps the choice in the visitor's browser only |
 
 **Three options, each off until you turn it on**

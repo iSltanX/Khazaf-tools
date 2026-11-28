@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Khazaf Tools 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/khazaf-tools\n"
-"POT-Creation-Date: 2026-11-28T12:09:26+00:00\n"
+"POT-Creation-Date: 2026-11-28T14:00:14+00:00\n"
 "PO-Revision-Date: 2026-11-28 12:00+0000\n"
 "Last-Translator: Sultan\n"
 "Language-Team: Arabic\n"
@@ -28,8 +28,8 @@ msgstr "https://bysltan.com/themes/khazaf-tools"
 
 #. Description of the plugin
 #: khazaf-tools.php
-msgid "Store blocks for WooCommerce that take every number from your store: free-shipping progress, delivery promise, WhatsApp, business details, sticky add to cart, dark mode, riyal symbol."
-msgstr "مكوّنات متجر لـWooCommerce تأخذ كل رقم من متجرك: شريط الشحن المجاني، ووعد التوصيل، وزر واتساب، وبيانات المنشأة، وشريط الإضافة إلى السلة الثابت، والوضع الداكن، ورمز الريال."
+msgid "Blocks for WooCommerce: free-shipping progress, a delivery promise, a WhatsApp button, business details, a sticky add-to-cart bar and a dark mode toggle. Three options: the new Saudi riyal symbol, Arabic search and discounts on products with options."
+msgstr "مكوّنات لـ WooCommerce: شريط الشحن المجاني، ووعد التوصيل، وزر واتساب، وبيانات المنشأة، وشريط الإضافة إلى السلة الثابت، وزر الوضع الداكن. ومعها ثلاثة خيارات: رمز الريال السعودي الجديد، والبحث العربي، وخصم المنتجات ذات الخيارات."
 
 #. Author of the plugin
 #: khazaf-tools.php
@@ -152,8 +152,8 @@ msgid "Arabic search"
 msgstr "البحث العربي"
 
 #: includes/settings.php:94
-msgid "Find products whatever the diacritics and letter forms"
-msgstr "البحث يجد المنتج مهما اختلف التشكيل وصور الحروف"
+msgid "Ignore diacritics and letter forms in the storefront search"
+msgstr "تجاهل التشكيل واختلاف صور الحروف في بحث واجهة المتجر"
 
 #: includes/settings.php:95
 msgid "A shopper who types «دلة» finds «دلّة». The storefront search ignores diacritics and the tatweel, and reads أ إ آ as ا, ى as ي, and ة as ه, in products, posts and pages. It builds no index and compares the text at search time, so with a large catalog, try it on a copy of your store’s data before turning it on."
@@ -293,8 +293,8 @@ msgid "Show once free shipping is reached"
 msgstr "أظهره بعد بلوغ الشحن المجاني"
 
 #: blocks/free-shipping-bar/index.js:74
-msgid "No free shipping method with a minimum order amount was found for your store’s address, so this block shows nothing on the storefront. Add one in WooCommerce → Settings → Shipping."
-msgstr "لم يُعثر على طريقة «شحن مجاني» بحد أدنى للطلب في منطقة عنوان متجرك، فلن يظهر هذا المكوّن في واجهة المتجر. أضفها من WooCommerce ← الإعدادات ← الشحن."
+msgid "No free shipping method with a minimum order amount was found in the shipping zone of your store’s address, so shoppers in that zone will not see this block. Add one in WooCommerce → Settings → Shipping."
+msgstr "لم يُعثر على طريقة «شحن مجاني» بحد أدنى للطلب في منطقة الشحن التي يقع فيها عنوان متجرك، فلن يرى هذا المكوّن مشترٍ في تلك المنطقة. أضفها من WooCommerce ← الإعدادات ← الشحن."
 
 #: blocks/sticky-add-to-cart/index.js:23
 msgid "Show on large screens too"
@@ -309,8 +309,8 @@ msgid "Sticky Add to Cart"
 msgstr "شريط الإضافة إلى السلة الثابت"
 
 #: blocks/sticky-add-to-cart/index.js:36
-msgid "On product pages, phones show the price and an Add to cart button at the bottom of the screen while the main button is scrolled out of view. It does not appear for grouped or external products, nor for products that are out of stock."
-msgstr "في صفحات المنتجات، يعرض الجوال السعر وزر الإضافة إلى السلة أسفل الشاشة ما دام الزر الأصلي خارجها. ولا يظهر للمنتج المجمّع ولا الخارجي، ولا للمنتج النافد."
+msgid "On product pages, phones show the price and an Add to cart button at the bottom of the screen while the main button is scrolled out of view. For a product with options, the button takes shoppers to the options on the page. It does not appear for grouped or external products, nor for products that are out of stock."
+msgstr "في صفحات المنتجات، يعرض الجوال السعر وزر الإضافة إلى السلة أسفل الشاشة ما دام الزر الأصلي خارجها. وفي المنتج ذي الخيارات ينقل الزرُّ المشتري إلى الخيارات في الصفحة. ولا يظهر للمنتج المجمّع ولا الخارجي، ولا للمنتج النافد."
 
 #: blocks/trust-line/index.js:51
 msgid "Business details"
@@ -405,8 +405,8 @@ msgid "Prefilled message (optional)"
 msgstr "رسالة جاهزة (اختيارية)"
 
 #: blocks/whatsapp-button/index.js:124
-msgid "Shoppers can edit it before sending. Up to 500 characters."
-msgstr "يستطيع المشتري تعديلها قبل الإرسال. حتى 500 حرف."
+msgid "Shoppers can edit it before sending. One line, up to 500 characters."
+msgstr "يستطيع المشتري تعديلها قبل الإرسال. سطر واحد، حتى 500 حرف."
 
 #: blocks/whatsapp-button/index.js:131
 msgid "Show the number on the button"
@@ -427,8 +427,8 @@ msgstr "زر الوضع الداكن"
 
 #: blocks/color-scheme-toggle/block.json
 msgctxt "block description"
-msgid "A button that lets visitors switch to your theme’s dark style variation. Their choice stays in their own browser."
-msgstr "زر ينقل الزائر إلى نسخة الأسلوب الداكنة في قالبك. ويبقى اختياره في متصفحه وحده."
+msgid "A button that switches visitors to your theme’s dark style variation on the pages that show it, so put it in the header or footer. Their choice stays in their own browser."
+msgstr "زر ينقل الزائر إلى نسخة الأسلوب الداكنة في قالبك، في الصفحات التي فيها الزر، فضعه في الترويسة أو التذييل. ويبقى اختياره في متصفحه وحده."
 
 #: blocks/color-scheme-toggle/block.json
 msgctxt "block keyword"
@@ -457,8 +457,8 @@ msgstr "وعد التوصيل"
 
 #: blocks/delivery-promise/block.json
 msgctxt "block description"
-msgid "A line you write about delivery times or pickup. It shows as you write it, and by default hides on products that are out of stock or on backorder."
-msgstr "سطر تكتبه عن مدة التوصيل أو الاستلام. يظهر كما تكتبه، ويُخفى افتراضيًّا في المنتج النافد أو المطلوب مسبقًا."
+msgid "One or two lines you write about delivery times or pickup. They show as you write them, and by default hide on products that are out of stock or on backorder."
+msgstr "سطر أو سطران تكتبهما عن مدة التوصيل أو الاستلام. يظهران كما تكتبهما، ويُخفيان افتراضيًّا في المنتج النافد أو المطلوب مسبقًا."
 
 #: blocks/delivery-promise/block.json
 msgctxt "block keyword"
@@ -487,8 +487,8 @@ msgstr "شريط الشحن المجاني"
 
 #: blocks/free-shipping-bar/block.json
 msgctxt "block description"
-msgid "Shows how much more the cart needs for free shipping. The amount comes from your WooCommerce shipping settings, and the bar updates as the cart changes."
-msgstr "يعرض المبلغ الباقي في السلة للحصول على الشحن المجاني. يُقرأ الحد من إعدادات الشحن في WooCommerce، ويتحدّث الشريط مع تغيّر السلة."
+msgid "Shows shoppers how much more they need for free shipping. The minimum comes from the Free shipping method in your WooCommerce shipping settings, and the bar updates as the cart changes."
+msgstr "يعرض للمشتري كم بقي على الشحن المجاني. يُقرأ الحد من طريقة «شحن مجاني» في إعدادات الشحن في WooCommerce، ويتحدّث الشريط مع تغيّر السلة."
 
 #: blocks/free-shipping-bar/block.json
 msgctxt "block keyword"

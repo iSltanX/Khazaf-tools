@@ -6,7 +6,7 @@
 	"title": "Free Shipping Progress",
 	"category": "woocommerce",
 	"icon": "car",
-	"description": "Shows how much more the cart needs for free shipping. The amount comes from your WooCommerce shipping settings, and the bar updates as the cart changes.",
+	"description": "Shows shoppers how much more they need for free shipping. The minimum comes from the Free shipping method in your WooCommerce shipping settings, and the bar updates as the cart changes.",
 	"keywords": [ "shipping", "cart", "progress", "threshold" ],
 	"textdomain": "khazaf-tools",
 	"attributes": {

@@ -71,7 +71,7 @@
 					el(
 						components.Notice,
 						{ status: 'warning', isDismissible: false },
-						__( 'No free shipping method with a minimum order amount was found for your store’s address, so this block shows nothing on the storefront. Add one in WooCommerce → Settings → Shipping.', 'khazaf-tools' )
+						__( 'No free shipping method with a minimum order amount was found in the shipping zone of your store’s address, so shoppers in that zone will not see this block. Add one in WooCommerce → Settings → Shipping.', 'khazaf-tools' )
 					)
 				);
 			}

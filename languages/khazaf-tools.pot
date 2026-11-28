@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T12:10:41+00:00\n"
+"POT-Creation-Date: 2026-11-28T14:00:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: khazaf-tools\n"
@@ -28,7 +28,7 @@ msgstr ""
 
 #. Description of the plugin
 #: khazaf-tools.php
-msgid "Store blocks for WooCommerce that take every number from your store: free-shipping progress, delivery promise, WhatsApp, business details, sticky add to cart, dark mode, riyal symbol."
+msgid "Blocks for WooCommerce: free-shipping progress, a delivery promise, a WhatsApp button, business details, a sticky add-to-cart bar and a dark mode toggle. Three options: the new Saudi riyal symbol, Arabic search and discounts on products with options."
 msgstr ""
 
 #. Author of the plugin
@@ -162,7 +162,7 @@ msgid "Arabic search"
 msgstr ""
 
 #: includes/settings.php:94
-msgid "Find products whatever the diacritics and letter forms"
+msgid "Ignore diacritics and letter forms in the storefront search"
 msgstr ""
 
 #: includes/settings.php:95
@@ -306,7 +306,7 @@ msgid "Show once free shipping is reached"
 msgstr ""
 
 #: blocks/free-shipping-bar/index.js:74
-msgid "No free shipping method with a minimum order amount was found for your store’s address, so this block shows nothing on the storefront. Add one in WooCommerce → Settings → Shipping."
+msgid "No free shipping method with a minimum order amount was found in the shipping zone of your store’s address, so shoppers in that zone will not see this block. Add one in WooCommerce → Settings → Shipping."
 msgstr ""
 
 #: blocks/sticky-add-to-cart/index.js:23
@@ -322,7 +322,7 @@ msgid "Sticky Add to Cart"
 msgstr ""
 
 #: blocks/sticky-add-to-cart/index.js:36
-msgid "On product pages, phones show the price and an Add to cart button at the bottom of the screen while the main button is scrolled out of view. It does not appear for grouped or external products, nor for products that are out of stock."
+msgid "On product pages, phones show the price and an Add to cart button at the bottom of the screen while the main button is scrolled out of view. For a product with options, the button takes shoppers to the options on the page. It does not appear for grouped or external products, nor for products that are out of stock."
 msgstr ""
 
 #: blocks/trust-line/index.js:51
@@ -422,7 +422,7 @@ msgid "Prefilled message (optional)"
 msgstr ""
 
 #: blocks/whatsapp-button/index.js:124
-msgid "Shoppers can edit it before sending. Up to 500 characters."
+msgid "Shoppers can edit it before sending. One line, up to 500 characters."
 msgstr ""
 
 #: blocks/whatsapp-button/index.js:131
@@ -444,7 +444,7 @@ msgstr ""
 
 #: blocks/color-scheme-toggle/block.json
 msgctxt "block description"
-msgid "A button that lets visitors switch to your theme’s dark style variation. Their choice stays in their own browser."
+msgid "A button that switches visitors to your theme’s dark style variation on the pages that show it, so put it in the header or footer. Their choice stays in their own browser."
 msgstr ""
 
 #: blocks/color-scheme-toggle/block.json
@@ -474,7 +474,7 @@ msgstr ""
 
 #: blocks/delivery-promise/block.json
 msgctxt "block description"
-msgid "A line you write about delivery times or pickup. It shows as you write it, and by default hides on products that are out of stock or on backorder."
+msgid "One or two lines you write about delivery times or pickup. They show as you write them, and by default hide on products that are out of stock or on backorder."
 msgstr ""
 
 #: blocks/delivery-promise/block.json
@@ -505,7 +505,7 @@ msgstr ""
 
 #: blocks/free-shipping-bar/block.json
 msgctxt "block description"
-msgid "Shows how much more the cart needs for free shipping. The amount comes from your WooCommerce shipping settings, and the bar updates as the cart changes."
+msgid "Shows shoppers how much more they need for free shipping. The minimum comes from the Free shipping method in your WooCommerce shipping settings, and the bar updates as the cart changes."
 msgstr ""
 
 #: blocks/free-shipping-bar/block.json

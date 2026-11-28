@@ -121,7 +121,7 @@
 						} ),
 						el( components.TextareaControl, {
 							label: __( 'Prefilled message (optional)', 'khazaf-tools' ),
-							help: __( 'Shoppers can edit it before sending. Up to 500 characters.', 'khazaf-tools' ),
+							help: __( 'Shoppers can edit it before sending. One line, up to 500 characters.', 'khazaf-tools' ),
 							maxLength: MESSAGE_LENGTH,
 							value: attributes.message,
 							onChange: set( 'message' ),

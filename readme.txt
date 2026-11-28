@@ -8,21 +8,21 @@ Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Store blocks for WooCommerce that take every number from your store: free-shipping progress, delivery promise, WhatsApp, dark mode, riyal symbol.
+Blocks for WooCommerce: free-shipping progress, a delivery promise, a WhatsApp button, business details, a sticky add-to-cart bar and dark mode.
 
 == Description ==
 
-Khazaf Tools adds a few small blocks that WooCommerce stores often ask for. The free-shipping bar reads its threshold from your WooCommerce shipping settings, and the delivery promise, the WhatsApp button and the business details show what you write in them.
+Khazaf Tools adds six blocks and three options to WooCommerce stores. The free-shipping bar reads its threshold from your WooCommerce shipping settings, and the delivery promise, the WhatsApp button and the business details show what you write in them.
 
 It is the companion plugin of the Khazaf Store theme. Built for block themes, and tested with Khazaf Store and Twenty Twenty-Five. Its blocks take their colors and sizes from the theme's own presets. Its options are off, and its blocks absent, until you turn them on or insert them.
 
 **Six blocks**
 
-* **Free Shipping Progress.** Shows how much more the cart needs for free shipping. The amount comes from the “Free shipping” method of the WooCommerce shipping zone that matches the shopper's address. When WooCommerce already gives the cart free shipping another way, such as with a free-shipping coupon, the bar says the order qualifies. The bar updates when the cart changes, in the mini-cart, the cart and the checkout. What is left is rounded up to the smallest amount your store charges, never down.
+* **Free Shipping Progress.** Shows how much more the cart needs for free shipping. The amount comes from the “Free shipping” method of the WooCommerce shipping zone that matches the shopper's address. When the zone has more than one, the bar follows the one the shopper reaches with the smallest amount added, counting the cart as each method does: before or after coupon discounts. When WooCommerce already gives the cart free shipping another way, such as with a free-shipping coupon, the bar says the order qualifies. The bar updates when the cart changes, in the mini-cart, the cart and the checkout. What is left is rounded up to the smallest amount your store charges, never down.
 * **Delivery Promise.** A line you write about delivery times or pickup, with an optional icon. It shows only what you type. By default it stays hidden on the page of a product that is out of stock or on backorder, going by the product's stock status: a product with options counts as such only when none of its options is in stock. You can turn that off in the block.
-* **WhatsApp Button.** A plain link to a chat with your number on wa.me, with an optional prefilled message of up to 500 characters. The number is read the way people type it: with Arabic or Persian digits, with spaces and dashes, in the local form, or with the zero left in after the country code. Nothing from WhatsApp loads on your site. If you make it open a new tab, shoppers are told.
+* **WhatsApp Button.** A plain link to a chat with your number on wa.me, with an optional one-line prefilled message of up to 500 characters. The number can be typed with Arabic-Indic or Persian digits, with spaces and dashes, in the local form of your store's country starting with 0, or with the zero left in after the country code. Nothing from WhatsApp loads on your site. If you make it open a new tab, shoppers are told.
 * **Business Details.** Your commercial registration and VAT numbers, with an optional link to a public page where shoppers can check them. Nothing shows until you type a number, and there is no link until you type an address.
-* **Sticky Add to Cart.** On phones, keeps the price and the Add to cart button at the bottom of the screen while the main button is out of view. It uses the page's own add-to-cart form, so quantities, options and notices work as usual, and it shows the price of the option the shopper selected. It does not appear for grouped or external products, nor for products that are out of stock.
+* **Sticky Add to Cart.** On phones, keeps the price and the Add to cart button at the bottom of the screen while the main button is out of view. It works through the page's own add-to-cart form, so quantities and notices work as usual, and it shows the price as the page shows it. For a product with options, its button takes the shopper to the options on the page instead of adding to the cart. It does not appear for grouped or external products, nor for products that are out of stock.
 * **Dark Mode Toggle.** Switches the site to the dark style variation of the active theme, and can follow the visitor's device setting until they choose.
 
 Three patterns combine the blocks: “Shipping, delivery and help”, “Business details in the footer”, and “Business details and dark mode”.
@@ -70,7 +70,7 @@ Designed and developed by Sultan (https://bysltan.com/themes).
 4. In the Site Editor, add the blocks where you want them. Places that work well:
    * Free Shipping Progress: at the top of the Mini-Cart footer (in the Mini-Cart template part), under the Add to cart button in the single product template, or below the cart.
    * Sticky Add to Cart: once, anywhere in the single product template.
-   * Dark Mode Toggle: in the header or footer template part, so it is on every page.
+   * Dark Mode Toggle: in the header or footer template part, and in the checkout header or footer if your theme has its own, as Khazaf Store does. The dark scheme applies only on pages that show the toggle.
    * Business Details: at the bottom of the footer and of the checkout footer.
 5. To use the new riyal symbol, go to WooCommerce → Settings → General and check “Saudi riyal symbol”. The two product options are at the end of WooCommerce → Settings → Products.
 
@@ -78,7 +78,9 @@ Designed and developed by Sultan (https://bysltan.com/themes).
 
 = The free-shipping bar does not show. Why? =
 
-It needs a “Free shipping” method that is enabled and requires a minimum order amount (“A minimum order amount” or “A minimum order amount OR coupon”), in the shipping zone that matches the shopper's address, or your store address before the shopper gives one. A method that requires a coupon, alone or together with a minimum amount, sets no threshold, because the cart's amount alone cannot reach it. When WooCommerce gives free shipping through such a method, after a free-shipping coupon, the bar says the order qualifies. If the zone also has free shipping without any condition, every order already ships free, so the bar stays hidden. The bar also hides for carts that need no shipping.
+It needs a “Free shipping” method that is enabled and requires a minimum order amount (“A minimum order amount” or “A minimum order amount OR coupon”), in the shipping zone that matches the shopper's address. Before the shopper gives an address, WooCommerce uses the one set in WooCommerce → Settings → General → Default customer location, which is your store's country unless you changed it. A method that requires a coupon alone sets no threshold, because the cart's amount cannot reach it; when WooCommerce gives free shipping through it, after a free-shipping coupon, the bar says the order qualifies. A method that requires a minimum amount and a coupon counts once a free-shipping coupon is applied. If the zone also has free shipping without any condition, every order already ships free, so the bar stays hidden. The bar also hides for carts that need no shipping.
+
+If the bar was not shown when the page loaded, because the shopper's address was in a zone without a minimum, it does not appear after they change the address at checkout until the page reloads.
 
 = Does the free-shipping bar count discounts and tax? =
 
@@ -147,8 +149,10 @@ In the editor, the Business Details block shows the address of the Ministry of C
 Released 28 November 2026.
 
 * Free Shipping Progress says the order qualifies when WooCommerce gives free shipping another way, such as with a free-shipping coupon.
+* Free Shipping Progress follows the free shipping method the shopper reaches with the smallest amount added, when a zone has more than one, counting the cart as each method does. It used to follow the smallest minimum, which could ask for more than was left. What is left also accounts for a percentage coupon taking its share of what is added.
+* Free Shipping Progress counts toward a minimum that also requires a coupon once a free-shipping coupon is applied.
 * Free Shipping Progress fills the bar only once the order qualifies, and screen readers then hear that it qualifies.
-* Free Shipping Progress now reads “Free shipping on orders of … or more”, since an order equal to the minimum qualifies.
+* With an empty cart, Free Shipping Progress now reads “Free shipping on orders of … or more”, since an order equal to the minimum qualifies.
 * Free Shipping Progress hides when it cannot be refreshed, instead of keeping an old message.
 * Discounts on products with options: the price shown is that of the cheapest option in stock or on backorder.
 * Discounts on products with options: WooCommerce's sale badge shows the discount of that same option, without “Up to”.

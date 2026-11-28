@@ -6,7 +6,7 @@
 	"title": "Dark Mode Toggle",
 	"category": "design",
 	"icon": "lightbulb",
-	"description": "A button that lets visitors switch to your theme’s dark style variation. Their choice stays in their own browser.",
+	"description": "A button that switches visitors to your theme’s dark style variation on the pages that show it, so put it in the header or footer. Their choice stays in their own browser.",
 	"keywords": [ "dark", "night", "theme", "color scheme" ],
 	"textdomain": "khazaf-tools",
 	"attributes": {
