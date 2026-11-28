@@ -322,10 +322,15 @@ try {
 	WC()->cart->remove_coupons();
 	$case( 'amount or coupon: the same cart without the coupon', 'progress' );
 
+	// Amount AND coupon: once a free-shipping coupon is applied, the amount
+	// alone reaches the method, so the bar counts toward its minimum. Without
+	// the coupon, no amount reaches it, and there is no bar. (In 1.0.0 the
+	// bar stayed out of this method even with the coupon applied.)
 	$method( array( 'requires' => 'both' ) );
 	WC()->cart->apply_coupon( $ships_free->get_code() );
-	$case( 'amount and coupon: the bar stays out of it', 'none' );
+	$case( 'amount and coupon, coupon applied: the bar counts toward the minimum', 'progress' );
 	WC()->cart->remove_coupons();
+	$case( 'amount and coupon, no coupon: no bar', 'none' );
 
 	$method( array( 'requires' => 'coupon' ) );
 	$case( 'coupon only: no bar', 'none' );
@@ -415,6 +420,116 @@ try {
 	$case( 'amount OR coupon at 500 beside a threshold of 300, no coupon', 'progress' );
 	$said( 'amount OR coupon at 500 beside a threshold of 300, no coupon', 'progress' );
 
+	WC()->cart->empty_cart();
+
+	/*
+	 * Two minimums that count the cart differently. A: 100, after coupon
+	 * discounts. B: 110, before them. A cart of 95 with a fixed coupon of 20
+	 * counts 75 for A (25 left) and 95 for B (15 left). Adding 15 reaches B,
+	 * so the bar must say 15 and fill once 15 is added. In 1.0.0 it
+	 * followed the smaller minimum alone, A, and said 25.
+	 *
+	 * The amounts below are the prices as entered. A store whose prices
+	 * include tax would otherwise take its own tax off them for this
+	 * shopper, who is outside its country, so they are kept as entered for
+	 * these cases, through WooCommerce's filter, without saving a setting.
+	 */
+	add_filter( 'woocommerce_adjust_non_base_location_prices', '__return_false' );
+	$lamp   = $make_product( 'Khazaf Tools test: lamp', 95 );
+	$bowl   = $make_product( 'Khazaf Tools test: bowl', 15 );
+	$spoon  = $make_product( 'Khazaf Tools test: spoon', 14.99 );
+	$twenty = new WC_Coupon();
+	$twenty->set_code( 'khazaf-tools-test-twenty' );
+	$twenty->set_discount_type( 'fixed_cart' );
+	$twenty->set_amount( 20 );
+	$created['coupons'][] = $twenty->save();
+
+	$after_100  = array(
+		'requires'         => 'min_amount',
+		'min_amount'       => '100',
+		'ignore_discounts' => 'no',
+	);
+	$before_110 = array(
+		'requires'         => 'min_amount',
+		'min_amount'       => '110',
+		'ignore_discounts' => 'yes',
+	);
+	$off        = array(
+		'requires'   => 'coupon',
+		'min_amount' => '',
+	);
+	$amount_is  = static function ( $state, $amount ) {
+		return $state && abs( (float) $state['remaining'] - $amount ) < 0.0000001;
+	};
+	$shown      = static function ( $state ) {
+		return 'remaining: ' . ( $state ? $state['remaining'] . ', threshold: ' . $state['threshold'] . ', counted: ' . $state['total'] . ', percent: ' . $state['percent'] : 'none' );
+	};
+	$lamp_cart  = static function () use ( $lamp, $twenty ) {
+		WC()->cart->empty_cart();
+		WC()->cart->add_to_cart( $lamp->get_id(), 1 );
+		WC()->cart->apply_coupon( $twenty->get_code() );
+	};
+
+	foreach ( array( 'after-discount minimum listed first' => array( $after_100, $before_110 ), 'before-discount minimum listed first' => array( $before_110, $after_100 ) ) as $label => $order ) {
+		$method( $order[0], $free );
+		$method( $order[1], $second );
+
+		$lamp_cart();
+		$state = $case( $label . ': 95 less a coupon of 20', 'progress' );
+		$check( $label . ': 15 left, not 25', $amount_is( $state, 15 ), $shown( $state ) );
+		$check( $label . ': the bar measures the minimum of 110 before discounts', $state && 110.0 === (float) $state['threshold'] && 95.0 === (float) $state['total'] && $state['percent'] < 100, $shown( $state ) );
+		$said( $label . ': 95 less a coupon of 20', 'progress' );
+
+		WC()->cart->add_to_cart( $spoon->get_id(), 1 );
+		$state = $case( $label . ': 14.99 added, one cent short', 'progress' );
+		$check( $label . ': 0.01 left', $amount_is( $state, 0.01 ), $shown( $state ) );
+
+		$lamp_cart();
+		WC()->cart->add_to_cart( $bowl->get_id(), 1 );
+		$state = $case( $label . ': 15 added, WooCommerce offers free shipping', 'reached' );
+		$check( $label . ': the bar is full', $state && 100 === (int) $state['percent'], $shown( $state ) );
+		$said( $label . ': 15 added', 'reached' );
+	}
+
+	$method( $after_100, $free );
+	$method( $off, $second );
+	$lamp_cart();
+	$state = $case( 'only the minimum of 100 after discounts: 95 less 20', 'progress' );
+	$check( 'only the minimum of 100 after discounts: 25 left', $amount_is( $state, 25 ), $shown( $state ) );
+
+	$method( $off, $free );
+	$method( $before_110, $second );
+	$lamp_cart();
+	$state = $case( 'only the minimum of 110 before discounts: 95 less 20', 'progress' );
+	$check( 'only the minimum of 110 before discounts: 15 left', $amount_is( $state, 15 ), $shown( $state ) );
+
+	/*
+	 * A 10% coupon also takes 10% of what is added, so a cart that counts 90
+	 * toward 100 needs 11.11 more, not 10: WooCommerce counts 111.11 less
+	 * 11.11, which is 100.00. And 11.10 more counts 99.99.
+	 */
+	$five    = $make_product( 'Khazaf Tools test: lid', 5 );
+	$eleven  = $make_product( 'Khazaf Tools test: saucer', 11.11 );
+	$shorter = $make_product( 'Khazaf Tools test: napkin', 11.10 );
+	$method( $after_100, $free );
+	$method( $off, $second );
+	$percent_cart = static function () use ( $lamp, $five, $percent ) {
+		WC()->cart->empty_cart();
+		WC()->cart->add_to_cart( $lamp->get_id(), 1 );
+		WC()->cart->add_to_cart( $five->get_id(), 1 );
+		WC()->cart->apply_coupon( $percent->get_code() );
+	};
+	$percent_cart();
+	$state = $case( 'a 10% coupon on 100, minimum of 100 after discounts', 'progress' );
+	$check( 'a 10% coupon: 11.11 left, not 10', $amount_is( $state, 11.11 ), $shown( $state ) );
+	WC()->cart->add_to_cart( $shorter->get_id(), 1 );
+	$state = $case( 'a 10% coupon: 11.10 added, one cent short', 'progress' );
+	$check( 'a 10% coupon: 11.10 added, 0.01 left', $amount_is( $state, 0.01 ), $shown( $state ) );
+	$percent_cart();
+	WC()->cart->add_to_cart( $eleven->get_id(), 1 );
+	$case( 'a 10% coupon: 11.11 added, WooCommerce offers free shipping', 'reached' );
+
+	remove_filter( 'woocommerce_adjust_non_base_location_prices', '__return_false' );
 	WC()->cart->empty_cart();
 
 	/*

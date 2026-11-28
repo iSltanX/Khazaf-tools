@@ -3,11 +3,14 @@
  * Free-shipping progress: the threshold comes from the store's real shipping
  * settings, never from a number typed into the block.
  *
- * The rule is the “Free shipping” method of the shipping zone that matches the
- * customer's shipping address (or the store's base address before the
- * customer gives one), when that method is enabled and requires a minimum
- * order amount. The cart total is measured the way WooCommerce measures it
- * when it decides whether free shipping is available.
+ * The rules are the “Free shipping” methods of the shipping zone that matches
+ * the customer's shipping address (or WooCommerce's default customer location
+ * before the customer gives one) that ask for a minimum order amount. A zone
+ * may have more than one, and each may count the cart differently: before or
+ * after coupon discounts. So the cart is measured against each method the way
+ * WooCommerce measures it when it decides whether that method is available,
+ * and the bar follows the method the shopper reaches with the smallest amount
+ * added to the order.
  *
  * Free shipping can also come before the threshold: a free-shipping coupon,
  * or another “Free shipping” method in the same zone with other conditions.
@@ -25,24 +28,31 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Finds the free-shipping rule that applies to the current customer.
+ * Finds the “Free shipping” methods that count toward a minimum order amount
+ * for the current customer.
+ *
+ * A method that requires a minimum amount and a coupon is listed too: the
+ * cart's amount reaches it once a free-shipping coupon is applied, which only
+ * the cart can tell (see khazaf_tools_free_shipping_state()).
  *
  * @param bool $refresh Whether to read the shipping settings again instead of
  *                      using what this request already found. The tests in
  *                      tools/run-tests.php change the settings between cases.
- * @return array|null { min_amount: float, requires: string, ignore_discounts: bool, zone: string } or null when no rule applies.
+ * @return array[] Each { min_amount: float, requires: string, ignore_discounts: bool, zone: string },
+ *                 smallest minimum first. Empty when no method counts toward an amount, or when the
+ *                 zone also ships free with no condition.
  */
-function khazaf_tools_free_shipping_rule( $refresh = false ) {
-	static $rule = false;
+function khazaf_tools_free_shipping_rules( $refresh = false ) {
+	static $rules = null;
 
-	if ( false !== $rule && ! $refresh ) {
-		return $rule;
+	if ( null !== $rules && ! $refresh ) {
+		return $rules;
 	}
 
-	$rule = null;
+	$rules = array();
 
 	if ( ! class_exists( 'WC_Shipping_Zones' ) || ! function_exists( 'wc_shipping_enabled' ) || ! wc_shipping_enabled() ) {
-		return $rule;
+		return $rules;
 	}
 
 	$base        = wc_get_base_location();
@@ -63,8 +73,6 @@ function khazaf_tools_free_shipping_rule( $refresh = false ) {
 
 	$zone = WC_Shipping_Zones::get_zone_matching_package( array( 'destination' => $destination ) );
 
-	$candidate = null;
-
 	foreach ( $zone->get_shipping_methods( true ) as $method ) {
 		if ( 'free_shipping' !== $method->id ) {
 			continue;
@@ -72,10 +80,11 @@ function khazaf_tools_free_shipping_rule( $refresh = false ) {
 
 		// Free shipping without conditions: every order already ships free, so there is nothing to count toward.
 		if ( '' === (string) $method->requires ) {
-			return $rule;
+			$rules = array();
+			return $rules;
 		}
 
-		if ( ! in_array( $method->requires, array( 'min_amount', 'either' ), true ) ) {
+		if ( ! in_array( $method->requires, array( 'min_amount', 'either', 'both' ), true ) ) {
 			continue;
 		}
 
@@ -84,19 +93,39 @@ function khazaf_tools_free_shipping_rule( $refresh = false ) {
 			continue;
 		}
 
-		if ( null === $candidate || $min_amount < $candidate['min_amount'] ) {
-			$candidate = array(
-				'min_amount'       => $min_amount,
-				'requires'         => $method->requires,
-				'ignore_discounts' => 'yes' === $method->ignore_discounts,
-				'zone'             => $zone->get_zone_name(),
-			);
+		$rules[] = array(
+			'min_amount'       => $min_amount,
+			'requires'         => $method->requires,
+			'ignore_discounts' => 'yes' === $method->ignore_discounts,
+			'zone'             => $zone->get_zone_name(),
+		);
+	}
+
+	usort(
+		$rules,
+		static function ( $a, $b ) {
+			return $a['min_amount'] <=> $b['min_amount'];
+		}
+	);
+
+	return $rules;
+}
+
+/**
+ * The rule with the smallest minimum among those the amount alone can reach,
+ * for places that have no cart to measure, such as the block in the editor.
+ *
+ * @param bool $refresh Whether to read the shipping settings again.
+ * @return array|null { min_amount: float, requires: string, ignore_discounts: bool, zone: string } or null when no rule applies.
+ */
+function khazaf_tools_free_shipping_rule( $refresh = false ) {
+	foreach ( khazaf_tools_free_shipping_rules( $refresh ) as $rule ) {
+		if ( 'both' !== $rule['requires'] ) {
+			return $rule;
 		}
 	}
 
-	$rule = $candidate;
-
-	return $rule;
+	return null;
 }
 
 /**
@@ -133,52 +162,189 @@ function khazaf_tools_free_shipping_offered() {
 }
 
 /**
- * Measures the cart against the free-shipping rule.
+ * Whether the cart holds a valid coupon that grants free shipping, as
+ * WooCommerce checks it for “Free shipping” methods that require a coupon.
+ *
+ * @param WC_Cart $cart Cart.
+ * @return bool
+ */
+function khazaf_tools_free_shipping_coupon_applied( $cart ) {
+	foreach ( $cart->get_coupons() as $coupon ) {
+		if ( $coupon->is_valid() && $coupon->get_free_shipping() ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
+ * The cart total a “Free shipping” method compares with its minimum, counted
+ * as WooCommerce counts it in WC_Shipping_Free_Shipping::is_available(): the
+ * displayed subtotal, less coupon discounts (and their tax, when prices show
+ * with tax) unless the method applies its minimum before discounts, rounded
+ * to the store's price decimals.
+ *
+ * @param WC_Cart $cart             Cart.
+ * @param bool    $ignore_discounts Whether the method applies its minimum before coupon discounts.
+ * @return float
+ */
+function khazaf_tools_free_shipping_counted_total( $cart, $ignore_discounts ) {
+	$total = (float) $cart->get_displayed_subtotal();
+
+	if ( ! $ignore_discounts ) {
+		$total -= (float) $cart->get_discount_total();
+		if ( $cart->display_prices_including_tax() ) {
+			$total -= (float) $cart->get_discount_tax();
+		}
+	}
+
+	return round( $total, wc_get_price_decimals() );
+}
+
+/**
+ * The share of each amount added to the cart that still counts after coupon
+ * discounts. A percentage coupon takes its share of what is added too, so
+ * 10 more in a cart with a 10% coupon counts as 9. A fixed cart discount does
+ * not grow with the cart, so it takes nothing from what is added.
+ *
+ * Only percentage coupons that apply to every product are counted. When a
+ * coupon leaves some products undiscounted, adding those products reaches the
+ * minimum soonest, and that is the smallest amount the bar can promise.
+ *
+ * @param WC_Cart $cart Cart.
+ * @return float Between 0 and 1.
+ */
+function khazaf_tools_free_shipping_counted_share( $cart ) {
+	$sequential = 'yes' === get_option( 'woocommerce_calc_discounts_sequentially', 'no' );
+	$share      = 1.0;
+	$taken      = 0.0;
+
+	foreach ( $cart->get_coupons() as $coupon ) {
+		if ( ! $coupon->is_type( 'percent' ) ) {
+			continue;
+		}
+
+		$limited = $coupon->get_product_ids() || $coupon->get_product_categories()
+			|| $coupon->get_excluded_product_ids() || $coupon->get_excluded_product_categories()
+			|| $coupon->get_exclude_sale_items() || $coupon->get_limit_usage_to_x_items();
+		if ( $limited ) {
+			continue;
+		}
+
+		$rate = min( 100, max( 0, (float) $coupon->get_amount() ) ) / 100;
+
+		if ( $sequential ) {
+			$share *= 1 - $rate;
+		} else {
+			$taken += $rate;
+		}
+	}
+
+	if ( ! $sequential ) {
+		$share = 1 - $taken;
+	}
+
+	return max( 0.0, min( 1.0, $share ) );
+}
+
+/**
+ * The smallest amount, in the store's smallest currency unit, that brings a
+ * counted total to a minimum: WooCommerce compares the total rounded to the
+ * price decimals, and only a share of what is added may count.
+ *
+ * @param float $counted   Total the method counts now.
+ * @param float $threshold The method's minimum order amount.
+ * @param float $share     Share of an added amount that counts (0 < share <= 1).
+ * @return float Amount to add, never less than the smallest unit while the minimum is not met.
+ */
+function khazaf_tools_free_shipping_amount_to_add( $counted, $threshold, $share ) {
+	$decimals = wc_get_price_decimals();
+	$unit     = pow( 10, $decimals );
+
+	if ( round( $counted, $decimals ) >= $threshold ) {
+		return 0.0;
+	}
+
+	// A threshold may carry more decimals than prices show. What is left is
+	// rounded up to the smallest amount the store can charge, never down:
+	// "Add 0.00" would tell a shopper who has not qualified that nothing is missing.
+	$units = max( 1, (int) ceil( round( ( $threshold - $counted ) / $share * $unit, 6 ) ) );
+
+	// WooCommerce rounds the counted total before it compares, so with a
+	// partial share one unit less may already be enough.
+	while ( $units > 1 && round( $counted + ( $units - 1 ) / $unit * $share, $decimals ) >= $threshold ) {
+		--$units;
+	}
+
+	return $units / $unit;
+}
+
+/**
+ * Measures the cart against the free-shipping rules, and keeps the one the
+ * shopper reaches with the smallest amount added.
  *
  * @return array|null Progress state, or null when no rule applies.
  */
 function khazaf_tools_free_shipping_state() {
-	$rule = khazaf_tools_free_shipping_rule();
-	if ( ! $rule ) {
+	$rules = khazaf_tools_free_shipping_rules();
+	if ( ! $rules ) {
 		return null;
 	}
 
 	$cart        = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart : null;
 	$count       = 0;
-	$total       = 0.0;
 	$offered     = false;
 	$needs_items = true;
+	$coupon      = false;
+	$share       = 1.0;
 
 	if ( $cart ) {
-		$count = $cart->get_cart_contents_count();
-		$total = (float) $cart->get_displayed_subtotal();
-
-		if ( ! $rule['ignore_discounts'] ) {
-			$total -= (float) $cart->get_discount_total();
-			if ( $cart->display_prices_including_tax() ) {
-				$total -= (float) $cart->get_discount_tax();
-			}
-		}
-
-		$total = round( $total, wc_get_price_decimals() );
-
+		$count       = $cart->get_cart_contents_count();
 		$needs_items = 0 === $count || $cart->needs_shipping();
+		$coupon      = khazaf_tools_free_shipping_coupon_applied( $cart );
+		$share       = khazaf_tools_free_shipping_counted_share( $cart );
 
 		// A coupon, or another free shipping method, may already give free
 		// shipping before the threshold: WooCommerce's own answer comes first.
 		$offered = $count > 0 && $needs_items && khazaf_tools_free_shipping_offered();
 	}
 
-	$threshold = $rule['min_amount'];
-	$remaining = max( 0, $threshold - $total );
+	$chosen = null;
 
-	// A threshold may carry more decimals than prices show. What is left is
-	// rounded up to the smallest amount the store can charge, never down:
-	// "Add 0.00" would tell a shopper who has not qualified that nothing is missing.
-	if ( $remaining > 0 ) {
-		$unit      = pow( 10, wc_get_price_decimals() );
-		$remaining = ceil( round( $remaining * $unit, 6 ) ) / $unit;
+	foreach ( $rules as $rule ) {
+		// A minimum that also needs a coupon is reachable by the amount only once a free-shipping coupon is applied.
+		if ( 'both' === $rule['requires'] && ! $coupon ) {
+			continue;
+		}
+
+		$total      = $cart ? khazaf_tools_free_shipping_counted_total( $cart, $rule['ignore_discounts'] ) : 0.0;
+		$rule_share = $rule['ignore_discounts'] ? 1.0 : $share;
+
+		if ( $rule_share <= 0 && $total < $rule['min_amount'] ) {
+			// Coupons take everything added, so adding to the cart never reaches this minimum.
+			continue;
+		}
+
+		$remaining = khazaf_tools_free_shipping_amount_to_add( $total, $rule['min_amount'], max( $rule_share, 0.000001 ) );
+
+		// The smallest amount wins; on a tie, the lower minimum, which the rules are sorted by.
+		if ( null === $chosen || $remaining < $chosen['remaining'] ) {
+			$chosen = array(
+				'rule'      => $rule,
+				'total'     => $total,
+				'remaining' => $remaining,
+			);
+		}
 	}
+
+	if ( null === $chosen ) {
+		return null;
+	}
+
+	$threshold = $chosen['rule']['min_amount'];
+	$total     = $chosen['total'];
+	$remaining = $chosen['remaining'];
 
 	if ( ! $needs_items ) {
 		$status = 'not-needed';
