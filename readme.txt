@@ -96,7 +96,7 @@ The dark scheme applies on pages that show the toggle, so place it in the header
 
 = Why doesn't the riyal symbol show on some devices? =
 
-The Saudi riyal sign is a new Unicode character, U+20C1, added in Unicode 17.0 (September 2025). The plugin bundles no image or font of the symbol, so it shows only where the visitor's own fonts include it. Older phones, computers and fonts may show an empty box or a blank space instead, until their system updates add the character. If many of your shoppers see a box, turn the option off to go back to WooCommerce's symbol.
+The new Saudi riyal symbol is a Unicode character, U+20C1 (SAUDI RIYAL SIGN), added in Unicode 17.0 (September 2025). The plugin bundles no image or font of the symbol, so it shows only where the visitor's own fonts include it. Older phones, computers and fonts may show an empty box or a blank space instead, until their system updates add the character. If many of your shoppers see a box, turn the option off to go back to WooCommerce's symbol.
 
 = Can I keep the old symbol in PDF invoices, exports or my own emails? =
 
