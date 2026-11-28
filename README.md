@@ -140,7 +140,7 @@ git archive --format=zip --prefix=khazaf-tools/ -o ../khazaf-tools.zip HEAD
 ثم تحقّق، وهذا الأمر يجب ألا يُخرج شيئًا:
 
 ```bash
-unzip -l ../khazaf-tools.zip | grep -E '/\.|README\.md|AGENTS\.md|CLAUDE\.md|\.DS_Store|\.po~|/tools/'
+unzip -l ../khazaf-tools.zip | grep -E '/\.|README\.md|SECURITY\.md|AGENTS\.md|CLAUDE\.md|\.DS_Store|\.po~|/tools/'
 ```
 
 ### الإصدار
@@ -295,7 +295,7 @@ git archive --format=zip --prefix=khazaf-tools/ -o ../khazaf-tools.zip HEAD
 Then check it; this command must print nothing:
 
 ```bash
-unzip -l ../khazaf-tools.zip | grep -E '/\.|README\.md|AGENTS\.md|CLAUDE\.md|\.DS_Store|\.po~|/tools/'
+unzip -l ../khazaf-tools.zip | grep -E '/\.|README\.md|SECURITY\.md|AGENTS\.md|CLAUDE\.md|\.DS_Store|\.po~|/tools/'
 ```
 
 ### Releasing
