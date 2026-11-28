@@ -698,6 +698,70 @@ try {
 	}
 
 	remove_filter( 'pre_option_woocommerce_hide_out_of_stock_items', $hiding );
+
+	// WooCommerce's sale badge block beside "~~100~~ From 90": the badge must
+	// take the shown option's discount, not the largest one among the options.
+	list( $badged ) = $make_variable(
+		'Khazaf Tools test: three sizes',
+		array(
+			'S' => array( 100, 90, 'instock' ),
+			'M' => array( 200, 120, 'instock' ),
+			'L' => array( 300, 270, 'instock' ),
+		)
+	);
+	$badge_text     = static function ( $product_id, $attributes, $in_card ) {
+		$context = static function ( $context, $parsed ) use ( $product_id, $in_card ) {
+			if ( 'woocommerce/product-sale-badge' === $parsed['blockName'] ) {
+				$context['postId'] = $product_id;
+				if ( $in_card ) {
+					$context['query'] = array( 'isProductCollectionBlock' => true );
+				}
+			}
+
+			return $context;
+		};
+		add_filter( 'render_block_context', $context, 10, 2 );
+		wc_delete_product_transients( $product_id );
+		$html = render_block(
+			array(
+				'blockName'    => 'woocommerce/product-sale-badge',
+				'attrs'        => $attributes,
+				'innerBlocks'  => array(),
+				'innerHTML'    => '',
+				'innerContent' => array(),
+			)
+		);
+		remove_filter( 'render_block_context', $context, 10 );
+
+		return preg_match( '#product-sale-badge__text"[^>]*>(.*?)</span>#s', $html, $found ) ? html_entity_decode( $found[1], ENT_QUOTES, 'UTF-8' ) : '';
+	};
+	$percentage     = array(
+		'badgeContent' => 'percentage',
+		'prefix'       => 'Save ',
+	);
+
+	$options['variable_discount'] = 'no';
+	$text                         = $badge_text( $badged, $percentage, true );
+	$check( 'off: the badge keeps WooCommerce\'s largest discount', false !== strpos( $text, '40' ), $text );
+
+	$options['variable_discount'] = 'yes';
+	foreach ( array( true, false ) as $in_card ) {
+		$text = $badge_text( $badged, $percentage, $in_card );
+		$check( 'on: the percentage badge ' . ( $in_card ? 'on a card' : 'on the product page' ) . ' is the shown option\'s, with the block\'s prefix', 0 === strpos( $text, 'Save ' ) && false !== strpos( $text, '10' ) && false === strpos( $text, '40' ), $text );
+	}
+
+	$shown_option = khazaf_tools_variable_discount_shown( wc_get_product( $badged ) );
+	$amount_text  = $shown_option ? 'Save ' . html_entity_decode( wp_strip_all_tags( wc_price( $shown_option['regular'] - $shown_option['price'] ) ), ENT_QUOTES, 'UTF-8' ) : 'no option shown';
+	$text         = $badge_text(
+		$badged,
+		array(
+			'badgeContent' => 'amount',
+			'prefix'       => 'Save ',
+		),
+		true
+	);
+	$check( 'on: the amount badge is the shown option\'s', $amount_text === $text, $text . ' / expected ' . $amount_text );
+
 	$options['variable_discount'] = 'no';
 
 	/*

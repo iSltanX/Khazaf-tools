@@ -13,6 +13,10 @@
  * beside it. When that option is not discounted, or no option can be bought,
  * the price stays as WooCommerce prints it.
  *
+ * The sale badge block of WooCommerce, set to show the amount or the
+ * percentage, takes the largest discount among the options (“Up to 40%”).
+ * Beside the two prices of one option, it is worked out from that option.
+ *
  * @package khazaf-tools
  * @author Sultan <https://bysltan.com/themes>
  * @license GPL-2.0-or-later
@@ -122,3 +126,86 @@ function khazaf_tools_variable_price_html( $price_html, $product ) {
 	return wc_format_sale_price( $shown['regular'], $current ) . $product->get_price_suffix();
 }
 add_filter( 'woocommerce_variable_price_html', 'khazaf_tools_variable_price_html', 10, 2 );
+
+/**
+ * Remembers the attributes of the sale badge block being rendered, which
+ * WooCommerce does not pass to its badge text filter.
+ *
+ * @param array|null|false $attributes The block's attributes, null to forget them, or false to read.
+ * @return array|null
+ */
+function khazaf_tools_sale_badge_attributes( $attributes = false ) {
+	static $current = null;
+
+	if ( false !== $attributes ) {
+		$current = $attributes;
+	}
+
+	return $current;
+}
+
+/**
+ * Notes the attributes of a sale badge block before it renders.
+ *
+ * @param string|null $pre_render   Content to show instead of the block, or null.
+ * @param array       $parsed_block The block about to render.
+ * @return string|null
+ */
+function khazaf_tools_sale_badge_start( $pre_render, $parsed_block ) {
+	if ( isset( $parsed_block['blockName'] ) && 'woocommerce/product-sale-badge' === $parsed_block['blockName'] ) {
+		khazaf_tools_sale_badge_attributes( isset( $parsed_block['attrs'] ) && is_array( $parsed_block['attrs'] ) ? $parsed_block['attrs'] : array() );
+	}
+
+	return $pre_render;
+}
+add_filter( 'pre_render_block', 'khazaf_tools_sale_badge_start', 10, 2 );
+
+/**
+ * Forgets them once the badge has rendered.
+ *
+ * @param string $block_content The badge's markup.
+ * @return string
+ */
+function khazaf_tools_sale_badge_end( $block_content ) {
+	khazaf_tools_sale_badge_attributes( null );
+
+	return $block_content;
+}
+add_filter( 'render_block_woocommerce/product-sale-badge', 'khazaf_tools_sale_badge_end' );
+
+/**
+ * Works out the sale badge of a product with options from the option its
+ * price shows, with the block's own prefix and suffix, and without "Up to":
+ * beside "~~100~~ From 90" the badge says 10%, not the 40% of a dearer option.
+ *
+ * @param string     $sale_text The badge text WooCommerce built.
+ * @param WC_Product $product   Product.
+ * @return string
+ */
+function khazaf_tools_variable_sale_badge_text( $sale_text, $product ) {
+	$attributes = khazaf_tools_sale_badge_attributes();
+	$content    = ( is_array( $attributes ) && isset( $attributes['badgeContent'] ) ) ? $attributes['badgeContent'] : 'text';
+
+	if ( ! in_array( $content, array( 'amount', 'percentage' ), true ) ) {
+		return $sale_text;
+	}
+
+	$shown = khazaf_tools_variable_discount_shown( $product );
+	if ( ! $shown ) {
+		return $sale_text;
+	}
+
+	$amount  = $shown['regular'] - $shown['price'];
+	$percent = round( $amount / $shown['regular'] * 100 );
+
+	if ( 'percentage' === $content && $percent >= 1 ) {
+		// phpcs:ignore WordPress.WP.I18n.TextDomainMismatch, WordPress.WP.I18n.MissingTranslatorsComment -- WooCommerce's own percentage format, so the badge reads as WooCommerce writes it again when a shopper picks an option.
+		$value = sprintf( __( '%s%%', 'woocommerce' ), $percent );
+	} else {
+		// As WooCommerce writes an amount on the badge. A discount under 1% shows as an amount, not as 0%.
+		$value = html_entity_decode( wp_strip_all_tags( wc_price( $amount ) ), ENT_QUOTES, get_bloginfo( 'charset' ) );
+	}
+
+	return ( $attributes['prefix'] ?? '' ) . $value . ( $attributes['suffix'] ?? '' );
+}
+add_filter( 'woocommerce_sale_badge_text', 'khazaf_tools_variable_sale_badge_text', 10, 2 );
