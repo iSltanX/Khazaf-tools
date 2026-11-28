@@ -6,7 +6,7 @@
 	"title": "Delivery Promise",
 	"category": "widgets",
 	"icon": "clock",
-	"description": "A short line you write about delivery times or pickup. It shows exactly what you type: no countdowns or invented deadlines.",
+	"description": "A line you write about delivery times or pickup. It shows as you write it, and by default hides on products that are out of stock or on backorder.",
 	"keywords": [ "delivery", "shipping", "pickup", "eta" ],
 	"textdomain": "khazaf-tools",
 	"usesContext": [ "postId", "postType" ],

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Khazaf Tools 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/khazaf-tools\n"
-"POT-Creation-Date: 2026-11-28T11:44:27+00:00\n"
+"POT-Creation-Date: 2026-11-28T11:54:15+00:00\n"
 "PO-Revision-Date: 2026-11-26 06:52+0000\n"
 "Last-Translator: Sultan\n"
 "Language-Team: Arabic\n"
@@ -42,7 +42,7 @@ msgid "https://bysltan.com/themes"
 msgstr "https://bysltan.com/themes"
 
 #: blocks/color-scheme-toggle/render.php:48
-#: blocks/color-scheme-toggle/index.js:96
+#: blocks/color-scheme-toggle/index.js:112
 msgid "Dark mode"
 msgstr "الوضع الداكن"
 
@@ -54,28 +54,28 @@ msgstr "التقدّم نحو الشحن المجاني"
 msgid "Added to your cart."
 msgstr "أُضيف المنتج إلى سلتك."
 
-#: blocks/trust-line/render.php:23 blocks/trust-line/index.js:19
+#: blocks/trust-line/render.php:24 blocks/trust-line/index.js:19
 msgid "Commercial registration"
 msgstr "السجل التجاري"
 
-#: blocks/trust-line/render.php:24 blocks/trust-line/index.js:20
-#: blocks/trust-line/index.js:53
+#: blocks/trust-line/render.php:25 blocks/trust-line/index.js:20
+#: blocks/trust-line/index.js:54
 msgid "VAT number"
 msgstr "الرقم الضريبي"
 
-#: blocks/trust-line/render.php:47 blocks/trust-line/index.js:21
+#: blocks/trust-line/render.php:48 blocks/trust-line/index.js:21
 msgid "Verify this business"
 msgstr "تحقّق من المنشأة"
 
-#: blocks/trust-line/render.php:59 blocks/whatsapp-button/render.php:48
+#: blocks/trust-line/render.php:60 blocks/whatsapp-button/render.php:48
 msgid "(opens in a new tab)"
 msgstr "(يُفتح في علامة تبويب جديدة)"
 
-#: blocks/whatsapp-button/render.php:37 blocks/whatsapp-button/index.js:157
+#: blocks/whatsapp-button/render.php:37 blocks/whatsapp-button/index.js:163
 msgid "Chat on WhatsApp"
 msgstr "راسلنا في واتساب"
 
-#: includes/currency.php:201 includes/currency.php:247
+#: includes/currency.php:214 includes/currency.php:260
 msgid "Riyal"
 msgstr "ريال"
 
@@ -114,7 +114,7 @@ msgid "Free-shipping progress, your delivery promise and a WhatsApp button, stac
 msgstr "شريط الشحن المجاني، ووعد التوصيل، وزر واتساب، بعضها فوق بعض. يوضع تحت زر الإضافة إلى السلة، أو في صفحة السلة."
 
 #: includes/patterns.php:50 includes/patterns.php:54
-#: blocks/trust-line/index.js:50
+#: blocks/trust-line/index.js:51
 msgid "Business details"
 msgstr "بيانات المنشأة"
 
@@ -173,54 +173,54 @@ msgid "WooCommerce shows a price range for a product with options, without the p
 msgstr "يعرض WooCommerce للمنتج ذي الخيارات نطاق سعر بلا السعر قبل الخصم. مع هذا الخيار يعرض المنتج «من» وسعر أرخص خياراته، وبجانبه السعر الأصلي لذلك الخيار نفسه مشطوبًا. وإن لم يكن أرخص الخيارات مخفّضًا بقي النطاق."
 
 #. translators: %s: the price of a product's cheapest option.
-#: includes/variable-discount.php:83
+#: includes/variable-discount.php:118
 #, php-format
 msgid "From %s"
 msgstr "من %s"
 
 #. translators: %s: name of the style variation picked automatically.
-#: blocks/color-scheme-toggle/index.js:31
+#: blocks/color-scheme-toggle/index.js:47
 msgid "Automatic (%s)"
 msgstr "تلقائي (%s)"
 
-#: blocks/color-scheme-toggle/index.js:32
+#: blocks/color-scheme-toggle/index.js:48
 msgid "Automatic"
 msgstr "تلقائي"
 
-#: blocks/color-scheme-toggle/index.js:42
+#: blocks/color-scheme-toggle/index.js:58
 msgid "Your site already uses a dark style, so the toggle does not show on the storefront."
 msgstr "موقعك يستعمل نسخة أسلوب داكنة أصلًا، فلا يظهر الزر في واجهة المتجر."
 
-#: blocks/color-scheme-toggle/index.js:44
+#: blocks/color-scheme-toggle/index.js:60
 msgid "Your theme has no dark style variation, so the toggle does not show on the storefront."
 msgstr "قالبك ليس فيه نسخة أسلوب داكنة، فلا يظهر الزر في واجهة المتجر."
 
-#: blocks/color-scheme-toggle/index.js:55 blocks/delivery-promise/index.js:29
+#: blocks/color-scheme-toggle/index.js:71 blocks/delivery-promise/index.js:29
 #: blocks/sticky-add-to-cart/index.js:21
 msgid "Settings"
 msgstr "الإعدادات"
 
-#: blocks/color-scheme-toggle/index.js:57
+#: blocks/color-scheme-toggle/index.js:73
 msgid "Dark style"
 msgstr "نسخة الأسلوب الداكنة"
 
-#: blocks/color-scheme-toggle/index.js:58
+#: blocks/color-scheme-toggle/index.js:74
 msgid "The style variation of your theme that the toggle switches to."
 msgstr "نسخة الأسلوب من قالبك التي يبدّل الزر إليها."
 
-#: blocks/color-scheme-toggle/index.js:68
+#: blocks/color-scheme-toggle/index.js:84
 msgid "Follow the device setting"
 msgstr "اتبع إعداد الجهاز"
 
-#: blocks/color-scheme-toggle/index.js:69
+#: blocks/color-scheme-toggle/index.js:85
 msgid "Until visitors choose, use dark mode when their device is set to dark."
 msgstr "يظهر الموقع داكنًا لمن ضبط جهازه على الوضع الداكن، إلى أن يختار بنفسه."
 
-#: blocks/color-scheme-toggle/index.js:77
+#: blocks/color-scheme-toggle/index.js:93
 msgid "Show the label"
 msgstr "أظهر النص"
 
-#: blocks/color-scheme-toggle/index.js:78
+#: blocks/color-scheme-toggle/index.js:94
 msgid "Without it, the label is still read by screen readers."
 msgstr "إن أخفيته يبقى مقروءًا لقارئ الشاشة."
 
@@ -249,12 +249,12 @@ msgid "Hide on products that cannot be sent now"
 msgstr "أخفِه في المنتجات التي لا تُرسَل الآن"
 
 #: blocks/delivery-promise/index.js:47
-msgid "On the page of a product that is out of stock or on backorder, the promise is not shown: the time you wrote would not hold there."
-msgstr "في صفحة المنتج النافد أو المطلوب مسبقًا لا يظهر الوعد، لأن المدة التي كتبتها لا تصدق فيه."
+msgid "The promise is hidden on the page of a product that is out of stock or on backorder, going by the product’s stock status. A product with options counts as such only when none of its options is in stock."
+msgstr "يُخفى الوعد في صفحة المنتج النافد أو المطلوب مسبقًا، بحسب حالة المنتج في المخزون. والمنتج ذو الخيارات لا يُعدّ كذلك إلا إن لم يبقَ فيه خيار متوفّر."
 
 #: blocks/delivery-promise/index.js:57
-msgid "Write only what you can keep. This block never adds countdowns or deadlines of its own, and shows nothing when both lines are empty."
-msgstr "اكتب ما تستطيع الوفاء به فقط. هذا المكوّن لا يضيف عدّادًا ولا موعدًا من عنده، ولا يظهر إن كان السطران فارغين."
+msgid "The block shows the two lines as you write them, and nothing when both are empty."
+msgstr "يعرض المكوّن السطرين كما تكتبهما، ولا يظهر إن كانا فارغين."
 
 #: blocks/delivery-promise/index.js:75
 msgid "Your promise, e.g. Delivered in 1–3 business days"
@@ -313,107 +313,107 @@ msgstr "شريط الإضافة إلى السلة الثابت"
 msgid "On product pages, phones show the price and an Add to cart button at the bottom of the screen while the main button is scrolled out of view. It does not appear for grouped or external products, nor for products that are out of stock."
 msgstr "في صفحات المنتجات، يعرض الجوال السعر وزر الإضافة إلى السلة أسفل الشاشة ما دام الزر الأصلي خارجها. ولا يظهر للمنتج المجمّع ولا الخارجي، ولا للمنتج النافد."
 
-#: blocks/trust-line/index.js:51
+#: blocks/trust-line/index.js:52
 msgid "Commercial registration number"
 msgstr "رقم السجل التجاري"
 
-#: blocks/trust-line/index.js:52 blocks/trust-line/index.js:54
+#: blocks/trust-line/index.js:53 blocks/trust-line/index.js:55
 msgid "Label"
 msgstr "التسمية"
 
-#: blocks/trust-line/index.js:52
+#: blocks/trust-line/index.js:53
 msgid "Leave empty for “Commercial registration”."
 msgstr "اتركه فارغًا لتظهر عبارة «السجل التجاري»."
 
-#: blocks/trust-line/index.js:54
+#: blocks/trust-line/index.js:55
 msgid "Leave empty for “VAT number”."
 msgstr "اتركه فارغًا لتظهر عبارة «الرقم الضريبي»."
 
-#: blocks/trust-line/index.js:58
+#: blocks/trust-line/index.js:59
 msgid "Verification link"
 msgstr "رابط التحقق"
 
-#: blocks/trust-line/index.js:61
+#: blocks/trust-line/index.js:62
 msgid "Verification page URL (optional)"
 msgstr "رابط صفحة التحقق (اختياري)"
 
 #. translators: %s: the address of the Saudi Ministry of Commerce's inquiry page.
-#: blocks/trust-line/index.js:64
+#: blocks/trust-line/index.js:65
 msgid "A public page where shoppers can check your registration. The link shows only when you add one. For a Saudi commercial registration, the Ministry of Commerce’s inquiry page is %s"
 msgstr "صفحة عامة يتحقق فيها المشتري من تسجيل متجرك. لا يظهر الرابط إلا إذا أضفته. وللسجل التجاري السعودي، صفحة الاستعلام في وزارة التجارة هي %s"
 
-#: blocks/trust-line/index.js:70
+#: blocks/trust-line/index.js:71
 msgid "Link text"
 msgstr "نص الرابط"
 
-#: blocks/trust-line/index.js:70
+#: blocks/trust-line/index.js:71
 msgid "Leave empty for “Verify this business”."
 msgstr "اتركه فارغًا لتظهر عبارة «تحقّق من المنشأة»."
 
-#: blocks/trust-line/index.js:72 blocks/whatsapp-button/index.js:131
+#: blocks/trust-line/index.js:73 blocks/whatsapp-button/index.js:137
 msgid "Open in a new tab"
 msgstr "افتحه في علامة تبويب جديدة"
 
-#: blocks/trust-line/index.js:73
+#: blocks/trust-line/index.js:74
 msgid "Screen reader users hear that the link opens a new tab."
 msgstr "ينطق قارئ الشاشة أن الرابط يُفتح في علامة تبويب جديدة."
 
-#: blocks/trust-line/index.js:88
+#: blocks/trust-line/index.js:89
 msgid "Business Trust Line"
 msgstr "سطر الثقة"
 
-#: blocks/trust-line/index.js:89
+#: blocks/trust-line/index.js:90
 msgid "Add your commercial registration and VAT numbers in the block settings."
 msgstr "أضف رقم السجل التجاري والرقم الضريبي من إعدادات المكوّن."
 
-#: blocks/whatsapp-button/index.js:68
+#: blocks/whatsapp-button/index.js:74
 msgid "Add your WhatsApp number in the block settings. Until then the button does not show on the storefront."
 msgstr "أضف رقم واتساب من إعدادات المكوّن. ولن يظهر الزر في واجهة المتجر قبل ذلك."
 
-#: blocks/whatsapp-button/index.js:71
+#: blocks/whatsapp-button/index.js:77
 msgid "A phone number has at most 15 digits, country code included. Until it is corrected the button does not show on the storefront."
 msgstr "رقم الهاتف لا يزيد على 15 خانة مع رمز الدولة. ولن يظهر الزر في واجهة المتجر حتى يُصحَّح."
 
 #. translators: <code /> is replaced by the store's country code, such as +966.
-#: blocks/whatsapp-button/index.js:75
+#: blocks/whatsapp-button/index.js:81
 msgid "Write the number in international form, starting with the country code (such as <code />), not with 0. Until then the button does not show on the storefront."
 msgstr "اكتب الرقم بالصيغة الدولية مبتدئًا برمز الدولة (مثل <code />) لا بالصفر. ولن يظهر الزر في واجهة المتجر قبل ذلك."
 
-#: blocks/whatsapp-button/index.js:96
+#: blocks/whatsapp-button/index.js:102
 msgid "WhatsApp"
 msgstr "واتساب"
 
-#: blocks/whatsapp-button/index.js:98
+#: blocks/whatsapp-button/index.js:104
 msgid "WhatsApp number"
 msgstr "رقم واتساب"
 
 #. translators: %s: the WhatsApp link the button opens, such as wa.me/966500000000.
-#: blocks/whatsapp-button/index.js:102
+#: blocks/whatsapp-button/index.js:108
 msgid "The button opens %s."
 msgstr "الزر يفتح %s."
 
 #. translators: <number /> is replaced by an example phone number that starts with the store's country code.
-#: blocks/whatsapp-button/index.js:107
+#: blocks/whatsapp-button/index.js:113
 msgid "The full number with the country code, such as <number />."
 msgstr "الرقم كاملًا مع رمز الدولة، مثل <number />."
 
-#: blocks/whatsapp-button/index.js:117
+#: blocks/whatsapp-button/index.js:123
 msgid "Prefilled message (optional)"
 msgstr "رسالة جاهزة (اختيارية)"
 
-#: blocks/whatsapp-button/index.js:118
+#: blocks/whatsapp-button/index.js:124
 msgid "Shoppers can edit it before sending. Up to 500 characters."
 msgstr "يستطيع المشتري تعديلها قبل الإرسال. حتى 500 حرف."
 
-#: blocks/whatsapp-button/index.js:125
+#: blocks/whatsapp-button/index.js:131
 msgid "Show the number on the button"
 msgstr "أظهر الرقم على الزر"
 
-#: blocks/whatsapp-button/index.js:132
+#: blocks/whatsapp-button/index.js:138
 msgid "Screen reader users hear that the link opens a new tab, and an icon shows it."
 msgstr "ينطق قارئ الشاشة أن الرابط يُفتح في علامة تبويب جديدة، وتدل على ذلك أيقونة."
 
-#: blocks/whatsapp-button/index.js:158
+#: blocks/whatsapp-button/index.js:164
 msgid "Button text"
 msgstr "نص الزر"
 
@@ -454,8 +454,8 @@ msgstr "وعد التوصيل"
 
 #: blocks/delivery-promise/block.json
 msgctxt "block description"
-msgid "A short line you write about delivery times or pickup. It shows exactly what you type: no countdowns or invented deadlines."
-msgstr "سطر قصير تكتبه عن مدة التوصيل أو الاستلام. يعرض ما تكتبه كما هو: لا عدّادات ولا مواعيد مختلقة."
+msgid "A line you write about delivery times or pickup. It shows as you write it, and by default hides on products that are out of stock or on backorder."
+msgstr "سطر تكتبه عن مدة التوصيل أو الاستلام. يظهر كما تكتبه، ويُخفى افتراضيًّا في المنتج النافد أو المطلوب مسبقًا."
 
 #: blocks/delivery-promise/block.json
 msgctxt "block keyword"

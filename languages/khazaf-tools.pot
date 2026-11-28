@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T11:44:27+00:00\n"
+"POT-Creation-Date: 2026-11-28T11:54:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: khazaf-tools\n"
@@ -42,7 +42,7 @@ msgid "https://bysltan.com/themes"
 msgstr ""
 
 #: blocks/color-scheme-toggle/render.php:48
-#: blocks/color-scheme-toggle/index.js:96
+#: blocks/color-scheme-toggle/index.js:112
 msgid "Dark mode"
 msgstr ""
 
@@ -54,34 +54,34 @@ msgstr ""
 msgid "Added to your cart."
 msgstr ""
 
-#: blocks/trust-line/render.php:23
+#: blocks/trust-line/render.php:24
 #: blocks/trust-line/index.js:19
 msgid "Commercial registration"
 msgstr ""
 
-#: blocks/trust-line/render.php:24
+#: blocks/trust-line/render.php:25
 #: blocks/trust-line/index.js:20
-#: blocks/trust-line/index.js:53
+#: blocks/trust-line/index.js:54
 msgid "VAT number"
 msgstr ""
 
-#: blocks/trust-line/render.php:47
+#: blocks/trust-line/render.php:48
 #: blocks/trust-line/index.js:21
 msgid "Verify this business"
 msgstr ""
 
-#: blocks/trust-line/render.php:59
+#: blocks/trust-line/render.php:60
 #: blocks/whatsapp-button/render.php:48
 msgid "(opens in a new tab)"
 msgstr ""
 
 #: blocks/whatsapp-button/render.php:37
-#: blocks/whatsapp-button/index.js:157
+#: blocks/whatsapp-button/index.js:163
 msgid "Chat on WhatsApp"
 msgstr ""
 
-#: includes/currency.php:201
-#: includes/currency.php:247
+#: includes/currency.php:214
+#: includes/currency.php:260
 msgid "Riyal"
 msgstr ""
 
@@ -123,7 +123,7 @@ msgstr ""
 
 #: includes/patterns.php:50
 #: includes/patterns.php:54
-#: blocks/trust-line/index.js:50
+#: blocks/trust-line/index.js:51
 msgid "Business details"
 msgstr ""
 
@@ -183,56 +183,56 @@ msgid "WooCommerce shows a price range for a product with options, without the p
 msgstr ""
 
 #. translators: %s: the price of a product's cheapest option.
-#: includes/variable-discount.php:83
+#: includes/variable-discount.php:118
 #, php-format
 msgid "From %s"
 msgstr ""
 
 #. translators: %s: name of the style variation picked automatically.
-#: blocks/color-scheme-toggle/index.js:31
+#: blocks/color-scheme-toggle/index.js:47
 #, js-format
 msgid "Automatic (%s)"
 msgstr ""
 
-#: blocks/color-scheme-toggle/index.js:32
+#: blocks/color-scheme-toggle/index.js:48
 msgid "Automatic"
 msgstr ""
 
-#: blocks/color-scheme-toggle/index.js:42
+#: blocks/color-scheme-toggle/index.js:58
 msgid "Your site already uses a dark style, so the toggle does not show on the storefront."
 msgstr ""
 
-#: blocks/color-scheme-toggle/index.js:44
+#: blocks/color-scheme-toggle/index.js:60
 msgid "Your theme has no dark style variation, so the toggle does not show on the storefront."
 msgstr ""
 
-#: blocks/color-scheme-toggle/index.js:55
+#: blocks/color-scheme-toggle/index.js:71
 #: blocks/delivery-promise/index.js:29
 #: blocks/sticky-add-to-cart/index.js:21
 msgid "Settings"
 msgstr ""
 
-#: blocks/color-scheme-toggle/index.js:57
+#: blocks/color-scheme-toggle/index.js:73
 msgid "Dark style"
 msgstr ""
 
-#: blocks/color-scheme-toggle/index.js:58
+#: blocks/color-scheme-toggle/index.js:74
 msgid "The style variation of your theme that the toggle switches to."
 msgstr ""
 
-#: blocks/color-scheme-toggle/index.js:68
+#: blocks/color-scheme-toggle/index.js:84
 msgid "Follow the device setting"
 msgstr ""
 
-#: blocks/color-scheme-toggle/index.js:69
+#: blocks/color-scheme-toggle/index.js:85
 msgid "Until visitors choose, use dark mode when their device is set to dark."
 msgstr ""
 
-#: blocks/color-scheme-toggle/index.js:77
+#: blocks/color-scheme-toggle/index.js:93
 msgid "Show the label"
 msgstr ""
 
-#: blocks/color-scheme-toggle/index.js:78
+#: blocks/color-scheme-toggle/index.js:94
 msgid "Without it, the label is still read by screen readers."
 msgstr ""
 
@@ -261,11 +261,11 @@ msgid "Hide on products that cannot be sent now"
 msgstr ""
 
 #: blocks/delivery-promise/index.js:47
-msgid "On the page of a product that is out of stock or on backorder, the promise is not shown: the time you wrote would not hold there."
+msgid "The promise is hidden on the page of a product that is out of stock or on backorder, going by the product’s stock status. A product with options counts as such only when none of its options is in stock."
 msgstr ""
 
 #: blocks/delivery-promise/index.js:57
-msgid "Write only what you can keep. This block never adds countdowns or deadlines of its own, and shows nothing when both lines are empty."
+msgid "The block shows the two lines as you write them, and nothing when both are empty."
 msgstr ""
 
 #: blocks/delivery-promise/index.js:75
@@ -326,111 +326,111 @@ msgstr ""
 msgid "On product pages, phones show the price and an Add to cart button at the bottom of the screen while the main button is scrolled out of view. It does not appear for grouped or external products, nor for products that are out of stock."
 msgstr ""
 
-#: blocks/trust-line/index.js:51
+#: blocks/trust-line/index.js:52
 msgid "Commercial registration number"
 msgstr ""
 
-#: blocks/trust-line/index.js:52
-#: blocks/trust-line/index.js:54
+#: blocks/trust-line/index.js:53
+#: blocks/trust-line/index.js:55
 msgid "Label"
 msgstr ""
 
-#: blocks/trust-line/index.js:52
+#: blocks/trust-line/index.js:53
 msgid "Leave empty for “Commercial registration”."
 msgstr ""
 
-#: blocks/trust-line/index.js:54
+#: blocks/trust-line/index.js:55
 msgid "Leave empty for “VAT number”."
 msgstr ""
 
-#: blocks/trust-line/index.js:58
+#: blocks/trust-line/index.js:59
 msgid "Verification link"
 msgstr ""
 
-#: blocks/trust-line/index.js:61
+#: blocks/trust-line/index.js:62
 msgid "Verification page URL (optional)"
 msgstr ""
 
 #. translators: %s: the address of the Saudi Ministry of Commerce's inquiry page.
-#: blocks/trust-line/index.js:64
+#: blocks/trust-line/index.js:65
 #, js-format
 msgid "A public page where shoppers can check your registration. The link shows only when you add one. For a Saudi commercial registration, the Ministry of Commerce’s inquiry page is %s"
 msgstr ""
 
-#: blocks/trust-line/index.js:70
+#: blocks/trust-line/index.js:71
 msgid "Link text"
 msgstr ""
 
-#: blocks/trust-line/index.js:70
+#: blocks/trust-line/index.js:71
 msgid "Leave empty for “Verify this business”."
 msgstr ""
 
-#: blocks/trust-line/index.js:72
-#: blocks/whatsapp-button/index.js:131
+#: blocks/trust-line/index.js:73
+#: blocks/whatsapp-button/index.js:137
 msgid "Open in a new tab"
 msgstr ""
 
-#: blocks/trust-line/index.js:73
+#: blocks/trust-line/index.js:74
 msgid "Screen reader users hear that the link opens a new tab."
 msgstr ""
 
-#: blocks/trust-line/index.js:88
+#: blocks/trust-line/index.js:89
 msgid "Business Trust Line"
 msgstr ""
 
-#: blocks/trust-line/index.js:89
+#: blocks/trust-line/index.js:90
 msgid "Add your commercial registration and VAT numbers in the block settings."
 msgstr ""
 
-#: blocks/whatsapp-button/index.js:68
+#: blocks/whatsapp-button/index.js:74
 msgid "Add your WhatsApp number in the block settings. Until then the button does not show on the storefront."
 msgstr ""
 
-#: blocks/whatsapp-button/index.js:71
+#: blocks/whatsapp-button/index.js:77
 msgid "A phone number has at most 15 digits, country code included. Until it is corrected the button does not show on the storefront."
 msgstr ""
 
 #. translators: <code /> is replaced by the store's country code, such as +966.
-#: blocks/whatsapp-button/index.js:75
+#: blocks/whatsapp-button/index.js:81
 msgid "Write the number in international form, starting with the country code (such as <code />), not with 0. Until then the button does not show on the storefront."
 msgstr ""
 
-#: blocks/whatsapp-button/index.js:96
+#: blocks/whatsapp-button/index.js:102
 msgid "WhatsApp"
 msgstr ""
 
-#: blocks/whatsapp-button/index.js:98
+#: blocks/whatsapp-button/index.js:104
 msgid "WhatsApp number"
 msgstr ""
 
 #. translators: %s: the WhatsApp link the button opens, such as wa.me/966500000000.
-#: blocks/whatsapp-button/index.js:102
+#: blocks/whatsapp-button/index.js:108
 #, js-format
 msgid "The button opens %s."
 msgstr ""
 
 #. translators: <number /> is replaced by an example phone number that starts with the store's country code.
-#: blocks/whatsapp-button/index.js:107
+#: blocks/whatsapp-button/index.js:113
 msgid "The full number with the country code, such as <number />."
 msgstr ""
 
-#: blocks/whatsapp-button/index.js:117
+#: blocks/whatsapp-button/index.js:123
 msgid "Prefilled message (optional)"
 msgstr ""
 
-#: blocks/whatsapp-button/index.js:118
+#: blocks/whatsapp-button/index.js:124
 msgid "Shoppers can edit it before sending. Up to 500 characters."
 msgstr ""
 
-#: blocks/whatsapp-button/index.js:125
+#: blocks/whatsapp-button/index.js:131
 msgid "Show the number on the button"
 msgstr ""
 
-#: blocks/whatsapp-button/index.js:132
+#: blocks/whatsapp-button/index.js:138
 msgid "Screen reader users hear that the link opens a new tab, and an icon shows it."
 msgstr ""
 
-#: blocks/whatsapp-button/index.js:158
+#: blocks/whatsapp-button/index.js:164
 msgid "Button text"
 msgstr ""
 
@@ -471,7 +471,7 @@ msgstr ""
 
 #: blocks/delivery-promise/block.json
 msgctxt "block description"
-msgid "A short line you write about delivery times or pickup. It shows exactly what you type: no countdowns or invented deadlines."
+msgid "A line you write about delivery times or pickup. It shows as you write it, and by default hides on products that are out of stock or on backorder."
 msgstr ""
 
 #: blocks/delivery-promise/block.json

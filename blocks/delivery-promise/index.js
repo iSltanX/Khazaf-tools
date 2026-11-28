@@ -44,7 +44,7 @@
 						} ),
 						el( components.ToggleControl, {
 							label: __( 'Hide on products that cannot be sent now', 'khazaf-tools' ),
-							help: __( 'On the page of a product that is out of stock or on backorder, the promise is not shown: the time you wrote would not hold there.', 'khazaf-tools' ),
+							help: __( 'The promise is hidden on the page of a product that is out of stock or on backorder, going by the product’s stock status. A product with options counts as such only when none of its options is in stock.', 'khazaf-tools' ),
 							checked: false !== props.attributes.hideWhenUnavailable,
 							onChange: function ( value ) {
 								props.setAttributes( { hideWhenUnavailable: value } );
@@ -54,7 +54,7 @@
 						el(
 							'p',
 							{ className: 'components-base-control__help' },
-							__( 'Write only what you can keep. This block never adds countdowns or deadlines of its own, and shows nothing when both lines are empty.', 'khazaf-tools' )
+							__( 'The block shows the two lines as you write them, and nothing when both are empty.', 'khazaf-tools' )
 						)
 					)
 				),
