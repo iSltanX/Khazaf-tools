@@ -904,6 +904,31 @@ try {
 	$check( 'a value that could close the style element is refused', false === strpos( $css, '</style>' ) && false === strpos( $css, '--wp--preset--color--bad' ) );
 	$check( 'scoped to the dark scheme', 0 === strpos( $css, ':root[data-khazaf-tools-scheme="dark"]{color-scheme:dark;' ) );
 
+	// A variation named in the block must be dark: a light one is passed over.
+	$light = null;
+	$dark  = null;
+	foreach ( khazaf_tools_style_variations() as $variation ) {
+		$is_hex = 1 === preg_match( '/^#[0-9a-f]{3,6}$/i', trim( khazaf_tools_variation_background( $variation['data'] ) ) );
+		if ( $variation['dark'] && ! $dark ) {
+			$dark = $variation;
+		} elseif ( ! $variation['dark'] && $is_hex && ! $light ) {
+			$light = $variation;
+		}
+	}
+
+	if ( $light ) {
+		$picked    = khazaf_tools_dark_variation( $light['slug'] );
+		$automatic = khazaf_tools_dark_variation();
+		$check( 'a light variation named in the block is passed over for the automatic choice', ( $picked ? $picked['slug'] : '' ) === ( $automatic ? $automatic['slug'] : '' ) && ( ! $picked || $picked['slug'] !== $light['slug'] ), $light['slug'] . ' gave ' . ( $picked ? $picked['slug'] : 'none' ) );
+	} else {
+		echo "      (the active theme has no light style variation: skipped)\n";
+	}
+
+	if ( $dark ) {
+		$picked = khazaf_tools_dark_variation( $dark['slug'] );
+		$check( 'a dark variation named in the block is used', $picked && $dark['slug'] === $picked['slug'], $picked ? $picked['slug'] : 'none' );
+	}
+
 	/*
 	 * 8. Business details.
 	 */

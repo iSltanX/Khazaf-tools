@@ -189,8 +189,10 @@ function khazaf_tools_site_is_dark() {
 }
 
 /**
- * Picks the dark variation: the one the block names, else one named “dark”,
- * else the first variation with a dark background.
+ * Picks the dark variation: the one the block names when its background is
+ * dark, else one named “dark”, else the first variation with a dark
+ * background. A light variation named in the block is passed over, so the
+ * toggle never switches to a light scheme.
  *
  * @param string $slug Variation chosen in the block, or empty for automatic.
  * @return array|null
@@ -199,7 +201,7 @@ function khazaf_tools_dark_variation( $slug = '' ) {
 	$variations = khazaf_tools_style_variations();
 	$slug       = sanitize_key( $slug );
 
-	if ( $slug && isset( $variations[ $slug ] ) ) {
+	if ( $slug && isset( $variations[ $slug ] ) && $variations[ $slug ]['dark'] ) {
 		return $variations[ $slug ];
 	}
 

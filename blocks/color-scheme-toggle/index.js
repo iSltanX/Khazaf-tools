@@ -10,6 +10,11 @@
 	var data = window.khazafToolsEditor || {};
 	var variations = data.variations || [];
 
+	// Only a dark variation can be picked: the storefront passes over a light one.
+	var darkVariations = variations.filter( function ( variation ) {
+		return !! variation.dark;
+	} );
+
 	function titleOf( slug ) {
 		for ( var i = 0; i < variations.length; i++ ) {
 			if ( variations[ i ].slug === slug ) {
@@ -19,10 +24,21 @@
 		return '';
 	}
 
+	function isDark( slug ) {
+		for ( var i = 0; i < darkVariations.length; i++ ) {
+			if ( darkVariations[ i ].slug === slug ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	blocks.registerBlockType( 'khazaf-tools/color-scheme-toggle', {
 		edit: function ( props ) {
 			var attributes = props.attributes;
-			var chosen = attributes.variation || data.defaultDark || '';
+			// A light variation saved before is shown, and used, as automatic.
+			var picked = isDark( attributes.variation ) ? attributes.variation : '';
+			var chosen = picked || data.defaultDark || '';
 			var options = [
 				{
 					value: '',
@@ -32,7 +48,7 @@
 						: __( 'Automatic', 'khazaf-tools' ),
 				},
 			].concat(
-				variations.map( function ( variation ) {
+				darkVariations.map( function ( variation ) {
 					return { value: variation.slug, label: variation.title };
 				} )
 			);
@@ -56,7 +72,7 @@
 						el( components.SelectControl, {
 							label: __( 'Dark style', 'khazaf-tools' ),
 							help: __( 'The style variation of your theme that the toggle switches to.', 'khazaf-tools' ),
-							value: attributes.variation,
+							value: picked,
 							options: options,
 							onChange: function ( value ) {
 								props.setAttributes( { variation: value } );
