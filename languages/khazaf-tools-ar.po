@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Khazaf Tools 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/khazaf-tools\n"
-"POT-Creation-Date: 2026-11-28T11:57:15+00:00\n"
+"POT-Creation-Date: 2026-11-28T11:58:19+00:00\n"
 "PO-Revision-Date: 2026-11-26 06:52+0000\n"
 "Last-Translator: Sultan\n"
 "Language-Team: Arabic\n"
@@ -168,8 +168,8 @@ msgid "Show the cheapest option with its price before the discount"
 msgstr "اعرض أرخص خيار مع سعره قبل الخصم"
 
 #: includes/settings.php:105
-msgid "WooCommerce shows a price range for a product with options, without the price before the discount. With this on, the product shows “From” and the price of its cheapest option, with that option’s regular price struck through. When the cheapest option is not discounted, the range stays."
-msgstr "يعرض WooCommerce للمنتج ذي الخيارات نطاق سعر بلا السعر قبل الخصم. مع هذا الخيار يعرض المنتج «من» وسعر أرخص خياراته، وبجانبه السعر الأصلي لذلك الخيار نفسه مشطوبًا. وإن لم يكن أرخص الخيارات مخفّضًا بقي النطاق."
+msgid "WooCommerce shows a price range for a product with options, without the price before the discount. With this on, the product shows “From” and the price of its cheapest option in stock or on backorder, with that option’s regular price struck through. When that option is not discounted, the range stays."
+msgstr "يعرض WooCommerce للمنتج ذي الخيارات نطاق سعر بلا السعر قبل الخصم. مع هذا الخيار يعرض المنتج «من» وسعر أرخص خياراته المتوفّرة أو المطلوبة مسبقًا، وبجانبه سعر ذلك الخيار نفسه قبل الخصم مشطوبًا. وإن لم يكن ذلك الخيار مخفّضًا بقي النطاق."
 
 #. translators: %s: the price of a product's cheapest option.
 #: includes/variable-discount.php:118
