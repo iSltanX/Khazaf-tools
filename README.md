@@ -46,7 +46,7 @@
 - **لا تضع أرقامًا من عندها.** لا عدّاد تنازلي، ولا «بقي 3 قطع»، ولا حدّ شحن يُكتب في الكتلة. كل رقم يأتي من إعداداتك أو مما كتبته.
 - **لا تتتبّع ولا تتصل بموقع آخر، ولا تضع ملف ارتباط.** اختيار الوضع الداكن في `localStorage` متصفح الزائر. وWooCommerce نفسه يضع ملفات ارتباط للسلة والجلسة ولميزة «إسناد الطلبات».
 - **لا تحمل ملفًا من ملفات رمز الريال.** الجهاز الذي لا تعرف خطوطه المحرف يعرض مربعًا. وفي السلة وإتمام الطلب لا ينطق قارئ الشاشة «ريال» إلا إن عرف المحرف.
-- **بحثها لا يشمل Store API**، ولا يبني فهرسًا: كل منتج يُقارَن في كل بحث، وهذا يناسب بضعة آلاف من المنتجات.
+- **بحثها لا يشمل Store API**، ولا يبني فهرسًا: كل بحث يمرّ على كل المنتجات والمقالات والصفحات، فإن كان في متجرك منتجات كثيرة فجرّبه على نسخة من بيانات متجرك قبل تفعيله.
 - **لا تغطي بعد:** وعد التوصيل بحسب المنطقة، وتاريخ نهاية العرض، ورقم ترخيص التخفيضات، والعنوان الوطني، و«أبلغني عند التوفر».
 - **لا صفحة إعدادات ولا إشعارات.**
 
@@ -201,7 +201,7 @@ The companion of the [Khazaf Store](https://bysltan.com/themes/khazaf?lang=en) t
 - **It invents no numbers.** No countdown, no “3 left”, no threshold typed into a block. Every number comes from your settings or from what you wrote.
 - **It does not track, contact another site, or set a cookie.** The dark mode choice lives in the visitor's `localStorage`. WooCommerce itself sets cookies for the cart, the session and its Order Attribution feature.
 - **It bundles no file of the riyal symbol.** A device whose fonts lack the character shows a box. In the cart and checkout, a screen reader says “Riyal” only if it already knows the character.
-- **Its search does not cover the Store API**, and builds no index: every product is compared on every search, which suits a few thousand products.
+- **Its search does not cover the Store API**, and builds no index: every search goes through every product, post and page, so with a large catalog, try it on a copy of your store's data before turning it on.
 - **Not covered yet:** a delivery promise per zone, the end date of a sale, the sale license number, the national address, and “notify me when available”.
 - **No settings page and no notices.**
 

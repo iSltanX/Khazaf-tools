@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Khazaf Tools 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/khazaf-tools\n"
-"POT-Creation-Date: 2026-11-28T11:54:58+00:00\n"
+"POT-Creation-Date: 2026-11-28T11:55:34+00:00\n"
 "PO-Revision-Date: 2026-11-26 06:52+0000\n"
 "Last-Translator: Sultan\n"
 "Language-Team: Arabic\n"
@@ -157,8 +157,8 @@ msgid "Find products whatever the diacritics and letter forms"
 msgstr "البحث يجد المنتج مهما اختلف التشكيل وصور الحروف"
 
 #: includes/settings.php:95
-msgid "A shopper who types «دلة» finds «دلّة». The storefront search ignores diacritics and the tatweel, and reads أ إ آ as ا, ى as ي, and ة as ه. Every product is compared on every search, which suits a catalog of a few thousand products."
-msgstr "من يكتب «دلة» يجد «دلّة». بحث واجهة المتجر يتجاهل التشكيل والتطويل، ويقرأ أ وإ وآ ألفًا واحدة، وى ياءً، وة هاءً. كل منتج يُقارَن في كل بحث، وهذا يناسب متجرًا فيه بضعة آلاف من المنتجات."
+msgid "A shopper who types «دلة» finds «دلّة». The storefront search ignores diacritics and the tatweel, and reads أ إ آ as ا, ى as ي, and ة as ه, in products, posts and pages. It builds no index, so every search goes through all of them; with a large catalog, try it on a copy of your store’s data before turning it on."
+msgstr "من يكتب «دلة» يجد «دلّة». بحث واجهة المتجر يتجاهل التشكيل والتطويل، ويقرأ أ وإ وآ ألفًا واحدة، وى ياءً، وة هاءً، في المنتجات والمقالات والصفحات. ولا يبني فهرسًا، فكل بحث يمرّ عليها كلها؛ وإن كان في متجرك منتجات كثيرة فجرّبه على نسخة من بيانات متجرك قبل تفعيله."
 
 #: includes/settings.php:103
 msgid "Discounts on products with options"

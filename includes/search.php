@@ -12,9 +12,10 @@
  * alef forms (أ إ آ ٱ) become ا, ى becomes ي, and ة becomes ه. The ordinary
  * search still runs; folding only adds matches, it never removes one.
  *
- * It is done in the query itself, with no index of its own: every product is
- * folded on every search. That suits a catalog of a few thousand products;
- * a larger one is better served by a search plugin with its own index.
+ * It is done in the query itself, with no index of its own: every product,
+ * post and page the search covers is folded on every search. With a large
+ * catalog, it is worth trying on a copy of the store's data before turning it
+ * on; a search plugin with its own index may serve such a store better.
  *
  * @package khazaf-tools
  * @author Sultan <https://bysltan.com/themes>
